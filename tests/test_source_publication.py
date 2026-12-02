@@ -5,8 +5,8 @@ from pathlib import Path
 from test_contract import png
 from ui_atlas import source
 from ui_atlas.cli import finalize
-from ui_atlas.model import digest, image_path, normalized_jobs, read_json, sha_file, write_json
-from ui_atlas.render import publish, render
+from ui_atlas.model import image_path, normalized_jobs, read_json, sha_file, write_json
+from ui_atlas.render import publish, render, rendered_manifest_sha256
 
 
 class SourceSnapshotTest(unittest.TestCase):
@@ -331,9 +331,9 @@ class PublicationTest(unittest.TestCase):
         row = dict(key=key, image=relative, layer="flutter-content", caption="Home", observed=["visible"],
                    steps=["Open"], conditions=["Isolated"], device="Mac", runtime="macOS", logical_size=[2, 3],
                    build=commit, input_fingerprint="source", sha256=sha_file(image))
-        manifest = dict(run_id=name, created=created, scope="full", jobs=[self.job], frames={key: row},
+        manifest = dict(run_id=name, created=created, updated=created, scope="full", jobs=[self.job], frames={key: row},
                         sources={"sample": {"mode": "remote", "fingerprint": "source", "commit": commit}},
-                        gaps=[], errors=[])
+                        gaps=[], errors=[], resources=[])
         write_json(root / "manifest.json", manifest)
         (root / "index.html").write_text('<a href="details/sample--home--macos.html#frame">Open</a>'
                                         '<a href="review/report.html">Review</a>'
@@ -344,7 +344,7 @@ class PublicationTest(unittest.TestCase):
         (root / "review/report.html").write_text('<p>Review</p>')
         (root / "compare").mkdir()
         (root / "compare/index.html").write_text('<p>Compare</p>')
-        write_json(root / "navigation.json", {"manifest_sha256": digest(manifest), "errors": []})
+        write_json(root / "navigation.json", {"manifest_sha256": rendered_manifest_sha256(manifest), "errors": []})
         return root, manifest
 
     def latest_run(self):
@@ -413,6 +413,18 @@ class PublicationTest(unittest.TestCase):
         write_json(prior / 'navigation.json', {'errors': []})
         write_json(prior / 'summary.json', {'run_id': prior.name, 'capture_complete': True,
                    'frames': len(complete['frames']), 'navigation_errors': 0})
+        current, manifest = self.make_run('current', '2026-12-01T00:00:00+00:00')
+        self.assertFalse(publish(current, self.output, manifest, False))
+        self.assertEqual(self.latest_run(), prior.name)
+
+    def test_fallback_stays_eligible_after_noop_cleanup(self):
+        from unittest.mock import patch
+
+        from ui_atlas.runner import cleanup
+
+        prior, complete = self.make_run('prior', '2026-11-30T00:00:00+00:00')
+        with patch('ui_atlas.runner.now', return_value='2026-12-02T00:00:00+00:00'):
+            cleanup(prior, complete)
         current, manifest = self.make_run('current', '2026-12-01T00:00:00+00:00')
         self.assertFalse(publish(current, self.output, manifest, False))
         self.assertEqual(self.latest_run(), prior.name)

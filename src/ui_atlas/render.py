@@ -156,6 +156,11 @@ def grouping(entries, key):
     return result
 
 
+def rendered_manifest_sha256(manifest):
+    # Cleanup can save the manifest without changing anything rendered in the atlas.
+    return digest({key: value for key, value in manifest.items() if key != "updated"})
+
+
 def navigable_run(root, manifest, checked):
     from .navigation import Links, check_links
 
@@ -163,7 +168,7 @@ def navigable_run(root, manifest, checked):
     if navigation.get("errors") != []:
         return False
     if "manifest_sha256" in navigation:
-        if navigation["manifest_sha256"] != digest(manifest):
+        if navigation["manifest_sha256"] != rendered_manifest_sha256(manifest):
             return False
     else:
         summary = read_json(capture_path(root, "summary.json"))

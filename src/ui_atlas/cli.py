@@ -9,9 +9,9 @@ from pathlib import Path
 from .catalog import HISTORICAL, archive, archive_counts
 from .config import doctor, expand, workspace_config
 from .evidence import REVIEW_SCHEMA, review_targets, review_trace_candidate, validate, validate_review
-from .model import SCHEMA, SLUG, capture_path, detail_path, digest, publishable, read_json, write_json
+from .model import SCHEMA, SLUG, capture_path, detail_path, publishable, read_json, write_json
 from .navigation import check_links
-from .render import anchor, publish, render
+from .render import anchor, publish, render, rendered_manifest_sha256
 from .runner import MANIFEST, cleanup, execute, freeze, locked, new_manifest, reconcile_platform_gaps, run_id, save
 
 
@@ -103,7 +103,7 @@ def finalize(root, manifest, output, workspace):
     navigation = check_links(root)
     if navigation["errors"] and (complete or review["complete"]):
         checked, review, complete = render(root, manifest, output, workspace, navigation_blocked=True)
-    write_json(root / "navigation.json", navigation | {"manifest_sha256": digest(manifest)})
+    write_json(root / "navigation.json", navigation | {"manifest_sha256": rendered_manifest_sha256(manifest)})
     eligible = complete and publishable(manifest, checked)
     with locked(output / ".publish.lock"):
         latest = publish(root, output, manifest, eligible)
