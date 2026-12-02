@@ -126,6 +126,26 @@ class SourceSnapshotTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, '符号链接.*越出'):
             self.lock()
 
+    def test_replacement_link_freezes_tracked_files_at_ignored_target(self):
+        directory = self.repo / 'lib'
+        directory.mkdir()
+        (directory / 'widget.dart').write_text('tracked')
+        source.git(self.repo, 'add', '.')
+        source.git(self.repo, '-c', 'user.name=Sample', '-c', 'user.email=test@example.invalid',
+                   'commit', '-m', 'Track directory')
+        generated = self.repo / '.generated'
+        generated.mkdir()
+        directory.rename(generated / 'lib')
+        (generated / 'lib/widget.dart').write_text('current source')
+        (self.repo / '.gitignore').write_text('lib\n.generated\n')
+        directory.symlink_to('.generated/lib', target_is_directory=True)
+
+        record, inputs = self.lock()
+        checkout = self.root / 'checkout'
+        source.isolated_checkout(self.repo, checkout, record, inputs)
+        self.assertTrue((checkout / 'lib').is_symlink())
+        self.assertEqual((checkout / 'lib/widget.dart').read_text(), 'current source')
+
     def test_offline_checkout_uses_locally_cached_submodule_commit(self):
         from shutil import rmtree
 
