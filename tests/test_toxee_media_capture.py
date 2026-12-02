@@ -20,6 +20,7 @@ class ToxeeMediaCaptureTest(unittest.TestCase):
         ui = Mock()
         ui.visible.return_value = False
         ui.contains_text.side_effect = lambda query: query != media.FAILURE_GUIDANCE
+        ui.call.return_value = {"ok": True, "brightness": "dark"}
         ui.stable_png.return_value = b"draft screenshot"
         driver = Mock()
         driver.macos_app.return_value = nullcontext((ui, 123, "macOS", None))

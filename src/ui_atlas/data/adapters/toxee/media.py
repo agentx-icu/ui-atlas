@@ -20,6 +20,7 @@ CONTENTS = b'Atlas fixture: meet at the north gate\n'
 PICKER_BUTTON = 'chat_open_file_picker'
 FAILURE_NOTICE = 'send-failure-notice'
 FAILURE_GUIDANCE = '消息未发送。请在消息旁点「重试」。'
+CHAT_COMPOSER_PROBE = 'ext.ui_atlas.mediaKeyboard'
 IOS_FILES_LOCAL = {'我的iphone', 'onmyiphone', 'myiphone'}
 IOS_FILES_TITLES = IOS_FILES_LOCAL | {'浏览', 'browse', '最近项目', 'recents', '下载', 'downloads',
                                      'toxee', 'atlasdocuments', 'atlasbackup'}
@@ -403,7 +404,7 @@ def capture_media(driver, request, app, bundle, version, facts, rows, scratch):
             def take(theme):
                 if platform == 'macos':
                     return ui.stable_png()
-                hook = 'ext.ui_atlas.mediaKeyboard'
+                hook = CHAT_COMPOSER_PROBE
                 result = ui.call(hook, isolateId=ui.isolate, show='true')
                 if result.get('ok') is not True:
                     raise RuntimeError('Could not identify one foreground chat editor')
@@ -458,8 +459,10 @@ def capture_media(driver, request, app, bundle, version, facts, rows, scratch):
 
 
             frame = 'main'
-            driver.wait_for(lambda: ui.contains_text('失败 · 重试') or ui.contains_text('失败·重试'),
-                                     'message retry rendering', 12)
+            def retry_visible():
+                return ui.contains_text('失败 · 重试') or ui.contains_text('失败·重试')
+
+            driver.wait_for(retry_visible, 'message retry rendering', 12)
             driver.wait_for(lambda: not ui.visible(key=FAILURE_NOTICE), 'failure notification time-out', 14)
             requirements = {'renderSendFailure': True, 'draftLines': 2}
             def emit_chat(scene, theme):
@@ -473,7 +476,20 @@ def capture_media(driver, request, app, bundle, version, facts, rows, scratch):
                                                                          'foregroundChatVerified': True,
                                                                          'foregroundChatOCR': region})
                         else:
-                            emit(scene, frame, take(theme), checks=requirements)
+                            desktop_checks = requirements
+                            if theme == 'dark':
+                                ui.hide_keyboard()
+
+                                def dark_chat_visible():
+                                    composer = ui.call(CHAT_COMPOSER_PROBE, isolateId=ui.isolate, reportTheme='true')
+                                    return (composer.get('ok') is True and composer.get('brightness') == 'dark'
+                                            and all(ui.contains_text(line) for line in DRAFT.splitlines())
+                                            and ui.contains_text(FAILED_TEXT) and retry_visible()
+                                            and ui.contains_text('Shift+Enter'))
+
+                                driver.wait_for(dark_chat_visible, 'macOS dark composer, draft and retry', 12)
+                                desktop_checks = requirements | {'foregroundChatTheme': 'dark'}
+                            emit(scene, frame, take(theme), checks=desktop_checks)
                     attempt(f'{theme} chat frame', settled_chat)
 
             emit_chat('toxee-chat-states', 'light')
@@ -734,12 +750,15 @@ def build_media(driver, request, rows):
         request['macos_test_bundle'] = bundle_id
         native_keyboard = platform == 'ios' and any(job['scene'].startswith('toxee-chat-')
                                                    and job['layer'] == 'system-screen' for job in jobs)
+        desktop_theme_probe = platform == 'macos' and any(
+            job['scene'] == 'toxee-chat-failure-dark' and job['frame'] == 'main' for job in jobs)
+        composer_probe = native_keyboard or desktop_theme_probe
         transfer = any((job['scene'], job['frame']) in TRANSFER_FRAMES for job in jobs)
         # Canonical bootstrap verifies the pinned native overlay before the
         # capture fixture temporarily instruments the same service source.
         bootstrapped_env = driver.bootstrap_dependencies(source, diagnostics) if transfer else None
-        with (media_overlay(source, keyboard=native_keyboard, transport=transfer)
-              if native_keyboard or transfer else nullcontext()) as fixture:
+        with (media_overlay(source, keyboard=composer_probe, transport=transfer)
+              if composer_probe or transfer else nullcontext()) as fixture:
             app, bundle, version, facts = driver.build(
                 source, platform, bundle_id, diagnostics, bootstrapped_env=bootstrapped_env)
         if fixture:

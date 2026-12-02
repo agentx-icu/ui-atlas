@@ -319,3 +319,78 @@ class ToxeeNativePickerTest(unittest.TestCase):
         self.assertEqual(rows, [])
         self.assertIn('native iOS Files sheet', error)
         self.assertNotIn('deny-system-permission', events)
+
+    def macos_dark_chat(self, *, brightness='dark', missing_text=()):
+        driver, ui = Mock(), Mock()
+        driver.macos_app.return_value = nullcontext((ui, 'owned-mac-app', 'macOS', None))
+        driver.native_focus.return_value = nullcontext()
+        driver.provision_seed.return_value = {'peer': 'isolated-contact'}
+        driver.size_of.return_value = [1280, 800]
+        job = next(job for job in media.definitions() if job['platform'] == 'macos'
+                   and job['scene'] == 'toxee-chat-failure-dark' and job['frame'] == 'main')
+        job = job | {'key': 'toxee-chat-failure-dark/main'}
+        events, rows = [], []
+        ui.visible.return_value = False
+        ui.setting.side_effect = lambda key, value: events.append((key, value))
+        ui.hide_keyboard.side_effect = lambda: events.append('unfocus')
+
+        def live_composer(tool, **arguments):
+            self.assertEqual(tool, 'ext.ui_atlas.mediaKeyboard')
+            self.assertEqual(arguments['reportTheme'], 'true')
+            self.assertNotIn('show', arguments)
+            events.append('live-composer-theme')
+            return {'ok': True, 'brightness': brightness}
+
+        def visible_text(text):
+            if 'unfocus' in events:
+                events.append(text)
+                return text not in missing_text
+            return True
+
+        def stable_png():
+            events.append('stable-png')
+            if 'unfocus' not in events:
+                raise RuntimeError('Flutter view did not settle before capture')
+            return b'stable desktop chat'
+
+        def wait(probe, name, _):
+            result = probe()
+            if not result:
+                raise RuntimeError(f'Timed out waiting for {name}')
+            return result
+
+        ui.call.side_effect = live_composer
+        ui.contains_text.side_effect = visible_text
+        ui.stable_png.side_effect = stable_png
+        driver.wait_for.side_effect = wait
+        history = {'renderMessages': [{'text': media.FAILED_TEXT, 'status': 3}]}
+        facts = {'commit': 'a' * 40, 'ui_kernel_sha256': 'b' * 64}
+        with TemporaryDirectory() as directory:
+            scratch = Path(directory)
+            request = {'source': scratch, 'output': scratch / 'out', 'jobs': [job]}
+            with patch.object(media, 'home_open'), patch.object(media, 'read_history', return_value=history), \
+                    patch.object(media.time, 'sleep'):
+                try:
+                    media.capture_media(driver, request, scratch / 'Toxee.app', 'bundle', '1.0', facts, rows, scratch)
+                except RuntimeError as error:
+                    return rows, events, str(error)
+        return rows, events, ''
+
+    def test_macos_dark_unfocuses_then_verifies_the_live_draft_and_failure_before_capture(self):
+        rows, events, error = self.macos_dark_chat()
+        self.assertEqual(error, '')
+        self.assertEqual([row['key'] for row in rows], ['toxee-chat-failure-dark/main'])
+        self.assertEqual(rows[0]['checks']['foregroundChatTheme'], 'dark')
+        self.assertLess(events.index(('themeMode', 'dark')), events.index('unfocus'))
+        for marker in ('live-composer-theme', *media.DRAFT.splitlines(), media.FAILED_TEXT, '失败 · 重试'):
+            self.assertLess(events.index('unfocus'), events.index(marker))
+            self.assertLess(events.index(marker), events.index('stable-png'))
+
+    def test_macos_dark_rejects_the_wrong_live_theme_or_missing_draft_and_retry(self):
+        retries = ('失败 · 重试', '失败·重试')
+        for brightness, missing_text in (('light', ()), ('dark', media.DRAFT.splitlines()[1:]), ('dark', retries)):
+            with self.subTest(brightness=brightness, missing_text=missing_text):
+                rows, events, error = self.macos_dark_chat(brightness=brightness, missing_text=missing_text)
+                self.assertEqual(rows, [])
+                self.assertIn('macOS dark', error)
+                self.assertNotIn('stable-png', events)

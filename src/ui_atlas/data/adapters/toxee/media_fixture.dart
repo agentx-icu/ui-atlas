@@ -1,11 +1,12 @@
 // Only the atlas debug build registers this extension. The real chat editor
-// opens its platform text-input connection and reports the actual view inset.
+// opens its platform text-input connection and reports its view inset or theme.
 import 'dart:convert';
 import 'dart:developer';
 
 import 'package:extended_text_field/extended_text_field.dart'
     show ExtendedEditableTextState;
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart' show Theme;
 import 'package:flutter/widgets.dart';
 
 void registerAtlasMediaFixture() {
@@ -50,6 +51,8 @@ void registerAtlasMediaFixture() {
         'physicalInset': composer.state.mounted
             ? View.of(composer.state.context).viewInsets.bottom
             : 0,
+        if (composer.state.mounted && parameters['reportTheme'] == 'true')
+          'brightness': Theme.of(composer.state.context).brightness.name,
       }),
     );
   });
