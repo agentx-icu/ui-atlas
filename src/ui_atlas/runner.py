@@ -15,7 +15,7 @@ from uuid import uuid4
 
 from .catalog import archive_counts
 from .config import doctor, expand
-from .evidence import validate
+from .evidence import inspect_png, validate
 from .model import SCHEMA, capture_path, image_path, now, read_json, sha_file, write_json, write_text
 from .source import adapter_hash, isolated_checkout, lock_source, snapshot_input_files, verify_input_files
 
@@ -335,17 +335,33 @@ def collect_diagnostics(root, staging, attempt_number):
     folder = staging / "diagnostics"
     if not folder.is_dir():
         return
+    destination = root / "diagnostics" / f"driver-{attempt_number}"
     for file in folder.rglob("*.log"):
         if file.is_symlink() or not file.is_file():
             continue
         relative = file.relative_to(folder)
-        target = root / "diagnostics" / f"driver-{attempt_number}" / relative
+        target = destination / relative
         with file.open("rb") as stream:
             limit = 2 * 1024 * 1024
             stream.seek(max(0, file.stat().st_size - limit))
             lines = stream.read(limit).decode(errors="replace")
         write_text(target, lines)
         sanitize_diagnostics(target)
+    if staging.parts[-2:] == ("toxee", "ios"):
+        for theme in ("light", "dark"):
+            relative = Path("toxee-ios/media/rejected") / f"native-chat-{theme}.png"
+            if any((folder / parent).is_symlink() for parent in relative.parents):
+                continue
+            image = folder / relative
+            if image.is_symlink() or not image.is_file():
+                continue
+            try:
+                inspect_png(image)
+                target = capture_path(destination, relative)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(image, target)
+            except (OSError, ValueError):
+                continue
 
 
 def import_shard(root, manifest, jobs, staging, *, retained=()):

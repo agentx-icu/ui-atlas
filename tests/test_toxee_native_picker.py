@@ -8,6 +8,7 @@ from unittest.mock import Mock, patch
 
 ADAPTER = Path(__file__).resolve().parents[1] / 'src/ui_atlas/data/adapters/toxee'
 with patch.object(sys, 'path', [str(ADAPTER), *sys.path]):
+    import capture
     import media
 
 
@@ -17,7 +18,10 @@ def label(text, x, y):
 
 class ToxeeNativePickerTest(unittest.TestCase):
     def capture(self, requested, *, no_catalog=False, obstruct_chat=False, active_search=False,
-                labelled_navigation_cancel=False, chat_lines=None):
+                labelled_navigation_cancel=False, chat_lines=None, events=None, slow_open=False,
+                fail_chat_after_files=False, no_panel=False, browse_direct_to_app=False,
+                slow_folder_items=False, native_cover_without_ocr=False, content_ocr_only=False,
+                permission_prompt=None):
         jobs = [job | {'key': f"{job['scene']}/{job['frame']}"}
                 for job in media.definitions() if job['platform'] == 'ios'
                 and (job['scene'], job['frame']) in requested]
@@ -32,28 +36,50 @@ class ToxeeNativePickerTest(unittest.TestCase):
         driver.size_of.return_value = [1206, 2622]
         ui.visible.return_value = False
         ui.contains_text.return_value = True
-        ui.call.return_value = {'ok': True, 'physicalInset': 724}
+        ui.call.return_value = {'ok': True, 'physicalInset': 724.0}
         ui.stable_png.return_value = b'validated app content'
         screen = 'phone'
+        covered = False
+        now = 0
+        events = [] if events is None else events
 
         def screenshot(*args):
             if 'screenshot' in args:
                 args[-1].write_bytes(screen.encode())
+            elif args[0] == 'sips':
+                self.assertEqual(args[1:7], ('-c', '1688', '1206', '--cropOffset', '210', '0'))
+                args[-1].write_text('chat-crop')
             return '/Applications/Xcode.app/Contents/Developer'
 
         def labels(path):
+            nonlocal screen, now
             current = path.read_text()
+            events.append(f'ocr:{current}')
+            if slow_folder_items:
+                now += 1
+            if current == 'presenting':
+                screen = 'my-files'
+                now += 27
+                current = 'phone'
+            elif current in ('toxee-loading', 'atlas-loading'):
+                screen = current.replace('loading', 'files')
             search = label('搜索', .18, .19)
             return {
-                'phone': [label(media.FAILED_TEXT, .48, .41), label('失败 · 重试', .63, .47),
-                          *(chat_lines if chat_lines is not None else
+                'phone': ([] if content_ocr_only else [label(media.FAILED_TEXT, .48, .41), label('失败 · 重试', .63, .47)])
+                + [*(chat_lines if chat_lines is not None else
                             [label(line, .42, .53 + .025 * i) for i, line in enumerate(media.DRAFT.splitlines())])],
+                'chat-crop': [label(media.FAILED_TEXT, .48, .48),
+                              *(label(line, .42, .7 + .04 * i) for i, line in enumerate(media.DRAFT.splitlines()))],
                 'my-files': [label('我的iPhone', .5, .126), label('Toxee', .175, .363)]
                 + ([label('取消', .88, .126), search] if labelled_navigation_cancel else []),
+                'recents': [label('最近项目', .5, .126), label('浏览', .71, .95)],
+                'system-permission': [label(permission_prompt or '', .50, .41), label("Don't Allow", .25, .60)],
                 'files-search': [label('搜索', .23, .135), label('取消', .88, .135)],
                 'toxee-files': [label('Toxee', .5, .126), search]
                 + ([] if no_catalog else [label('AtlasDocuments', .50, .36)]),
+                'toxee-loading': [label('Toxee', .50, .126), label('浏览', .71, .95)],
                 'atlas-files': [label('AtlasDocuments', .5, .126), search, label('AtlasRoute.txt', .18, .36)],
+                'atlas-loading': [label('AtlasDocuments', .5, .126), label('浏览', .71, .95)],
             }[current]
 
         def native_button(labels, names, **_):
@@ -61,28 +87,63 @@ class ToxeeNativePickerTest(unittest.TestCase):
 
         def click(point):
             nonlocal screen
-            if screen == 'files-search':
+            if screen == 'system-permission':
+                events.append('deny-system-permission')
                 screen = 'my-files'
+            elif screen == 'files-search':
+                screen = 'my-files'
+            elif screen == 'recents' and point['y'] > .85:
+                screen = 'toxee-files'
             elif point['x'] > .7 and point['y'] < .23:
                 screen = 'phone'
             elif screen == 'my-files':
-                screen = 'toxee-files'
+                screen = 'toxee-loading' if slow_folder_items else 'toxee-files'
             elif screen == 'toxee-files':
-                screen = 'atlas-files'
+                screen = ('phone' if point['y'] > .85 else
+                          'atlas-loading' if slow_folder_items else 'atlas-files')
             elif screen == 'atlas-files':
                 screen = 'phone'
 
         def open_picker(*_, **__):
-            nonlocal screen
-            screen = 'files-search' if active_search else 'my-files'
+            nonlocal screen, covered
+            events.append('tap-picker')
+            covered = native_cover_without_ocr
+            screen = ('system-permission' if permission_prompt else 'phone' if no_panel else 'presenting' if slow_open else
+                      'files-search' if active_search else 'recents' if browse_direct_to_app else 'my-files')
+
+        def probe_tool(tool, **_):
+            if permission_prompt and tool == 'ext.mcp.toolkit.l3_native_cover_probe':
+                return {'ok': True, 'supported': True, 'presented': screen not in ('phone', 'system-permission')}
+            if (native_cover_without_ocr or content_ocr_only) and tool == 'ext.mcp.toolkit.l3_native_cover_probe':
+                return {'ok': True, 'supported': True, 'presented': covered}
+            return {'ok': True, 'physicalInset': 724.0}
+
+        def run_tool(tool, **_):
+            nonlocal covered
+            if tool == 'l3_native_cover_dismiss':
+                events.append('dismiss-native-cover')
+                covered = False
+            return {'ok': True}
 
         def open_chat(*_):
+            events.append('chat')
+            if fail_chat_after_files and 'files' in events:
+                raise RuntimeError('attachment route still blocks the real chat')
             if obstruct_chat:
                 open_picker()
 
-        def wait(probe, name, _seconds):
+        def wait(probe, name, seconds):
+            if slow_open and name == 'native iOS Files sheet':
+                with patch.object(capture.time, 'monotonic', lambda: now):
+                    return capture.wait_for(probe, name, seconds)
+            if slow_folder_items and name == 'native Files action toward AtlasDocuments':
+                with patch.object(capture.time, 'monotonic', lambda: now):
+                    return capture.wait_for(probe, name, seconds)
             if value := probe():
                 return value
+            if permission_prompt and name == 'native iOS Files sheet' and screen == 'my-files':
+                if value := probe():
+                    return value
             raise RuntimeError(f'Timed out waiting for {name}')
 
         driver.command.side_effect = screenshot
@@ -90,6 +151,8 @@ class ToxeeNativePickerTest(unittest.TestCase):
         native.labels.side_effect = labels
         native.button.side_effect = native_button
         native.click.side_effect = click
+        ui.call.side_effect = probe_tool
+        ui.l3.side_effect = run_tool
         ui.tap_at_key.side_effect = open_picker
         facts = {'commit': 'a' * 40, 'ui_kernel_sha256': 'b' * 64}
         history = {'renderMessages': [{'text': media.FAILED_TEXT, 'status': 3}],
@@ -97,12 +160,18 @@ class ToxeeNativePickerTest(unittest.TestCase):
         with TemporaryDirectory() as directory:
             scratch = Path(directory)
             request = {'device': 'owned-sim', 'source': scratch, 'output': scratch / 'out', 'jobs': jobs}
-            with patch.object(media, 'open_files'), patch.object(media, 'home_open', side_effect=open_chat), \
+            with patch.object(media, 'open_files', side_effect=lambda *_: events.append('files')), \
+                    patch.object(media, 'home_open', side_effect=open_chat), \
                     patch.object(media, 'read_history', return_value=history), patch.object(media.time, 'sleep'):
                 try:
                     media.capture_media(driver, request, scratch / 'Toxee.app', 'bundle', '1.0', facts, rows, scratch)
                 except RuntimeError as error:
+                    rejected = scratch / 'out/diagnostics/toxee-ios/media/rejected/native-chat-light.png'
+                    if rejected.is_file():
+                        events.append(f'rejected:{rejected.read_text()}')
                     return rows, screen, str(error)
+                if content_ocr_only and rows:
+                    events.append('published:' + (scratch / 'out' / rows[0]['image']).read_text())
         return rows, screen, ''
 
     def test_open_picker_detects_current_local_directory_without_footer_tabs(self):
@@ -154,3 +223,99 @@ class ToxeeNativePickerTest(unittest.TestCase):
         ])
         self.assertEqual(rows, [])
         self.assertIn('native iOS light chat', error)
+
+    def test_files_waits_after_slow_first_capture_and_warms_the_native_recognizer(self):
+        events = []
+        rows, _, error = self.capture({('toxee-media-picker', 'main')}, slow_open=True, events=events)
+        self.assertEqual(error, '')
+        self.assertEqual([row['key'] for row in rows], ['toxee-media-picker/main'])
+        self.assertEqual(events[:3], ['files', 'ocr:phone', 'tap-picker'])
+
+    def test_failed_attachment_cannot_precede_and_block_required_chat(self):
+        events = []
+        rows, screen, error = self.capture({('toxee-chat-states', 'main'), ('toxee-media-picker', 'main')},
+                                           events=events, no_catalog=True, fail_chat_after_files=True)
+        self.assertEqual([row['key'] for row in rows], ['toxee-chat-states/main'])
+        self.assertLess(events.index('chat'), events.index('files'))
+        self.assertEqual(screen, 'phone')
+        self.assertIn('AtlasDocuments', error)
+
+    def test_picker_timeout_records_only_whitelisted_native_markers(self):
+        rows, _, error = self.capture({('toxee-media-picker', 'main')}, no_panel=True)
+        self.assertEqual(rows, [])
+        self.assertIn('title=none, footer=none, search=inactive', error)
+        self.assertNotIn(media.FAILED_TEXT, error)
+
+    def test_browse_deep_links_into_toxee_without_a_local_location_list(self):
+        rows, screen, error = self.capture({('toxee-media-picker', 'main')}, browse_direct_to_app=True)
+        self.assertEqual(error, '')
+        self.assertEqual([row['key'] for row in rows], ['toxee-media-picker/main'])
+        self.assertEqual(screen, 'phone')
+
+    def test_rejected_native_chat_keeps_capture_diagnostic_and_boolean_markers(self):
+        events = []
+        rows, _, error = self.capture({('toxee-chat-states', 'main')}, obstruct_chat=True, events=events)
+        self.assertEqual(rows, [])
+        self.assertIn('rejected:my-files', events)
+        self.assertIn('layer=files', error)
+        self.assertIn('keyboardTop=0.724', error)
+        self.assertIn('failedText=false, draftFirst=false, draftSecond=false', error)
+
+    def test_waits_for_current_folder_items_without_pressing_the_browse_footer(self):
+        rows, _, error = self.capture({('toxee-media-picker', 'main')}, slow_folder_items=True)
+        self.assertEqual(error, '')
+        self.assertEqual([row['key'] for row in rows], ['toxee-media-picker/main'])
+
+    def test_cleans_an_isolated_known_attachment_cover_without_requiring_ocr(self):
+        events = []
+        rows, _, error = self.capture({('toxee-media-picker', 'main')}, no_panel=True,
+                                      native_cover_without_ocr=True, events=events)
+        self.assertEqual(rows, [])
+        self.assertIn('native iOS Files sheet', error)
+        self.assertEqual(events.count('dismiss-native-cover'), 1)
+
+    def test_chat_uses_production_open_hook_and_waits_for_exact_composer_binding(self):
+        ui, driver = Mock(), Mock()
+        peer = 'A' * 64
+        bindings = iter(['B' * 64, peer.lower()])
+
+        def query(tool, **_):
+            if tool == 'ext.mcp.toolkit.l3_composer_send':
+                return {'ok': True, 'seam': 'mobile', 'boundUserID': next(bindings), 'boundGroupID': None}
+            return {'ok': True, 'supported': True, 'presented': False}
+
+        def wait(probe, _label, _seconds):
+            self.assertFalse(probe())
+            return self.assertTrue(probe())
+
+        ui.call.side_effect = query
+        ui.skill.side_effect = AssertionError('fixed message widget type is unrelated to composer binding')
+        driver.wait_for.side_effect = wait
+        media.home_open(driver, ui, 'ios', {'peer': peer}, peer)
+        ui.l3.assert_any_call('l3_open_chat', userId=peer)
+        ui.require.assert_called_once_with(key='message_attachment_options_button')
+
+    def test_crop_recovers_exact_chat_anchors_and_still_publishes_original_system_png(self):
+        events = []
+        rows, _, error = self.capture({('toxee-chat-states', 'main')}, content_ocr_only=True, events=events)
+        self.assertEqual(error, '')
+        self.assertEqual(rows[0]['checks']['foregroundChatOCR'], 'chat-content')
+        self.assertIn('ocr:chat-crop', events)
+        self.assertIn('published:phone', events)
+
+    def test_system_permission_is_denied_even_without_an_app_native_cover(self):
+        events = []
+        rows, screen, error = self.capture({('toxee-media-picker', 'main')}, events=events,
+                                           permission_prompt='Allow "Toxee" to use your microphone?')
+        self.assertEqual(error, '')
+        self.assertEqual([row['key'] for row in rows], ['toxee-media-picker/main'])
+        self.assertEqual(events.count('deny-system-permission'), 1)
+        self.assertEqual(screen, 'phone')
+
+    def test_an_unrelated_system_permission_is_not_clicked(self):
+        events = []
+        rows, _, error = self.capture({('toxee-media-picker', 'main')}, events=events,
+                                      permission_prompt='Allow "Other App" to use your microphone?')
+        self.assertEqual(rows, [])
+        self.assertIn('native iOS Files sheet', error)
+        self.assertNotIn('deny-system-permission', events)
