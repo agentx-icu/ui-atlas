@@ -112,10 +112,21 @@ def working_inputs(repo, visited=None, *, versioned=True, output=None):
     names.update(str((repo / name).with_name("pubspec_overrides.yaml").relative_to(repo))
                  for name in list(names) if Path(name).name == "pubspec.yaml"
                  and (repo / name).with_name("pubspec_overrides.yaml").is_file())
-    names = sorted(name for name in names
-                   if (output is None or not (repo / name).is_relative_to(output))
-                   and not any(parent.as_posix() in pins or (repo / parent).is_symlink()
-                               for parent in Path(name).parents))
+    visible = set()
+    for name in names:
+        if output is not None and (repo / name).is_relative_to(output):
+            continue
+        for path in reversed(Path(name).parents):
+            parent = path.as_posix()
+            if parent in pins:
+                break
+            if (repo / path).is_symlink():
+                # The link replaces the old directory, even when Git ignores it.
+                visible.add(parent)
+                break
+        else:
+            visible.add(name)
+    names = sorted(visible)
     for name in names:
         path = repo / name
         contained_path(repo, path)

@@ -97,7 +97,9 @@ class SourceSnapshotTest(unittest.TestCase):
         source.git(self.repo, *identity, 'commit', '-m', 'Track the original directory')
         source.git(self.repo, 'mv', 'lib', 'src')
         (self.repo / 'src/widget.dart').write_text('worktree change')
+        (self.repo / '.gitignore').write_text('lib\n')
         original.symlink_to('src', target_is_directory=True)
+        self.assertNotIn('lib', source.git_files(self.repo))
 
         record, inputs = self.lock()
         checkout = self.root / 'checkout'
@@ -105,6 +107,24 @@ class SourceSnapshotTest(unittest.TestCase):
         self.assertTrue((checkout / 'lib').is_symlink())
         self.assertEqual((checkout / 'lib/widget.dart').read_text(), 'worktree change')
         self.assertEqual((checkout / 'lib').resolve(), checkout / 'src')
+
+    def test_ignored_external_link_cannot_replace_a_tracked_directory(self):
+        from shutil import rmtree
+
+        directory = self.repo / 'lib'
+        directory.mkdir()
+        (directory / 'widget.dart').write_text('tracked')
+        source.git(self.repo, 'add', '.')
+        source.git(self.repo, '-c', 'user.name=Sample', '-c', 'user.email=test@example.invalid',
+                   'commit', '-m', 'Track directory')
+        outside = self.root / 'outside'
+        outside.mkdir()
+        rmtree(directory)
+        (self.repo / '.gitignore').write_text('lib\n')
+        directory.symlink_to(outside, target_is_directory=True)
+        self.assertNotIn('lib', source.git_files(self.repo))
+        with self.assertRaisesRegex(ValueError, '符号链接.*越出'):
+            self.lock()
 
     def test_offline_checkout_uses_locally_cached_submodule_commit(self):
         from shutil import rmtree
