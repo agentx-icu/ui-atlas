@@ -8,7 +8,7 @@ from urllib.parse import unquote, urlsplit
 from .catalog import HISTORICAL, archive
 from .evidence import review_targets, validate, validate_review, validate_saved_review
 from .ocr import screen_text
-from .model import APPS, DATA, PLATFORMS, SLUG, anchor, capture_path, detail_id, detail_path, publishable, read_json, write_json, write_text
+from .model import APPS, DATA, PLATFORMS, SLUG, anchor, capture_path, detail_id, detail_path, digest, publishable, read_json, write_json, write_text
 
 LABEL = {"flutter-content": "Flutter 内容层", "native-window": "macOS 原生窗口",
          "system-screen": "系统屏幕", "unknown": "层级未核实"}
@@ -156,9 +156,20 @@ def grouping(entries, key):
     return result
 
 
-def navigable_run(root, manifest):
+def navigable_run(root, manifest, checked):
     from .navigation import Links, check_links
 
+    navigation = read_json(capture_path(root, "navigation.json"))
+    if navigation.get("errors") != []:
+        return False
+    if "manifest_sha256" in navigation:
+        if navigation["manifest_sha256"] != digest(manifest):
+            return False
+    else:
+        summary = read_json(capture_path(root, "summary.json"))
+        if (summary.get("run_id") != manifest["run_id"] or summary.get("capture_complete") is not True
+                or summary.get("navigation_errors") != 0 or summary.get("frames") != len(checked["frames"])):
+            return False
     pages = {"review/report.html", "compare/index.html"}
     pages.update(detail_path(job) for job in manifest["jobs"])
     if any(not (root / page).is_file() or (root / page).is_symlink() for page in pages | {"index.html"}):
@@ -191,7 +202,8 @@ def prior_runs(root):
 
 def complete_run(root, manifest):
     try:
-        return navigable_run(root, manifest) and publishable(manifest, validate(root, manifest))
+        checked = validate(root, manifest)
+        return publishable(manifest, checked) and navigable_run(root, manifest, checked)
     except (AttributeError, KeyError, OSError, TypeError, ValueError):
         return False
 
@@ -210,7 +222,7 @@ def choose_baseline(root, manifest, output, workspace):
             continue
         try:
             checked = validate(path, old)
-            usable = requested or (publishable(old, checked) and navigable_run(path, old))
+            usable = requested or (publishable(old, checked) and navigable_run(path, old, checked))
         except (AttributeError, KeyError, OSError, TypeError, ValueError):
             continue
         if usable:

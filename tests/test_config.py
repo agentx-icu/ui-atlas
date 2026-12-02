@@ -107,3 +107,16 @@ class ScopeTest(unittest.TestCase):
             self.assertEqual(names, ['sample'])
             self.assertEqual([job['app'] for job in jobs], ['sample'])
             self.assertEqual(gaps, [])
+
+    def test_platform_filter_locks_only_apps_with_jobs_on_that_platform(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            apps = {app: {'adapter': str(root / app)} for app in ('sample', 'other')}
+            for app, platform in (('sample', 'macos'), ('other', 'ios')):
+                write_json(root / app / 'scenes.json', [dict(scene='form', platform=platform, title='Form',
+                           frame='main', entry='Open', expected=['visible'])])
+            config = {'apps': apps, 'locale': 'zh-Hans'}
+            names, jobs, gaps = expand(config, None, None, platforms=['macos'])
+            self.assertEqual(names, ['sample'])
+            self.assertEqual([job['app'] for job in jobs], ['sample'])
+            self.assertEqual(gaps, [])

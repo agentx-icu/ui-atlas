@@ -30,7 +30,7 @@ def run(args, cwd=None, *, timeout=120, capture=False, check=True, env=None):
     )
 
 
-def bootstrap(source):
+def bootstrap(source, *, worktree=False):
     command = ["dart", "tool/bootstrap_deps.dart"]
     ready = run([*command, "--offline-check-only"], source, check=False)
     if ready.returncode:
@@ -48,7 +48,8 @@ def bootstrap(source):
             env[f"GIT_CONFIG_VALUE_{count}"] = "https://github.com/agentx-icu/"
             env["GIT_CONFIG_COUNT"] = str(count + 1)
         run(command, source, timeout=360, env=env)
-    locked = run(["git", "rev-parse", "HEAD:third_party/tim2tox"],
+    pin = ":third_party/tim2tox" if worktree else "HEAD:third_party/tim2tox"
+    locked = run(["git", "rev-parse", pin],
                  source, capture=True).stdout.strip()
     actual = run(["git", "rev-parse", "HEAD"], source / "third_party/tim2tox",
                  capture=True).stdout.strip()
@@ -218,7 +219,7 @@ def capture(request):
         runtime = "macOS " + run(["sw_vers", "-productVersion"], capture=True).stdout.strip()
         app = project / "build/macos/Build/Products/Debug/DitMesh.app"
 
-    bootstrap(source)
+    bootstrap(source, worktree=source_record.get("mode") == "worktree")
     for test in ADAPTER.glob("atlas_*test.dart"):
         shutil.copyfile(test, project / "integration_test" / test.name)
     for part in ADAPTER.glob("atlas_catalog_*.dart"):

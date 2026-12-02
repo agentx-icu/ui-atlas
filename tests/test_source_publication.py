@@ -5,7 +5,7 @@ from pathlib import Path
 from test_contract import png
 from ui_atlas import source
 from ui_atlas.cli import finalize
-from ui_atlas.model import image_path, normalized_jobs, read_json, sha_file, write_json
+from ui_atlas.model import digest, image_path, normalized_jobs, read_json, sha_file, write_json
 from ui_atlas.render import publish, render
 
 
@@ -116,6 +116,7 @@ class SourceSnapshotTest(unittest.TestCase):
         self.assertEqual((self.repo / submodule / 'native.txt').read_text(), 'dirty local checkout')
 
     def test_worktree_submodule_replaces_files_from_previous_gitlink(self):
+        from shutil import rmtree
         from unittest.mock import patch
 
         upstream = self.root / 'module-upstream'
@@ -135,10 +136,13 @@ class SourceSnapshotTest(unittest.TestCase):
         source.git(self.repo / 'module', 'fetch', '--no-tags', 'origin', pin)
         source.git(self.repo / 'module', 'checkout', '--detach', pin)
         (self.repo / 'module' / 'new-only').write_text('new pin and draft')
+        rmtree(upstream)
         record, inputs = self.lock()
         checkout = self.root / 'checkout'
         with patch.dict(source.GIT_ENV, {'GIT_ALLOW_PROTOCOL': 'file'}):
             source.isolated_checkout(self.repo, checkout, record, inputs)
+            # The built-in adapters bootstrap their dependencies using this command.
+            source.git(checkout, 'submodule', 'update', '--init', '--recursive')
         self.assertEqual(source.git(checkout / 'module', 'rev-parse', 'HEAD'), pin)
         self.assertFalse((checkout / 'module' / 'old-only').exists())
         self.assertEqual((checkout / 'module' / 'new-only').read_text(), 'new pin and draft')
@@ -150,7 +154,7 @@ class SourceSnapshotTest(unittest.TestCase):
         asset = package / 'asset.txt'
         asset.write_text('locked')
         (self.repo / 'pubspec.yaml').write_text(
-            "dependencies:\n  package: {path: '../package #1'}  # local\n"
+            'dependencies: {"package": {path: "../package #1"}}  # local\n'
             "dependency_overrides:\n  package: {\n    'path': '../package #1'  # override\n  }\n"
         )
         record, inputs = self.lock()
@@ -164,6 +168,37 @@ class SourceSnapshotTest(unittest.TestCase):
         asset.write_text('changed after freezing')
         self.assertEqual((frozen / 'asset.txt').read_text(), 'locked')
         self.assertNotEqual(self.lock()[0]['fingerprint'], record['fingerprint'])
+
+    def test_submodule_deletion_is_not_restored_from_parent_commit(self):
+        from shutil import rmtree
+
+        upstream = self.root / 'old-module'
+        upstream.mkdir()
+        identity = ('-c', 'user.name=Sample', '-c', 'user.email=test@example.invalid')
+        source.git(upstream, 'init', '-b', 'main')
+        source.git(upstream, *identity, 'commit', '--allow-empty', '-m', 'Module')
+        source.git(self.repo, '-c', 'protocol.file.allow=always', 'submodule', 'add', '--', str(upstream), 'module')
+        source.git(self.repo, *identity, 'commit', '-am', 'Pin module')
+        rmtree(self.repo / 'module')
+        for state in ('unstaged', 'staged'):
+            with self.subTest(state=state):
+                if state == 'staged':
+                    source.git(self.repo, 'rm', '-f', 'module')
+                record, inputs = self.lock()
+                checkout = self.root / state
+                self.assertEqual(source.isolated_checkout(self.repo, checkout, record, inputs), [])
+                self.assertFalse((checkout / 'module').exists())
+
+    def test_committed_internal_absolute_symlink_is_rebased_in_worktree_mode(self):
+        link = self.repo / 'tracked-link'
+        link.symlink_to(self.repo / 'tracked')
+        source.git(self.repo, 'add', 'tracked-link')
+        source.git(self.repo, '-c', 'user.name=Sample', '-c', 'user.email=test@example.invalid',
+                   'commit', '-m', 'Track link')
+        record, inputs = self.lock()
+        checkout = self.root / 'checkout'
+        source.isolated_checkout(self.repo, checkout, record, inputs)
+        self.assertEqual((checkout / link.name).resolve(), checkout / 'tracked')
 
     def test_internal_absolute_symlink_is_rebased_to_the_frozen_checkout(self):
         (self.repo / "link").symlink_to(self.repo / "tracked")
@@ -244,7 +279,7 @@ class SourceSnapshotTest(unittest.TestCase):
         package = self.root / "package #1"
         package.mkdir()
         (package / "pubspec.yaml").write_text("name: package\n")
-        (self.repo / "pubspec.yaml").write_text("dependencies:\n  package:\n    path: '../package #1'  # local\n")
+        (self.repo / "pubspec.yaml").write_text('dependencies:\n  package:\n    path: "../package #1"  # local\n')
         record, inputs = self.lock()
         checkout = self.root / "checkout"
         source.isolated_checkout(self.repo, checkout, record, inputs)
@@ -309,6 +344,7 @@ class PublicationTest(unittest.TestCase):
         (root / "review/report.html").write_text('<p>Review</p>')
         (root / "compare").mkdir()
         (root / "compare/index.html").write_text('<p>Compare</p>')
+        write_json(root / "navigation.json", {"manifest_sha256": digest(manifest), "errors": []})
         return root, manifest
 
     def latest_run(self):
@@ -357,6 +393,29 @@ class PublicationTest(unittest.TestCase):
         publish(current, self.output, manifest, True)
         self.assertFalse(publish(current, self.output, manifest, False))
         self.assertEqual(self.latest_run(), good.name)
+
+    def test_fallback_ignores_a_resumed_run_before_final_render(self):
+        good, _ = self.make_run('older', '2026-11-29T00:00:00+00:00')
+        interrupted, completed = self.make_run('interrupted', '2026-11-30T00:00:00+00:00')
+        completed['locale'] = 'zh-Hans'
+        completed['sources']['sample'].update(branch='refs/heads/main', resolved_at=completed['created'])
+        planned = completed | {'frames': {}}
+        write_json(interrupted / 'manifest.json', planned)
+        self.assertFalse(finalize(interrupted, planned, self.output, self.output)['capture_complete'])
+        write_json(interrupted / 'manifest.json', completed)
+
+        current, manifest = self.make_run('current', '2026-12-01T00:00:00+00:00')
+        self.assertFalse(publish(current, self.output, manifest, False))
+        self.assertEqual(self.latest_run(), good.name)
+
+    def test_fallback_accepts_an_existing_completed_legacy_run(self):
+        prior, complete = self.make_run('prior', '2026-11-30T00:00:00+00:00')
+        write_json(prior / 'navigation.json', {'errors': []})
+        write_json(prior / 'summary.json', {'run_id': prior.name, 'capture_complete': True,
+                   'frames': len(complete['frames']), 'navigation_errors': 0})
+        current, manifest = self.make_run('current', '2026-12-01T00:00:00+00:00')
+        self.assertFalse(publish(current, self.output, manifest, False))
+        self.assertEqual(self.latest_run(), prior.name)
 
     def test_missing_pointer_recovers_the_newest_completed_run(self):
         older, before = self.make_run("older", "2026-11-29T00:00:00+00:00")

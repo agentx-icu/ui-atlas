@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from ui_atlas.model import DATA
 
@@ -68,6 +69,18 @@ class DitmeshEvidenceTest(unittest.TestCase):
     def test_missing_stage_stays_missing(self):
         self.assertEqual(self.publish("active"), 0)
         self.assertFalse(self.output.exists())
+
+    def test_bootstrap_checks_frozen_index_pin_for_worktree_mode(self):
+        def output(args, cwd, **kwargs):
+            from subprocess import CompletedProcess
+
+            expected = 'old' if args[-1] == 'HEAD:third_party/tim2tox' else 'frozen'
+            return CompletedProcess(args, 0, stdout=expected)
+
+        with patch.object(CAPTURE, 'run', side_effect=output):
+            CAPTURE.bootstrap(self.root, worktree=True)
+            with self.assertRaisesRegex(RuntimeError, 'pin mismatch'):
+                CAPTURE.bootstrap(self.root)
 
 
 if __name__ == "__main__":

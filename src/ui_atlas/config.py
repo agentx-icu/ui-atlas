@@ -81,9 +81,10 @@ def expand(config, apps, scenes, pilot=False, platforms=None):
         if missing:
             raise ValueError("未登记场景 " + "、".join(sorted(missing)))
         jobs = matched
+        gaps = []
+    if scenes or platforms:
         selected = {job["app"] for job in jobs}
         names = [name for name in names if name in selected]
-        gaps = []
     routes, anchors = {}, set()
     for job in jobs:
         identity, path = detail_id(job), detail_path(job)
