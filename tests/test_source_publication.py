@@ -311,6 +311,26 @@ class SourceSnapshotTest(unittest.TestCase):
         self.assertTrue((frozen_leaf / "asset-link").exists())
         self.assertEqual((frozen_leaf / "asset-link").read_text(), "locked")
 
+    def test_nested_build_source_is_frozen_without_package_build_artifacts(self):
+        package = self.root / 'package'
+        dart_source = package / 'lib/build/builder.dart'
+        dart_source.parent.mkdir(parents=True)
+        dart_source.write_text('library builder;')
+        artifacts = package / 'build'
+        artifacts.mkdir()
+        (artifacts / 'generated').write_text('original build')
+        (package / 'pubspec.yaml').write_text('name: package\n')
+        (self.repo / 'pubspec.yaml').write_text('dependencies:\n  package: {path: ../package}\n')
+        record, inputs = self.lock()
+        source.isolated_checkout(self.repo, self.root / 'checkout', record, inputs)
+        frozen = next((self.root / 'path-dependencies').iterdir())
+        self.assertEqual((frozen / dart_source.relative_to(package)).read_text(), 'library builder;')
+        self.assertFalse((frozen / artifacts.name).exists())
+        (artifacts / 'generated').write_text('new build')
+        self.assertEqual(self.lock()[0]['fingerprint'], record['fingerprint'])
+        dart_source.write_text('library changed;')
+        self.assertNotEqual(self.lock()[0]['fingerprint'], record['fingerprint'])
+
 
 class PublicationTest(unittest.TestCase):
     def setUp(self):

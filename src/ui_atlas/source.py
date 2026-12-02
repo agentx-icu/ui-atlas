@@ -103,10 +103,20 @@ def local_dependencies(repo, names):
 
 
 def directory_files(dependency):
-    ignored = {".git", ".dart_tool", "build", "Pods"}
-    return sorted(str(path.relative_to(dependency)) for path in dependency.rglob("*")
-                  if ignored.isdisjoint(path.relative_to(dependency).parts)
-                  and (path.is_symlink() or path.is_file()))
+    inputs = []
+    for directory, dirs, files in os.walk(dependency):
+        root = Path(directory)
+        ignored = {".git"}
+        if root == dependency or "pubspec.yaml" in files:
+            ignored.update({".dart_tool", "build"})
+        if root == dependency or "Podfile" in files:
+            ignored.add("Pods")
+        dirs[:] = [name for name in dirs if name not in ignored]
+        for name in files + dirs:
+            path = root / name
+            if name != ".git" and (path.is_symlink() or path.is_file()):
+                inputs.append(str(path.relative_to(dependency)))
+    return sorted(inputs)
 
 
 def working_inputs(repo, visited=None, *, versioned=True, output=None):
