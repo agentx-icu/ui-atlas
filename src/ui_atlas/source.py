@@ -7,6 +7,7 @@ import subprocess
 from pathlib import Path
 
 from .model import digest, now, sha_file
+from .pubspec import dependency_paths
 
 GIT_ENV = {**os.environ, "GIT_TERMINAL_PROMPT": "0",
            "GIT_SSH_COMMAND": os.environ.get("GIT_SSH_COMMAND", "ssh -o BatchMode=yes -o ConnectTimeout=10")}
@@ -51,34 +52,6 @@ def contained_path(root, path):
     return target
 
 
-PATH_KEY = r"""(?:path|'path'|"path")"""
-QUOTED_PATH = r"'(?:[^'\r\n]|'')*'" r'|"(?:[^"\\\r\n]|\\.)*"'
-BLOCK_PATH = re.compile(
-    rf"(?m)^[ \t]+{PATH_KEY}[ \t]*:[ \t]*(?P<value>{QUOTED_PATH}|(?:[^#\r\n]|(?<=\S)#)+?)"
-    r"(?:[ \t]+#.*|[ \t]*)$"
-)
-FLOW_PATH = re.compile(
-    rf"[{{,]\s*{PATH_KEY}[ \t]*:\s*(?P<value>{QUOTED_PATH}|(?:[^,{{}}\[\]#\r\n]|(?<=\S)#)+?)"
-    r"(?=\s*(?:(?<!\S)#[^\r\n]*[\r\n]+\s*)?[,}])",
-)
-YAML_QUOTED_OR_COMMENT = re.compile(rf"{QUOTED_PATH}|(?<!\S)#[^\r\n]*")
-
-
-def path_declarations(text):
-    # Match flow entries only when their opening delimiter is outside a scalar or comment.
-    ignored = iter(YAML_QUOTED_OR_COMMENT.finditer(text))
-    token = next(ignored, None)
-    flow = []
-    for declaration in FLOW_PATH.finditer(text):
-        while token is not None and token.end() <= declaration.start():
-            token = next(ignored, None)
-        if token is None or declaration.start() < token.start():
-            flow.append(declaration)
-    by_offset = {match.start("value"): match for match in BLOCK_PATH.finditer(text)}
-    by_offset.update((match.start("value"), match) for match in flow)
-    return [by_offset[offset] for offset in sorted(by_offset)]
-
-
 def pubspec_files(repo, names):
     for name in names:
         path = repo / name
@@ -87,18 +60,13 @@ def pubspec_files(repo, names):
 
 
 def path_dependency(pubspec, value):
-    value = value.strip()
-    if value.startswith("'"):
-        value = value[1:-1].replace("''", "'")
-    elif value.startswith('"'):
-        value = json.loads(value)
     return (pubspec.parent / value).resolve()
 
 
 def local_dependencies(repo, names):
     for pubspec in pubspec_files(repo, names):
-        for declaration in path_declarations(pubspec.read_text()):
-            dependency = path_dependency(pubspec, declaration["value"])
+        for declaration in dependency_paths(pubspec, pubspec.read_text(encoding="utf-8")):
+            dependency = path_dependency(pubspec, declaration.value)
             if not dependency.is_relative_to(repo) and (dependency / "pubspec.yaml").is_file():
                 yield dependency
 
@@ -329,26 +297,24 @@ def freeze_dependencies(repo, destination, inputs):
                 copy_dependencies(source / name, target / name, identity[2])
         for pubspec in pubspec_files(source, spec["files"]):
             rendered = target / pubspec.relative_to(source)
-
-            def rewrite(match):
-                dependency = path_dependency(pubspec, match["value"])
+            text = rendered.read_text(encoding="utf-8")
+            updated = text
+            for declaration in reversed(dependency_paths(pubspec, text)):
+                dependency = path_dependency(pubspec, declaration.value)
                 frozen = locations.get(dependency)
                 if frozen is None and dependency.is_relative_to(source) and (dependency / "pubspec.yaml").is_file():
                     frozen = target / dependency.relative_to(source)
-                if frozen is not None and path_dependency(rendered, match["value"]) != frozen.resolve():
+                if frozen is not None and path_dependency(rendered, declaration.value) != frozen.resolve():
                     value = os.path.relpath(frozen, rendered.parent)
                     if not re.fullmatch(r"[A-Za-z0-9_./-]+", value):
-                        value = "'" + value.replace("'", "''") + "'"
-                    return value
-                return match["value"]
-
-            text = rendered.read_text()
-            updated = text
-            for match in reversed(path_declarations(text)):
-                start, end = match.span("value")
-                updated = updated[:start] + rewrite(match) + updated[end:]
+                        value = json.dumps(value, ensure_ascii=False)
+                    start, end = declaration.start, declaration.end
+                    line_breaks = re.search(r"(?:\n[ \t]*)+$", text[start:end])
+                    if line_breaks:
+                        value += line_breaks[0]
+                    updated = updated[:start] + value + updated[end:]
             if updated != text:
-                rendered.write_text(updated)
+                rendered.write_text(updated, encoding="utf-8")
 
     copy_dependencies(repo, destination, inputs)
 

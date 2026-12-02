@@ -7,6 +7,7 @@ name = "ui-atlas"
 version = "0.1.1"
 description = "Local real-app Flutter screenshot capture and evidence review"
 requires-python = ">=3.11"
+dependencies = ["PyYAML>=6.0.2,<7"]
 readme = "README.md"
 
 [project.scripts]

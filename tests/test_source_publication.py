@@ -214,6 +214,42 @@ class SourceSnapshotTest(unittest.TestCase):
         self.assertIn('  # block\n', rendered)
         self.assertIn('  # flow\n', rendered)
 
+    def test_yaml_path_alias_rewrites_only_the_dependency_use(self):
+        package = self.root / 'shared'
+        package.mkdir()
+        (package / 'pubspec.yaml').write_text('name: shared\n')
+        asset = package / 'source.txt'
+        asset.write_text('locked')
+        (self.repo / 'pubspec.yaml').write_text(
+            f"shared_path: &shared '{package}'\n"
+            'other: *shared\n'
+            'dependencies: {shared: {path: *shared}}\n'
+        )
+        record, inputs = self.lock()
+        checkout = self.root / 'checkout'
+        source.isolated_checkout(self.repo, checkout, record, inputs)
+        rendered = (checkout / 'pubspec.yaml').read_text()
+        self.assertIn(f"shared_path: &shared '{package}'\nother: *shared\n", rendered)
+        self.assertIn('{path: ../path-dependencies/', rendered)
+        frozen = next((self.root / 'path-dependencies').iterdir())
+        asset.write_text('changed')
+        self.assertEqual((frozen / 'source.txt').read_text(), 'locked')
+        self.assertNotEqual(self.lock()[0]['fingerprint'], record['fingerprint'])
+
+    def test_folded_pubspec_path_preserves_the_following_key(self):
+        package = self.root / 'shared'
+        package.mkdir()
+        (package / 'pubspec.yaml').write_text('name: shared\n')
+        (self.repo / 'pubspec_overrides.yaml').write_text(
+            f'dependency_overrides:\n  shared:\n    path: >-\n      {package}\nnext: kept\n'
+        )
+        record, inputs = self.lock()
+        checkout = self.root / 'checkout'
+        source.isolated_checkout(self.repo, checkout, record, inputs)
+        rendered = (checkout / 'pubspec_overrides.yaml').read_text()
+        self.assertIn('path: ../path-dependencies/', rendered)
+        self.assertTrue(rendered.endswith('\nnext: kept\n'))
+
     def test_submodule_deletion_is_not_restored_from_parent_commit(self):
         from shutil import rmtree
 
