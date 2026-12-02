@@ -270,6 +270,24 @@ class SourceSnapshotTest(unittest.TestCase):
                 self.assertEqual(source.isolated_checkout(self.repo, checkout, record, inputs), [])
                 self.assertFalse((checkout / 'module').exists())
 
+    def test_removed_gitlink_with_untracked_checkout_is_copied_once(self):
+        upstream = self.root / 'former-submodule'
+        upstream.mkdir()
+        identity = ('-c', 'user.name=Sample', '-c', 'user.email=test@example.invalid')
+        source.git(upstream, 'init', '-b', 'main')
+        (upstream / 'source.txt').write_text('cached content')
+        source.git(upstream, 'add', '.')
+        source.git(upstream, *identity, 'commit', '-m', 'Module')
+        source.git(self.repo, '-c', 'protocol.file.allow=always', 'submodule', 'add', '--', str(upstream), 'module')
+        source.git(self.repo, *identity, 'commit', '-am', 'Pin module')
+        source.git(self.repo, 'rm', '--cached', 'module')
+        (self.repo / 'module/source.txt').write_text('local content')
+
+        record, inputs = self.lock()
+        checkout = self.root / 'checkout'
+        self.assertEqual(source.isolated_checkout(self.repo, checkout, record, inputs), [])
+        self.assertEqual((checkout / 'module/source.txt').read_text(), 'local content')
+
     def test_committed_internal_absolute_symlink_is_rebased_in_worktree_mode(self):
         link = self.repo / 'tracked-link'
         link.symlink_to(self.repo / 'tracked')

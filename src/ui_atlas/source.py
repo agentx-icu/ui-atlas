@@ -25,7 +25,7 @@ def git(repo, *args, timeout=180, binary=False):
 
 def git_files(repo):
     paths = git(repo, "ls-files", "-z", "--cached", "--others", "--exclude-standard", binary=True)
-    return sorted({os.fsdecode(path) for path in paths.split(b"\0") if path})
+    return sorted({os.fsdecode(path).rstrip("/") for path in paths.split(b"\0") if path})
 
 
 def tracked_paths(repo, *command):

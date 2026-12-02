@@ -174,6 +174,17 @@ def validate(root, manifest):
     for keys in duplicates.values():
         if len({key.split("/")[1] for key in keys}) > 1:
             warnings.append(dict(code="duplicate-image", keys=keys, message="多个场景原图相同，核对是否为预期同画面"))
+    for job in manifest["jobs"]:
+        key, result_key = job["key"], action_result_key(job)
+        if key == result_key or key not in valid or result_key not in valid:
+            continue
+        first, second = valid[key], valid[result_key]
+        if not same_capture_attempt(first, second):
+            problem = dict(key=key, code="action-attempt-mismatch", message="触发帧和结果帧须在同一批次采集")
+            if first.get("capture_attempt") is None and second.get("capture_attempt") is None:
+                warnings.append(problem)
+            else:
+                errors.append(problem)
     return dict(errors=errors, warnings=warnings, frames=valid)
 
 
