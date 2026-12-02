@@ -174,14 +174,14 @@ class SourceSnapshotTest(unittest.TestCase):
         package.mkdir()
         (package / 'pubspec.yaml').write_text('name: example\n')
         (self.repo / 'pubspec.yaml').write_text(
-            'dependencies:\n  example:\n    path: ../example#variant  # block\n'
-            'dependency_overrides: {example: {path: ../example#variant}}  # flow\n'
+            'dependencies:\n  example:\n    path : ../example#variant  # block\n'
+            'dependency_overrides: {example: {path : ../example#variant}}  # flow\n'
         )
         record, inputs = self.lock()
         checkout = self.root / 'checkout'
         source.isolated_checkout(self.repo, checkout, record, inputs)
         rendered = (checkout / 'pubspec.yaml').read_text()
-        self.assertEqual(rendered.count('path: ../path-dependencies/'), 2)
+        self.assertEqual(rendered.count('path : ../path-dependencies/'), 2)
         self.assertIn('  # block\n', rendered)
         self.assertIn('  # flow\n', rendered)
 

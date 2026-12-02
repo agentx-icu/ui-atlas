@@ -7,10 +7,12 @@ import tempfile
 import time
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from test_contract import png
 from ui_atlas.model import image_path, normalized_jobs, read_json, write_json
-from ui_atlas.runner import import_shard, process_identity
+from ui_atlas.runner import execute, import_shard, process_identity
+from ui_atlas.source import adapter_hash
 
 
 class ShardImportTest(unittest.TestCase):
@@ -39,6 +41,48 @@ class ShardImportTest(unittest.TestCase):
             self.assertEqual((output / image_path(saved)).read_bytes(), image.read_bytes())
             self.assertEqual({row['key'] for row in errors}, {job['key'] for job in jobs[:-1]})
             self.assertEqual(read_json(output / 'evidence/sample-macos.json'), list(manifest['frames'].values()))
+
+    def test_interruption_during_import_preserves_the_completed_receipt_for_resume(self):
+        with tempfile.TemporaryDirectory() as folder:
+            workspace = Path(folder).resolve()
+            root, adapter = workspace / 'run', workspace / 'adapter'
+            adapter.mkdir()
+            (adapter / 'capture.py').touch()
+            job, = normalized_jobs('sample', [dict(scene='form', platform='macos', frame='main',
+                                                    title='Form', entry='Open', expected=['visible'])])
+            commit = 'a' * 40
+            manifest = dict(run_id='run', scope='subset', scope_apps=['sample'], version_mode='worktree',
+                            frames={}, sources={}, errors=[], attempts=[], resources=[], gaps=[], jobs=[job])
+            source = dict(mode='worktree', commit=commit, fingerprint='source', adapter_sha256=adapter_hash(adapter))
+            config = dict(workspace=str(workspace), locale='zh-Hans', timeout=5, apps={
+                'sample': dict(path=str(workspace / 'repo'), adapter=str(adapter))})
+
+            def driver(_root, _manifest, command, _log, _timeout):
+                request = read_json(Path(command[-1]))
+                stage = Path(request['output'])
+                relative = image_path(job)
+                image = stage / relative
+                image.parent.mkdir(parents=True)
+                image.write_bytes(png())
+                write_json(stage / 'evidence/sample-macos.json', [dict(key=job['key'], image=relative,
+                    layer='flutter-content', caption='Form', steps=['Open'], observed=['visible'],
+                    conditions=['Fixture'], device='Mac', runtime='macOS', logical_size=[2, 3], build=commit)])
+
+            with (
+                patch('ui_atlas.runner.freeze', side_effect=lambda *_: ({'sample': (source, None)}, [])),
+                patch('ui_atlas.runner.isolated_checkout', return_value=[]),
+                patch('ui_atlas.runner.capture_driver', side_effect=driver) as capture,
+            ):
+                with patch('ui_atlas.runner.import_shard', side_effect=KeyboardInterrupt):
+                    execute(root, manifest, config)
+                stage = root / '.work/sample/macos'
+                self.assertTrue((stage / 'evidence/sample-macos.json').is_file())
+                self.assertTrue((stage / image_path(job)).is_file())
+                execute(root, manifest, config, resume=True)
+            self.assertEqual(capture.call_count, 1)
+            self.assertEqual(manifest['attempts'][0]['status'], 'recovered')
+            self.assertIn(job['key'], manifest['frames'])
+            self.assertFalse((root / '.work').exists())
 
 
 class ResumeCheckpointTest(unittest.TestCase):

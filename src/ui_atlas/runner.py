@@ -528,6 +528,7 @@ def execute(root, manifest, config, *, resume=False):
     pending = [job for job in manifest["jobs"] if job.get("driver", True) and job["key"] not in checked]
     sim = None
     sim_problem = None
+    interrupted = False
     try:
         for app, (source, inputs) in frozen.items():
             jobs = [job for job in pending if job["app"] == app]
@@ -604,9 +605,10 @@ def execute(root, manifest, config, *, resume=False):
                     attempt["ended"] = now()
                     save(root, manifest)
     except KeyboardInterrupt:
+        interrupted = True
         manifest["errors"].append(dict(stage="capture", message="采集被中断，已保留完成的帧"))
     finally:
-        cleanup(root, manifest)
+        cleanup(root, manifest, preserve_receipts=interrupted)
         for resource in manifest["resources"]:
             if resource["status"] != "released":
                 manifest["errors"].append(dict(stage="cleanup", message=f'待清理资源 {resource}'))

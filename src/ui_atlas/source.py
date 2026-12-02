@@ -54,11 +54,11 @@ def contained_path(root, path):
 PATH_KEY = r"""(?:path|'path'|"path")"""
 QUOTED_PATH = r"'(?:[^'\r\n]|'')*'" r'|"(?:[^"\\\r\n]|\\.)*"'
 BLOCK_PATH = re.compile(
-    rf"(?m)^[ \t]+{PATH_KEY}:[ \t]*(?P<value>{QUOTED_PATH}|(?:[^#\r\n]|(?<=\S)#)+?)"
+    rf"(?m)^[ \t]+{PATH_KEY}[ \t]*:[ \t]*(?P<value>{QUOTED_PATH}|(?:[^#\r\n]|(?<=\S)#)+?)"
     r"(?:[ \t]+#.*|[ \t]*)$"
 )
 FLOW_PATH = re.compile(
-    rf"[{{,]\s*{PATH_KEY}:\s*(?P<value>{QUOTED_PATH}|(?:[^,{{}}\[\]#\r\n]|(?<=\S)#)+?)"
+    rf"[{{,]\s*{PATH_KEY}[ \t]*:\s*(?P<value>{QUOTED_PATH}|(?:[^,{{}}\[\]#\r\n]|(?<=\S)#)+?)"
     r"(?=\s*(?:(?<!\S)#[^\r\n]*[\r\n]+\s*)?[,}])",
 )
 YAML_QUOTED_OR_COMMENT = re.compile(rf"{QUOTED_PATH}|(?<!\S)#[^\r\n]*")
