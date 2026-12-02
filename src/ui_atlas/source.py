@@ -361,10 +361,22 @@ def verify_checkout_links(checkout):
             verify_checkout_links(path)
 
 
+def upstream_origin(repo):
+    try:
+        origin = git(repo, "remote", "get-url", "origin")
+    except ValueError:
+        return None
+    if origin and not origin.startswith(("/", "~")) and ":" not in origin.partition("/")[0]:
+        return str((repo / origin).resolve())
+    return origin
+
+
 def clone_cached_submodule(source, target, commit):
     if not (source / ".git").exists():
         raise ValueError(f"缺少已初始化的子模块：{source}")
     git(source, *OFFLINE_GIT, "clone", "--shared", "--no-checkout", "--", str(source), str(target))
+    if origin := upstream_origin(source):
+        git(target, "remote", "set-url", "origin", origin)
     try:
         git(target, *OFFLINE_GIT, "checkout", "--detach", commit)
     except ValueError as exc:
@@ -388,8 +400,9 @@ def isolated_checkout(repo, destination, record, inputs):
     verify_input_files(record)
     offline = OFFLINE_GIT if record["mode"] == "offline" else ()
     git(repo, *offline, "clone", "--shared", "--no-checkout", "--", str(repo), str(destination))
-    if record["mode"] == "remote":
-        git(destination, "remote", "set-url", "origin", git(repo, "remote", "get-url", "origin"))
+    origin = upstream_origin(repo)
+    if origin:
+        git(destination, "remote", "set-url", "origin", origin)
     try:
         git(destination, *offline, "cat-file", "-e", f'{record["commit"]}^{{commit}}')
     except ValueError:
@@ -404,11 +417,7 @@ def isolated_checkout(repo, destination, record, inputs):
         checkout_cached_submodules(repo, destination)
     elif (destination / ".gitmodules").is_file():
         # Private recursive submodules frequently use HTTPS while the main repo uses SSH.
-        try:
-            origin = git(repo, "remote", "get-url", "origin")
-        except ValueError:
-            origin = ""
-        rewrite = re.match(r"git@([^:/]+):([^/]+)/", origin)
+        rewrite = re.match(r"git@([^:/]+):([^/]+)/", origin or "")
         options = []
         if rewrite:
             host, organization = rewrite.groups()

@@ -147,6 +147,35 @@ class SourceSnapshotTest(unittest.TestCase):
         self.assertFalse((checkout / 'module' / 'old-only').exists())
         self.assertEqual((checkout / 'module' / 'new-only').read_text(), 'new pin and draft')
 
+    def test_worktree_resolves_relative_submodule_urls_against_upstream(self):
+        from unittest.mock import patch
+
+        upstream = self.root / 'upstream'
+        child, parent = upstream / 'child.git', upstream / 'parent.git'
+        identity = ('-c', 'user.name=Sample', '-c', 'user.email=test@example.invalid')
+        for repo in (child, parent):
+            repo.mkdir(parents=True)
+            source.git(repo, 'init', '-b', 'main')
+        (child / 'native.txt').write_text('nested pin')
+        source.git(child, 'add', '.')
+        source.git(child, *identity, 'commit', '-m', 'Nested dependency')
+        source.git(parent, '-c', 'protocol.file.allow=always', 'submodule', 'add', '--', '../child.git', 'nested')
+        source.git(parent, *identity, 'commit', '-am', 'Pin nested dependency')
+        source.git(self.repo, 'remote', 'add', 'origin', '../upstream/root.git')
+        source.git(self.repo, '-c', 'protocol.file.allow=always', 'submodule', 'add', '--', '../parent.git', 'module')
+        source.git(self.repo, *identity, 'commit', '-am', 'Pin parent dependency')
+
+        for state in ('cached', 'uninitialized'):
+            with self.subTest(state=state):
+                if state == 'uninitialized':
+                    source.git(self.repo, 'submodule', 'deinit', '-f', '--', 'module')
+                self.assertFalse((self.repo / 'module/nested/.git').exists())
+                record, inputs = self.lock()
+                checkout = self.root / state
+                with patch.dict(source.GIT_ENV, {'GIT_ALLOW_PROTOCOL': 'file'}):
+                    source.isolated_checkout(self.repo, checkout, record, inputs)
+                self.assertEqual((checkout / 'module/nested/native.txt').read_text(), 'nested pin')
+
     def test_inline_yaml_path_dependency_is_frozen_and_rewritten(self):
         package = self.root / 'package #1'
         package.mkdir()
