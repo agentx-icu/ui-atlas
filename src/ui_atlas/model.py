@@ -24,6 +24,11 @@ def frame_key(job):
     return "/".join(job[key] for key in ("app", "scene", "platform", "locale", "theme", "frame"))
 
 
+def action_result_key(job):
+    evidence = job.get("next_action_evidence")
+    return frame_key(job | {"frame": evidence}) if evidence else job["key"]
+
+
 def detail_id(job):
     return "/".join(job[key] for key in ("app", "scene", "platform"))
 
@@ -121,8 +126,8 @@ def normalized_jobs(app, items, locale="zh-Hans"):
         raise ValueError(f"{app} 的多帧使用同一个图像路径")
     for job in result.values():
         evidence = job.get("next_action_evidence")
-        if evidence is not None and (not isinstance(evidence, str) or not job.get("next_action")
-                                     or frame_key(job | {"frame": evidence}) not in result):
+        if evidence is not None and (not isinstance(evidence, str) or not evidence or not job.get("next_action")
+                                     or action_result_key(job) not in result):
             raise ValueError(f'缺少已登记的下一步结果帧：{job["key"]}')
     return list(result.values())
 

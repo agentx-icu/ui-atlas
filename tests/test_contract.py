@@ -79,6 +79,16 @@ class ContractTest(unittest.TestCase):
                   "next_action": "verified", "trace": trace}
         receipt = {"run_id": "one", "review_schema": 2, "frames": [before]}
         self.assertEqual(validate_review(self.manifest, checked, receipt)["frames"][0]["trace"], trace)
+        row["capture_attempt"] = 1
+        frames[result["key"]]["capture_attempt"] = 2
+        self.assertIsNone(review_trace_candidate(self.job, row, frames))
+        with self.assertRaises(ValueError):
+            validate_review(self.manifest, checked, receipt)
+        frames[result["key"]]["capture_attempt"] = 1
+        self.assertEqual(review_trace_candidate(self.job, row, frames), trace)
+        self.manifest["attempts"] = [{"app": "toxee", "platform": "ios"} for _ in range(2)]
+        legacy_frames = validate(self.root, self.manifest)["frames"]
+        self.assertIsNone(review_trace_candidate(self.job, legacy_frames[self.job["key"]], legacy_frames))
         before["trace"] = trace | {"frame": self.job["key"], "sha256": row["sha256"], "steps": row["steps"]}
         with self.assertRaises(ValueError):
             validate_review(self.manifest, checked, receipt)

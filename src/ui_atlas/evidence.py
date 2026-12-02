@@ -3,9 +3,9 @@ import re
 import struct
 import sys
 import zlib
-from collections import defaultdict
+from collections import Counter, defaultdict
 
-from .model import APPS, anchor, capture_path, detail_id, detail_path, frame_key, image_path, sha_file
+from .model import APPS, action_result_key, anchor, capture_path, detail_id, detail_path, image_path, sha_file
 
 SIGNATURE = b"\x89PNG\r\n\x1a\n"
 CHANNELS = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}
@@ -99,6 +99,8 @@ def inspect_png(path):
 def validate(root, manifest):
     errors, warnings, valid = [], [], {}
     duplicates = defaultdict(list)
+    attempts = Counter((attempt.get("app"), attempt.get("platform"))
+                       for attempt in manifest.get("attempts", []) if isinstance(attempt, dict))
     for job in manifest["jobs"]:
         key = job["key"]
 
@@ -166,6 +168,8 @@ def validate(root, manifest):
                     error("caption-unsupported", message)
         if initial_error_count == len(errors):
             valid[key] = row | {"sha256": checksum, "size": [width, height]}
+            if row.get("capture_attempt") is None and attempts[job["app"], job["platform"]] > 1:
+                valid[key]["capture_attempt_unverified"] = True
             duplicates[checksum].append(key)
     for keys in duplicates.values():
         if len({key.split("/")[1] for key in keys}) > 1:
@@ -206,14 +210,20 @@ def detail_route_matches(item, job, legacy):
     return stops == [path]
 
 
+def same_capture_attempt(first, second):
+    return (not first.get("capture_attempt_unverified") and not second.get("capture_attempt_unverified")
+            and first.get("capture_attempt") == second.get("capture_attempt"))
+
+
 def review_trace_candidate(job, row, frames=None):
     action = job.get("next_action")
     if not action or row.get("next_action_checked") != action:
         return None
-    evidence = job.get("next_action_evidence")
-    key = frame_key(job | {"frame": evidence}) if evidence else job["key"]
-    result = (frames or {}).get(key) if evidence else row
+    key = action_result_key(job)
+    result = row if key == job["key"] else (frames or {}).get(key)
     if not result or not text_list(result.get("steps")):
+        return None
+    if key != job["key"] and not same_capture_attempt(row, result):
         return None
     return {"frame": key, "sha256": result["sha256"], "action": action, "steps": list(result["steps"])}
 
@@ -335,9 +345,8 @@ def validate_saved_review(manifest, checked, review):
             if isinstance(key, str) and item.get("next_action") == "verified" and isinstance(item.get("trace"), dict):
                 trace = item["trace"]
                 job = targets[key]
-                role = job.get("next_action_evidence", job["frame"])
                 if (job.get("next_action") and trace.get("action") == job["next_action"]
-                        and trace.get("frame") == frame_key(job | {"frame": role})
+                        and trace.get("frame") == action_result_key(job)
                         and trace != review_trace_candidate(job, current[key], current)):
                     item = item | {"next_action": "unverified", "trace": {"reason": "原复验结果有变化，需核对当前证据。"}}
                     adjusted = True

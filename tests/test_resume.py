@@ -11,11 +11,27 @@ from unittest.mock import patch
 
 from test_contract import png
 from ui_atlas.model import image_path, normalized_jobs, read_json, write_json
-from ui_atlas.runner import execute, import_shard, process_identity
+from ui_atlas.runner import execute, import_shard, pending_jobs, process_identity
 from ui_atlas.source import adapter_hash
 
 
 class ShardImportTest(unittest.TestCase):
+    def test_resume_repeats_linked_action_frames_from_one_attempt(self):
+        spec = dict(scene='form', platform='macos', title='Form', entry='Open', expected=['visible'])
+        jobs = normalized_jobs('sample', [
+            spec | dict(frame='trigger', next_action='open', next_action_evidence='result'),
+            spec | dict(frame='result', next_action='finish', next_action_evidence='confirmation'),
+            spec | dict(frame='confirmation'),
+            spec | dict(frame='unrelated'),
+        ])
+        trigger, result, confirmation, unrelated = [job['key'] for job in jobs]
+        frames = {key: {'capture_attempt': 1} for key in (trigger, result, unrelated)}
+        self.assertEqual([job['key'] for job in pending_jobs(jobs, frames)], [trigger, result, confirmation])
+        frames[confirmation] = {'capture_attempt': 2}
+        self.assertEqual([job['key'] for job in pending_jobs(jobs, frames)], [trigger, result, confirmation])
+        frames[confirmation] = {'capture_attempt': 1}
+        self.assertEqual(pending_jobs(jobs, frames), [])
+
     def test_bad_receipt_rows_do_not_discard_later_approved_frames(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
@@ -35,7 +51,7 @@ class ShardImportTest(unittest.TestCase):
                 {'key': saved['key'], 'image': image_path(saved)},
             ])
             manifest = {'frames': {}, 'sources': {'sample': {'fingerprint': 'source'}}}
-            count, errors = import_shard(output, manifest, jobs, stage)
+            count, errors = import_shard(output, manifest, jobs, stage, attempt=1)
             self.assertEqual(count, 1)
             self.assertEqual(set(manifest['frames']), {saved['key']})
             self.assertEqual((output / image_path(saved)).read_bytes(), image.read_bytes())

@@ -16,8 +16,8 @@ from uuid import uuid4
 
 from .catalog import archive_counts
 from .config import doctor, expand
-from .evidence import inspect_png, validate
-from .model import SCHEMA, capture_path, image_path, now, read_json, sha_file, write_json, write_text
+from .evidence import inspect_png, same_capture_attempt, validate
+from .model import SCHEMA, action_result_key, capture_path, image_path, now, read_json, sha_file, write_json, write_text
 from .source import adapter_hash, isolated_checkout, lock_source, snapshot_input_files, verify_input_files
 
 MANIFEST = "manifest.json"
@@ -372,7 +372,7 @@ def collect_diagnostics(root, staging, attempt_number):
                 continue
 
 
-def import_shard(root, manifest, jobs, staging, *, retained=()):
+def import_shard(root, manifest, jobs, staging, *, attempt, retained=()):
     app, platform = jobs[0]["app"], jobs[0]["platform"]
     evidence = capture_path(staging, f"evidence/{app}-{platform}.json")
     if not evidence.is_file():
@@ -417,6 +417,7 @@ def import_shard(root, manifest, jobs, staging, *, retained=()):
         manifest["frames"][key] = row | {
             **{field: job[field] for field in ("app", "scene", "platform", "locale", "theme", "frame")},
             "input_fingerprint": manifest["sources"][app]["fingerprint"],
+            "capture_attempt": attempt,
             "captured_at": row.get("captured_at", now()),
             "sha256": checksum,
         }
@@ -464,7 +465,8 @@ def recover_staged_shards(root, manifest, frozen):
                 raise ValueError("分片的外部输入副本与本轮锁定计划不一致")
             verify_input_files(source)
             verify_input_files(source, inputs)
-            imported, problems = import_shard(root, manifest, jobs, stage, retained=retained)
+            retained_attempt = {key for key, row in retained.items() if row.get("capture_attempt") == index}
+            imported, problems = import_shard(root, manifest, jobs, stage, attempt=index, retained=retained_attempt)
             attempt["recovered_frames"] = imported
             if problems:
                 attempt["frame_errors"] = problems
@@ -507,6 +509,25 @@ def reconcile_platform_gaps(root, manifest):
     manifest["gaps"] = gaps
 
 
+def pending_jobs(jobs, frames):
+    active = {job["key"]: job for job in jobs if job.get("driver", True)}
+    pending = active.keys() - frames.keys()
+    links = []
+    for key, job in active.items():
+        result = action_result_key(job)
+        if result != key and result in active:
+            links.append({key, result})
+            if key in frames and result in frames and not same_capture_attempt(frames[key], frames[result]):
+                pending.add(key)
+    previous = None
+    while previous != pending:
+        previous = pending.copy()
+        for pair in links:
+            if pair & pending:
+                pending.update(pair)
+    return [job for key, job in active.items() if key in pending]
+
+
 def execute(root, manifest, config, *, resume=False):
     if resume:
         cleanup(root, manifest, scratch=False)
@@ -525,7 +546,7 @@ def execute(root, manifest, config, *, resume=False):
     reconcile_platform_gaps(root, manifest)
     save(root, manifest)
     checked = validate(root, manifest)["frames"]
-    pending = [job for job in manifest["jobs"] if job.get("driver", True) and job["key"] not in checked]
+    pending = pending_jobs(manifest["jobs"], checked)
     sim = None
     sim_problem = None
     interrupted = False
@@ -590,7 +611,7 @@ def execute(root, manifest, config, *, resume=False):
                             raise ValueError("适配器在采集期间发生变化")
                         verify_input_files(source)
                         verify_input_files(source, input_files)
-                        _, problems = import_shard(root, manifest, shard, staging)
+                        _, problems = import_shard(root, manifest, shard, staging, attempt=len(manifest["attempts"]))
                         if problems:
                             attempt["frame_errors"] = problems
                             manifest["errors"].extend(problems)
