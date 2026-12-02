@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from collections import Counter
 from contextlib import contextmanager
 from pathlib import Path
 from uuid import uuid4
@@ -373,44 +374,58 @@ def collect_diagnostics(root, staging, attempt_number):
 
 def import_shard(root, manifest, jobs, staging, *, retained=()):
     app, platform = jobs[0]["app"], jobs[0]["platform"]
-    evidence = staging / "evidence" / f"{app}-{platform}.json"
+    evidence = capture_path(staging, f"evidence/{app}-{platform}.json")
     if not evidence.is_file():
-        return 0
+        return 0, []
     approved = {job["key"]: job for job in jobs}
     candidates = read_json(evidence)
-    if not isinstance(candidates, list) or any(not isinstance(row, dict) for row in candidates):
+    if not isinstance(candidates, list):
         raise ValueError("采集驱动须返回由帧记录对象组成的数组")
-    keys = [row.get("key") for row in candidates]
-    if (any(not isinstance(key, str) for key in keys)
-            or len(keys) != len(set(keys)) or not set(keys).issubset(approved)):
-        raise ValueError("采集驱动返回了重复或不属于本批的帧")
+    keys = Counter(row["key"] for row in candidates if isinstance(row, dict) and isinstance(row.get("key"), str))
     imported = 0
-    for row in candidates:
-        if row["key"] in retained:
+    errors = []
+    for index, row in enumerate(candidates, 1):
+        key = row.get("key") if isinstance(row, dict) else None
+        try:
+            if not isinstance(key, str) or key not in approved:
+                raise ValueError("记录缺少本批帧标识")
+            if key in retained:
+                continue
+            if keys[key] != 1:
+                raise ValueError("帧标识重复")
+            job = approved[key]
+            relative = image_path(job)
+            if row.get("image") != relative:
+                raise ValueError("驱动帧路径与批次计划不符")
+            source = capture_path(staging, relative)
+            if source.is_symlink() or not source.is_file():
+                raise ValueError("原图缺失或不是独立文件")
+            destination = capture_path(root, relative)
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            temporary = destination.with_name(f".{destination.name}-{uuid4().hex}.tmp")
+            try:
+                shutil.copyfile(source, temporary)
+                checksum = sha_file(temporary)
+                os.replace(temporary, destination)
+            finally:
+                temporary.unlink(missing_ok=True)
+        except (OSError, ValueError) as exc:
+            label = key if isinstance(key, str) else f"记录 {index}"
+            errors.append(dict(app=app, platform=platform, stage="frame-import", key=label,
+                               message=f"{label} · {exc}"))
             continue
-        job = approved[row["key"]]
-        relative = image_path(job)
-        if row.get("image") != relative:
-            raise ValueError(f'驱动帧路径与批次计划不符 {row.get("key")}')
-        source = capture_path(staging, relative)
-        if source.is_symlink() or not source.is_file():
-            continue
-        destination = capture_path(root, relative)
-        destination.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(source, destination.with_suffix(".tmp"))
-        os.replace(destination.with_suffix(".tmp"), destination)
-        manifest["frames"][row["key"]] = row | {
+        manifest["frames"][key] = row | {
             **{field: job[field] for field in ("app", "scene", "platform", "locale", "theme", "frame")},
             "input_fingerprint": manifest["sources"][app]["fingerprint"],
             "captured_at": row.get("captured_at", now()),
-            "sha256": sha_file(destination),
+            "sha256": checksum,
         }
         imported += 1
         save(root, manifest)
     write_json(root / "evidence" / f"{app}-{platform}.json",
                [row for key, row in manifest["frames"].items() if key.startswith(app + "/")
                 and key.split("/")[2] == platform])
-    return imported
+    return imported, errors
 
 
 def recover_staged_shards(root, manifest, frozen):
@@ -449,7 +464,10 @@ def recover_staged_shards(root, manifest, frozen):
                 raise ValueError("分片的外部输入副本与本轮锁定计划不一致")
             verify_input_files(source)
             verify_input_files(source, inputs)
-            attempt["recovered_frames"] = import_shard(root, manifest, jobs, stage, retained=retained)
+            imported, problems = import_shard(root, manifest, jobs, stage, retained=retained)
+            attempt["recovered_frames"] = imported
+            if problems:
+                attempt["frame_errors"] = problems
             attempt["status"] = "recovered" if attempt["recovered_frames"] else "interrupted"
         except (TypeError, KeyError, ValueError, OSError) as exc:
             attempt.update(status="interrupted", recovery_error=str(exc))
@@ -571,8 +589,11 @@ def execute(root, manifest, config, *, resume=False):
                             raise ValueError("适配器在采集期间发生变化")
                         verify_input_files(source)
                         verify_input_files(source, input_files)
-                        import_shard(root, manifest, shard, staging)
-                    attempt["status"] = "finished"
+                        _, problems = import_shard(root, manifest, shard, staging)
+                        if problems:
+                            attempt["frame_errors"] = problems
+                            manifest["errors"].extend(problems)
+                    attempt["status"] = "failed" if problems else "finished"
                 except KeyboardInterrupt:
                     attempt["status"] = "interrupted"
                     raise

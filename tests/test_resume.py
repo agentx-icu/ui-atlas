@@ -9,8 +9,36 @@ import unittest
 from pathlib import Path
 
 from test_contract import png
-from ui_atlas.model import read_json, write_json
-from ui_atlas.runner import process_identity
+from ui_atlas.model import image_path, normalized_jobs, read_json, write_json
+from ui_atlas.runner import import_shard, process_identity
+
+
+class ShardImportTest(unittest.TestCase):
+    def test_bad_receipt_rows_do_not_discard_later_approved_frames(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            stage, output = root / 'stage', root / 'run'
+            jobs = normalized_jobs('sample', [dict(scene='form', platform='macos', frame=frame,
+                                   title='Form', entry='Open', expected=['visible'])
+                                   for frame in ('bad-path', 'duplicate', 'missing', 'saved')])
+            bad_path, duplicate, missing, saved = jobs
+            image = stage / image_path(saved)
+            image.parent.mkdir(parents=True)
+            image.write_bytes(png())
+            write_json(stage / 'evidence/sample-macos.json', [
+                {'key': bad_path['key'], 'image': '../unapproved.png'},
+                {'key': duplicate['key'], 'image': image_path(duplicate)},
+                {'key': duplicate['key'], 'image': image_path(duplicate)},
+                {'key': missing['key'], 'image': image_path(missing)},
+                {'key': saved['key'], 'image': image_path(saved)},
+            ])
+            manifest = {'frames': {}, 'sources': {'sample': {'fingerprint': 'source'}}}
+            count, errors = import_shard(output, manifest, jobs, stage)
+            self.assertEqual(count, 1)
+            self.assertEqual(set(manifest['frames']), {saved['key']})
+            self.assertEqual((output / image_path(saved)).read_bytes(), image.read_bytes())
+            self.assertEqual({row['key'] for row in errors}, {job['key'] for job in jobs[:-1]})
+            self.assertEqual(read_json(output / 'evidence/sample-macos.json'), list(manifest['frames'].values()))
 
 
 class ResumeCheckpointTest(unittest.TestCase):

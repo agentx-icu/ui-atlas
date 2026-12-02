@@ -169,6 +169,22 @@ class SourceSnapshotTest(unittest.TestCase):
         self.assertEqual((frozen / 'asset.txt').read_text(), 'locked')
         self.assertNotEqual(self.lock()[0]['fingerprint'], record['fingerprint'])
 
+    def test_unquoted_path_retains_hash_without_yaml_comment_whitespace(self):
+        package = self.root / 'example#variant'
+        package.mkdir()
+        (package / 'pubspec.yaml').write_text('name: example\n')
+        (self.repo / 'pubspec.yaml').write_text(
+            'dependencies:\n  example:\n    path: ../example#variant  # block\n'
+            'dependency_overrides: {example: {path: ../example#variant}}  # flow\n'
+        )
+        record, inputs = self.lock()
+        checkout = self.root / 'checkout'
+        source.isolated_checkout(self.repo, checkout, record, inputs)
+        rendered = (checkout / 'pubspec.yaml').read_text()
+        self.assertEqual(rendered.count('path: ../path-dependencies/'), 2)
+        self.assertIn('  # block\n', rendered)
+        self.assertIn('  # flow\n', rendered)
+
     def test_submodule_deletion_is_not_restored_from_parent_commit(self):
         from shutil import rmtree
 
