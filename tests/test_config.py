@@ -72,3 +72,38 @@ class ScopeTest(unittest.TestCase):
             config = {'apps': {'sample': {'adapter': folder}}, 'locale': 'zh-Hans'}
             with self.assertRaisesRegex(ValueError, '帧.*定位'):
                 expand(config, None, None)
+
+    def test_plan_only_reports_platform_exceptions_for_unverified_source(self):
+        import io
+        import json
+        from contextlib import redirect_stdout
+        from unittest.mock import patch
+
+        from ui_atlas.cli import main
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            adapter = root / 'adapter'
+            write_json(root / 'ui-atlas.json', {'apps': {'toxee': {'path': '.', 'adapter': 'adapter'}}})
+            write_json(adapter / 'scenes.json', [dict(scene='form', platform='macos', title='Form',
+                       frame='main', entry='Open', expected=['visible'])])
+            write_json(adapter / 'archive-reconciliation.json', [dict(app='toxee', scene='historic',
+                       platform='ios', disposition='out-of-scope', verified_commit='previous', basis='Feature gate')])
+            source = {'mode': 'remote', 'branch': 'refs/heads/main', 'commit': 'new', 'resolved_at': 'now'}
+            output = io.StringIO()
+            with patch('ui_atlas.runner.doctor', return_value={}), patch('ui_atlas.cli.freeze',
+                    return_value=({'toxee': (source, None)}, [])), redirect_stdout(output):
+                self.assertEqual(main(['run', '--workspace', str(root), '--plan-only']), 0)
+            self.assertEqual(json.loads(output.getvalue())['gaps'], 1)
+
+    def test_scene_filter_locks_only_the_apps_present_in_the_selection(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            apps = {app: {'adapter': str(root / app)} for app in ('sample', 'other')}
+            write_json(root / 'sample' / 'scenes.json', [dict(scene='form', platform='macos', title='Form',
+                       frame='main', entry='Open', expected=['visible'])])
+            config = {'apps': apps, 'locale': 'zh-Hans'}
+            names, jobs, gaps = expand(config, None, ['form'])
+            self.assertEqual(names, ['sample'])
+            self.assertEqual([job['app'] for job in jobs], ['sample'])
+            self.assertEqual(gaps, [])

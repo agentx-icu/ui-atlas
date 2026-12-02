@@ -115,6 +115,56 @@ class SourceSnapshotTest(unittest.TestCase):
         self.assertTrue(any(line.lstrip().startswith(pin) for line in submodules))
         self.assertEqual((self.repo / submodule / 'native.txt').read_text(), 'dirty local checkout')
 
+    def test_worktree_submodule_replaces_files_from_previous_gitlink(self):
+        from unittest.mock import patch
+
+        upstream = self.root / 'module-upstream'
+        upstream.mkdir()
+        identity = ('-c', 'user.name=Sample', '-c', 'user.email=test@example.invalid')
+        source.git(upstream, 'init', '-b', 'main')
+        (upstream / 'old-only').write_text('original pin')
+        source.git(upstream, 'add', '.')
+        source.git(upstream, *identity, 'commit', '-m', 'Pin A')
+        source.git(self.repo, '-c', 'protocol.file.allow=always', 'submodule', 'add', '--', str(upstream), 'module')
+        source.git(self.repo, *identity, 'commit', '-am', 'Pin dependency A')
+        source.git(upstream, 'rm', 'old-only')
+        (upstream / 'new-only').write_text('new pin')
+        source.git(upstream, 'add', '.')
+        source.git(upstream, *identity, 'commit', '-m', 'Pin B')
+        pin = source.git(upstream, 'rev-parse', 'HEAD')
+        source.git(self.repo / 'module', 'fetch', '--no-tags', 'origin', pin)
+        source.git(self.repo / 'module', 'checkout', '--detach', pin)
+        (self.repo / 'module' / 'new-only').write_text('new pin and draft')
+        record, inputs = self.lock()
+        checkout = self.root / 'checkout'
+        with patch.dict(source.GIT_ENV, {'GIT_ALLOW_PROTOCOL': 'file'}):
+            source.isolated_checkout(self.repo, checkout, record, inputs)
+        self.assertEqual(source.git(checkout / 'module', 'rev-parse', 'HEAD'), pin)
+        self.assertFalse((checkout / 'module' / 'old-only').exists())
+        self.assertEqual((checkout / 'module' / 'new-only').read_text(), 'new pin and draft')
+
+    def test_inline_yaml_path_dependency_is_frozen_and_rewritten(self):
+        package = self.root / 'package #1'
+        package.mkdir()
+        (package / 'pubspec.yaml').write_text('name: package\n')
+        asset = package / 'asset.txt'
+        asset.write_text('locked')
+        (self.repo / 'pubspec.yaml').write_text(
+            "dependencies:\n  package: {path: '../package #1'}  # local\n"
+            "dependency_overrides:\n  package: {\n    'path': '../package #1'  # override\n  }\n"
+        )
+        record, inputs = self.lock()
+        checkout = self.root / 'checkout'
+        source.isolated_checkout(self.repo, checkout, record, inputs)
+        frozen = next((self.root / 'path-dependencies').iterdir())
+        rendered = (checkout / 'pubspec.yaml').read_text()
+        self.assertIn('{path: ../path-dependencies/', rendered)
+        self.assertIn("'path': ../path-dependencies/", rendered)
+        self.assertIn('  # override\n  }', rendered)
+        asset.write_text('changed after freezing')
+        self.assertEqual((frozen / 'asset.txt').read_text(), 'locked')
+        self.assertNotEqual(self.lock()[0]['fingerprint'], record['fingerprint'])
+
     def test_internal_absolute_symlink_is_rebased_to_the_frozen_checkout(self):
         (self.repo / "link").symlink_to(self.repo / "tracked")
         record, inputs = self.lock()

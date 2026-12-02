@@ -12,7 +12,7 @@ from .evidence import REVIEW_SCHEMA, review_targets, review_trace_candidate, val
 from .model import SCHEMA, SLUG, capture_path, detail_path, publishable, read_json, write_json
 from .navigation import check_links
 from .render import anchor, publish, render
-from .runner import MANIFEST, cleanup, execute, freeze, locked, new_manifest, run_id, save
+from .runner import MANIFEST, cleanup, execute, freeze, locked, new_manifest, reconcile_platform_gaps, run_id, save
 
 
 def output_options(parser):
@@ -163,6 +163,7 @@ def main(argv=None):
                 if args.plan_only:
                     frozen, manifest["errors"] = freeze(config, manifest["scope_apps"], manifest)
                     manifest["sources"] = {app: record for app, (record, _) in frozen.items()}
+                    reconcile_platform_gaps(root, manifest)
                     save(root, manifest)
                 else:
                     execute(root, manifest, config)

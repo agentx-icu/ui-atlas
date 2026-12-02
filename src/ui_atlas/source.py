@@ -42,9 +42,31 @@ def contained_path(root, path):
     return target
 
 
-PATH_DECLARATION = re.compile(
-    r"""(?m)^(?P<indent>[ \t]+path:[ \t]*)(?P<value>'(?:[^'\r\n]|'')*'|"(?:[^"\\\r\n]|\\.)*"|[^#\r\n]+?)(?P<tail>[ \t]*(?:#.*)?)$"""
+PATH_KEY = r"""(?:path|'path'|"path")"""
+QUOTED_PATH = r"""'(?:[^'\r\n]|'')*'|"(?:[^"\\\r\n]|\\.)*"""
+BLOCK_PATH = re.compile(
+    rf"(?m)^[ \t]+{PATH_KEY}:[ \t]*(?P<value>{QUOTED_PATH}|[^#\r\n]+?)[ \t]*(?:#.*)?$"
 )
+FLOW_PATH = re.compile(
+    rf"[{{,]\s*{PATH_KEY}:\s*(?P<value>{QUOTED_PATH}|[^,{{}}\[\]#\r\n]+?)"
+    r"(?=\s*(?:#[^\r\n]*[\r\n]+\s*)?[,}])",
+)
+YAML_QUOTED_OR_COMMENT = re.compile(rf"{QUOTED_PATH}|#[^\r\n]*")
+
+
+def path_declarations(text):
+    # Match flow entries only when their opening delimiter is outside a scalar or comment.
+    ignored = iter(YAML_QUOTED_OR_COMMENT.finditer(text))
+    token = next(ignored, None)
+    flow = []
+    for declaration in FLOW_PATH.finditer(text):
+        while token is not None and token.end() <= declaration.start():
+            token = next(ignored, None)
+        if token is None or declaration.start() < token.start():
+            flow.append(declaration)
+    by_offset = {match.start("value"): match for match in BLOCK_PATH.finditer(text)}
+    by_offset.update((match.start("value"), match) for match in flow)
+    return [by_offset[offset] for offset in sorted(by_offset)]
 
 
 def pubspec_files(repo, names):
@@ -65,7 +87,7 @@ def path_dependency(pubspec, value):
 
 def local_dependencies(repo, names):
     for pubspec in pubspec_files(repo, names):
-        for declaration in PATH_DECLARATION.finditer(pubspec.read_text()):
+        for declaration in path_declarations(pubspec.read_text()):
             dependency = path_dependency(pubspec, declaration["value"])
             if not dependency.is_relative_to(repo) and (dependency / "pubspec.yaml").is_file():
                 yield dependency
@@ -219,9 +241,13 @@ def copy_worktree(repo, destination, inputs):
             continue
         target.parent.mkdir(parents=True, exist_ok=True)
         if identity[0] == "gitlink":
-            if target.is_symlink() or target.is_file():
-                target.unlink()
-            target.mkdir(exist_ok=True)
+            if (target.is_symlink() or not (target / ".git").exists()
+                    or git(target, "rev-parse", "HEAD") != identity[1]):
+                if target.is_symlink() or target.is_file():
+                    target.unlink()
+                elif target.is_dir():
+                    shutil.rmtree(target)
+                clone_cached_submodule(source, target, identity[1])
             copy_worktree(source, target, identity[2])
         elif identity[0] == "symlink":
             if not source.is_symlink() or os.readlink(source) != identity[1]:
@@ -275,11 +301,14 @@ def freeze_dependencies(repo, destination, inputs):
                     value = os.path.relpath(frozen, rendered.parent)
                     if not re.fullmatch(r"[A-Za-z0-9_./-]+", value):
                         value = "'" + value.replace("'", "''") + "'"
-                    return f'{match["indent"]}{value}{match["tail"]}'
-                return match[0]
+                    return value
+                return match["value"]
 
             text = rendered.read_text()
-            updated = PATH_DECLARATION.sub(rewrite, text)
+            updated = text
+            for match in reversed(path_declarations(text)):
+                start, end = match.span("value")
+                updated = updated[:start] + rewrite(match) + updated[end:]
             if updated != text:
                 rendered.write_text(updated)
 
@@ -294,6 +323,17 @@ def verify_checkout_links(checkout):
             verify_checkout_links(path)
 
 
+def clone_cached_submodule(source, target, commit):
+    if not (source / ".git").exists():
+        raise ValueError(f"缺少已初始化的子模块：{source}")
+    git(source, *OFFLINE_GIT, "clone", "--shared", "--no-checkout", "--", str(source), str(target))
+    try:
+        git(target, *OFFLINE_GIT, "checkout", "--detach", commit)
+    except ValueError as exc:
+        raise ValueError(f"本地缓存缺少已锁定的子模块提交：{source} · {commit}") from exc
+    verify_checkout_links(target)
+
+
 def checkout_cached_submodules(repo, checkout):
     entries = git(checkout, "ls-files", "--stage", "-z", binary=True)
     for entry in entries.split(b"\0"):
@@ -305,15 +345,8 @@ def checkout_cached_submodules(repo, checkout):
         source, target = repo / name, checkout / name
         contained_path(repo, source)
         contained_path(checkout, target)
-        if not (source / ".git").exists():
-            raise ValueError(f"离线模式缺少已初始化的子模块：{source}")
         git(checkout, *OFFLINE_GIT, "submodule", "init", "--", name)
-        git(source, *OFFLINE_GIT, "clone", "--shared", "--no-checkout", "--", str(source), str(target))
-        try:
-            git(target, *OFFLINE_GIT, "checkout", "--detach", commit)
-        except ValueError as exc:
-            raise ValueError(f"离线模式缺少已锁定的子模块提交：{source} · {commit}") from exc
-        verify_checkout_links(target)
+        clone_cached_submodule(source, target, commit)
         checkout_cached_submodules(source, target)
 
 

@@ -473,6 +473,22 @@ def freeze(config, names, manifest):
     return frozen, errors
 
 
+def reconcile_platform_gaps(root, manifest):
+    history_file = root / "evidence" / "archive-reconciliation.json"
+    if manifest["scope"] != "full" or not history_file.is_file():
+        return
+    unconfirmed = {
+        (row["app"], row["basis"]) for row in read_json(history_file)
+        if row.get("verified_commit") and row.get("disposition") == "out-of-scope"
+        and (manifest["sources"].get(row["app"], {}).get("commit") != row["verified_commit"]
+             or manifest["version_mode"] == "worktree")
+    }
+    gaps = [gap for gap in manifest["gaps"] if gap.get("kind") != "platform-basis"]
+    gaps.extend(dict(app=app, kind="platform-basis", reason=f"需复核此版本的平台例外：{basis}")
+                for app, basis in sorted(unconfirmed))
+    manifest["gaps"] = gaps
+
+
 def execute(root, manifest, config, *, resume=False):
     if resume:
         cleanup(root, manifest, scratch=False)
@@ -488,17 +504,7 @@ def execute(root, manifest, config, *, resume=False):
         cleanup(root, manifest)
     manifest["errors"] = errors
     manifest["sources"].update({app: record for app, (record, _) in frozen.items()})
-    history_file = root / "evidence" / "archive-reconciliation.json"
-    if history_file.exists() and manifest["scope"] == "full":
-        unconfirmed = {
-            (row["app"], row["basis"]) for row in read_json(history_file)
-            if row.get("verified_commit") and row.get("disposition") == "out-of-scope"
-            and (manifest["sources"].get(row["app"], {}).get("commit") != row["verified_commit"]
-                 or manifest["version_mode"] == "worktree")
-        }
-        manifest["gaps"] = [gap for gap in manifest["gaps"] if gap.get("kind") != "platform-basis"]
-        manifest["gaps"].extend(dict(app=app, kind="platform-basis", reason=f"需复核此版本的平台例外：{basis}")
-                                for app, basis in sorted(unconfirmed))
+    reconcile_platform_gaps(root, manifest)
     save(root, manifest)
     checked = validate(root, manifest)["frames"]
     pending = [job for job in manifest["jobs"] if job.get("driver", True) and job["key"] not in checked]

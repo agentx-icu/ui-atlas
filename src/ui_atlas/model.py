@@ -13,7 +13,7 @@ APPS = {"toxee": "Toxee", "morsecq": "MorseCQ", "ditmesh": "DitMesh"}
 LAYERS = {"flutter-content", "native-window", "system-screen"}
 PLATFORMS = {"ios": "iPhone", "macos": "macOS", "android": "Android"}
 SLUG = re.compile(r"[a-z0-9][a-z0-9_-]*\Z")
-LOCALE = re.compile(r"[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*\Z")
+LOCALE = re.compile(r"[A-Za-z0-9]+(?:[-_][A-Za-z0-9]+)*\Z")
 
 
 def now():
