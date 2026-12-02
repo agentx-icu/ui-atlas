@@ -20,6 +20,9 @@ CONTENTS = b'Atlas fixture: meet at the north gate\n'
 PICKER_BUTTON = 'chat_open_file_picker'
 FAILURE_NOTICE = 'send-failure-notice'
 FAILURE_GUIDANCE = '消息未发送。请在消息旁点「重试」。'
+IOS_FILES_LOCAL = {'我的iphone', 'onmyiphone', 'myiphone'}
+IOS_FILES_TITLES = IOS_FILES_LOCAL | {'浏览', 'browse', '最近项目', 'recents', '下载', 'downloads',
+                                     'toxee', 'atlasdocuments', 'atlasbackup'}
 TRANSFER_FRAMES = {('toxee-media', 'controlled-progress'), ('toxee-media-picked', 'controlled-progress'),
                    ('toxee-media-picked', 'completed'), ('toxee-media-recovered', 'main'),
                    ('toxee-media-recovered-sent', 'controlled-progress'),
@@ -106,6 +109,41 @@ def open_files_from_chat(ui, platform):
         if not ui.visible(key=PICKER_BUTTON):
             ui.tap(text=chr(0xe0b1))
     ui.require(key=PICKER_BUTTON)
+
+
+def ocr_word(label):
+    return ''.join(char for char in label.casefold() if char.isalnum())
+
+
+def ios_files_title(rows):
+    return next((row for row in rows if .28 < row['x'] < .72 and .085 < row['y'] < .18
+                 and ocr_word(row['label']) in IOS_FILES_TITLES), None)
+
+
+def ios_files_search_cancel(rows):
+    search = next((row for row in rows if row['x'] < .55 and .085 < row['y'] < .23
+                   and ocr_word(row['label']) in {'搜索', 'search'}), None)
+    if search is None:
+        return None
+    # An inactive search field is below the ordinary document navigation bar.
+    # Only a Cancel on the search field's own row exits the active search.
+    return next((row for row in rows if row['x'] > .67 and abs(row['y'] - search['y']) < .02
+                 and ocr_word(row['label']) in {'取消', 'cancel'}), None)
+
+
+def ios_files_panel(rows):
+    return bool(ios_files_title(rows) or ios_files_search_cancel(rows) or any(
+        row['y'] > .85 and ocr_word(row['label']) in {'浏览', 'browse', '最近项目', 'recents'}
+        for row in rows))
+
+
+def ios_chat_content(rows, keyboard_top):
+    if not 0 < keyboard_top < 1 or ios_files_panel(rows):
+        return False
+    content = sorted((row for row in rows if .08 < row['y'] < keyboard_top),
+                     key=lambda row: (row['y'], row['x']))
+    words = ''.join(ocr_word(row['label']) for row in content)
+    return all(ocr_word(expected) in words for expected in (FAILED_TEXT, *DRAFT.splitlines()))
 
 
 def macos_picker_region(driver, native, path, scratch, *, fixture_name=FILE_NAME):
@@ -221,12 +259,59 @@ def capture_media(driver, request, app, bundle, version, facts, rows, scratch):
                                   '允许“Toxee”使用' in r['label'] for r in rows):
                 native.click(permission)
                 return None
-            return rows if any(r['label'] in {'浏览', 'Browse', '最近项目', 'Recents'} and r['y'] > .85
-                               for r in rows) else None
+            return rows if ios_files_panel(rows) else None
 
-        def find_iphone(rows):
-            return next((r for r in rows if 'iphone' in r['label'].casefold()
-                         and any(k in r['label'].casefold() for k in ('我的','my'))), None)
+        def ios_file_item(rows, names):
+            return native.button([row for row in rows if row['y'] > .21], names)
+
+        def ios_pick_item(names):
+            return driver.wait_for(lambda: ios_file_item(native_controls(), names),
+                                   'file-picker item ' + '/'.join(names), 20)
+
+        def ios_picker_item():
+            initial = driver.wait_for(ios_open_picker_labels, 'native iOS Files sheet', 15)
+            if cancel := ios_files_search_cancel(initial):
+                native.click(cancel)
+                initial = driver.wait_for(ios_open_picker_labels, 'native Files folder after search', 12)
+            file_names = (FILE_NAME, 'AtlasRoute')
+            if item := ios_file_item(initial, file_names):
+                return item
+            catalog = ios_file_item(initial, ('AtlasDocuments',))
+            if catalog is None:
+                title = ocr_word((ios_files_title(initial) or {'label': ''})['label'])
+                if title != 'toxee':
+                    if title not in IOS_FILES_LOCAL:
+                        def location(rows):
+                            return next((row for row in rows if row['y'] > .21
+                                         and ocr_word(row['label']) in IOS_FILES_LOCAL), None)
+
+                        local = location(initial)
+                        if local is None:
+                            browse = native.button(initial, ('浏览', 'Browse'))
+                            if browse:
+                                native.click({'x': browse['x'], 'y': browse['y'] - .024})
+                            local = driver.wait_for(lambda: location(native_controls()), 'local Files location', 12)
+                        native.click(local)
+                    folder = ios_pick_item(('Toxee',))
+                    native.click({'x': folder['x'], 'y': folder['y'] - .042})
+                catalog = ios_pick_item(('AtlasDocuments',))
+            native.click({'x': catalog['x'], 'y': catalog['y'] - .042})
+            return ios_pick_item(file_names)
+
+        def close_ios_files():
+            for _ in range(2):
+                labels = native_controls()
+                if not ios_files_panel(labels):
+                    return
+                cancel = ios_files_search_cancel(labels) or native.button(
+                    [row for row in labels if row['y'] < .20], ('取消', 'Cancel'), right=True)
+                if cancel is None:
+                    # The iOS Files sheet places its icon-only X first in the
+                    # top trailing group; Vision does not transcribe the icon.
+                    title = ios_files_title(labels)
+                    cancel = {'x': .77, 'y': title['y'] if title else .126}
+                native.click(cancel)
+            driver.wait_for(lambda: not ios_files_panel(native_controls()), 'iOS Files sheet dismissal', 8)
 
         def capture_send_failure_notice():
             driver.wait_for(lambda: ui.visible(key=FAILURE_NOTICE) and ui.contains_text(FAILURE_GUIDANCE),
@@ -271,7 +356,14 @@ def capture_media(driver, request, app, bundle, version, facts, rows, scratch):
                     lambda: value if (value := ui.call(hook, isolateId=ui.isolate).get('physicalInset', 0)) > 400 else None,
                     f'iOS {theme} native keyboard inset', 12,
                 )
-                return system_capture().read_bytes(), inset
+                def foreground_chat():
+                    image = system_capture()
+                    png = image.read_bytes()
+                    _, height = driver.size_of(png)
+                    keyboard_top = 1 - inset / height
+                    return png if ios_chat_content(native.labels(image), keyboard_top) else None
+
+                return driver.wait_for(foreground_chat, f'native iOS {theme} chat content', 10), inset
 
 
             frame = 'main'
@@ -286,7 +378,8 @@ def capture_media(driver, request, app, bundle, version, facts, rows, scratch):
                     def settled_chat():
                         if platform == 'ios':
                             png, inset = take(theme)
-                            emit(scene, frame, png, checks=requirements | {'systemKeyboardInset': inset})
+                            emit(scene, frame, png, checks=requirements | {'systemKeyboardInset': inset,
+                                                                         'foregroundChatVerified': True})
                         else:
                             emit(scene, frame, take(theme), checks=requirements)
                     attempt(f'{theme} chat frame', settled_chat)
@@ -302,15 +395,7 @@ def capture_media(driver, request, app, bundle, version, facts, rows, scratch):
             if platform == 'ios':
                 driver.command('xcrun', 'simctl', 'ui', request['device'], 'appearance', 'light')
 
-        def attachments():
-            ui.setting('themeMode', 'light')
-            ui.l3('l3_set_connection', connected='false')
-            open_files(driver, ui, platform, fixture, peer)
-            driver.wait_for(lambda: ui.contains_text('这段会话还没有文件。') and ui.contains_text('陈亮'),
-                            'empty file workspace for the existing peer', 12)
-            emit('toxee-media', 'empty', ui.stable_png())
-            if not any((scene, frame) in jobs for scene, frame in (('toxee-media-picker','main'), ('toxee-media-picked','queued'))):
-                return
+        def pick_attachment():
             ui.tap_at_key(PICKER_BUTTON, onstage=True)
             if platform == 'macos':
                 native.wait_macos_sheet()
@@ -321,48 +406,50 @@ def capture_media(driver, request, app, bundle, version, facts, rows, scratch):
                 driver.wait_for(lambda: driver.command(helper, 'sheet-value', native.target, FILE_NAME) == 'present',
                                 'native selected file', 10)
             else:
-                initial = driver.wait_for(ios_open_picker_labels, 'native iOS Files sheet', 15)
-                item = native.button(initial, (FILE_NAME, 'AtlasRoute'))
-                if item is None:
-                    catalog = native.button(initial, ('AtlasDocuments',))
-                    if catalog is None:
-                        browse = native.button(initial, ('浏览', 'Browse'))
-                        if browse and not find_iphone(initial):
-                            native.click({'x': browse['x'], 'y': browse['y'] - .024})
-                        location = driver.wait_for(lambda: find_iphone(native_controls()), 'local Files location', 12)
-                        native.click(location)
-                        folder = pick_label(('Toxee',))
-                        native.click({'x': folder['x'], 'y': folder['y'] - .042})
-                        catalog = pick_label(('AtlasDocuments',))
-                    native.click({'x': catalog['x'], 'y': catalog['y'] - .042})
-                    item = pick_label((FILE_NAME, 'AtlasRoute'))
+                item = ios_picker_item()
             picker = system_capture()
             picker_png = picker.read_bytes()
             if platform == 'macos' and not native.button(native.labels(picker), ('取消', 'Cancel')):
                 raise RuntimeError('Native open panel Cancel control is absent')
-            if platform == 'macos' or item is not None:
-                extent = None
-                if platform == 'macos':
-                    picker_png, extent = macos_picker_region(driver, native, picker, scratch)
-                emit('toxee-media-picker', 'main', picker_png, logical_extent=extent,
-                     checks={'nativeOpenPanel': True, 'fixtureFileVisible': True,
-                             'nativeRegionCapture': platform == 'macos'})
+            extent = None
+            if platform == 'macos':
+                picker_png, extent = macos_picker_region(driver, native, picker, scratch)
+            else:
+                labels = native.labels(picker)
+                if not ios_files_panel(labels) or not ios_file_item(labels, (FILE_NAME, 'AtlasRoute')):
+                    raise RuntimeError('Native iOS attachment image did not show the Files sheet and exact fixture')
+            emit('toxee-media-picker', 'main', picker_png, logical_extent=extent,
+                 checks={'nativeOpenPanel': True, 'fixtureFileVisible': True,
+                         'nativeRegionCapture': platform == 'macos'})
 
             if platform == 'macos':
                 native.click(pick_label(('打开', 'Open'), right=True))
-            elif item is not None:
+            else:
                 native.click({'x': item['x'], 'y': item['y'] - .042})
                 time.sleep(.65)
                 confirm = native.button(native_controls(), ('打开', 'Open'), right=True, top=True)
                 if confirm:
                     native.click(confirm)
-            else:
-                return
 
             wait_for_queued(ui, peer, FILE_NAME, driver)
             emit('toxee-media-picked', 'queued', ui.stable_png(),
                  checks={'submittedBytes': len(CONTENTS), 'sha256': hashlib.sha256(CONTENTS).hexdigest(),
                          'expectedReceipt': False, 'provider': 'system document picker'})
+
+        def attachments():
+            ui.setting('themeMode', 'light')
+            ui.l3('l3_set_connection', connected='false')
+            open_files(driver, ui, platform, fixture, peer)
+            driver.wait_for(lambda: ui.contains_text('这段会话还没有文件。') and ui.contains_text('陈亮'),
+                            'empty file workspace for the existing peer', 12)
+            emit('toxee-media', 'empty', ui.stable_png())
+            if not jobs.keys() & {('toxee-media-picker', 'main'), ('toxee-media-picked', 'queued')}:
+                return
+            try:
+                pick_attachment()
+            finally:
+                if platform == 'ios':
+                    close_ios_files()
 
         pending_attachments = any(key in jobs for key in (('toxee-media', 'empty'),
                                   ('toxee-media-picker', 'main'), ('toxee-media-picked', 'queued')))
