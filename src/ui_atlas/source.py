@@ -78,8 +78,12 @@ def directory_files(dependency):
         ignored = {".git"}
         if root == dependency or "pubspec.yaml" in files:
             ignored.update({".dart_tool", "build"})
-        if root == dependency or "Podfile" in files:
+        if "Podfile" in files or root.name in {"ios", "macos"}:
+            ignored.update({"Pods", ".symlinks"})
+        elif root == dependency:
             ignored.add("Pods")
+        if root.name == "Flutter" and root.parent.name in {"ios", "macos"}:
+            ignored.add("ephemeral")
         dirs[:] = [name for name in dirs if name not in ignored]
         for name in files + dirs:
             path = root / name

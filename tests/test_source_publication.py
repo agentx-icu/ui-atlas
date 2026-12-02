@@ -135,13 +135,21 @@ class SourceSnapshotTest(unittest.TestCase):
                    'commit', '-m', 'Track directory')
         generated = self.repo / '.generated'
         generated.mkdir()
-        directory.rename(generated / 'lib')
-        (generated / 'lib/widget.dart').write_text('current source')
-        (generated / 'lib/helper.dart').write_text('new source')
-        (generated / 'lib/build').mkdir()
-        (generated / 'lib/build/cache').write_text('generated artifact')
+        target = generated / 'ios'
+        directory.rename(target)
+        (target / 'widget.dart').write_text('current source')
+        (target / 'helper.dart').write_text('new source')
+        (target / 'build').mkdir()
+        (target / 'build/cache').write_text('generated artifact')
+        (target / 'Podfile').touch()
+        cache = self.root / 'pub-cache'
+        cache.mkdir()
+        for artifact in ('.symlinks/plugins', 'Flutter/ephemeral'):
+            generated_plugins = target / artifact
+            generated_plugins.mkdir(parents=True)
+            (generated_plugins / 'plugin').symlink_to(cache, target_is_directory=True)
         (self.repo / '.gitignore').write_text('lib\n.generated\n')
-        directory.symlink_to('.generated/lib', target_is_directory=True)
+        directory.symlink_to('.generated/ios', target_is_directory=True)
 
         record, inputs = self.lock()
         checkout = self.root / 'checkout'
@@ -150,6 +158,8 @@ class SourceSnapshotTest(unittest.TestCase):
         self.assertEqual((checkout / 'lib/widget.dart').read_text(), 'current source')
         self.assertEqual((checkout / 'lib/helper.dart').read_text(), 'new source')
         self.assertFalse((checkout / 'lib/build').exists())
+        self.assertFalse((checkout / 'lib/.symlinks').exists())
+        self.assertFalse((checkout / 'lib/Flutter/ephemeral').exists())
 
     def test_offline_checkout_uses_locally_cached_submodule_commit(self):
         from shutil import rmtree
