@@ -36,12 +36,12 @@ def account_password_guards(driver, ui, address, record):
         raise RuntimeError("Account deletion accepts an empty password")
     record("toxee-account-safety", "password-empty", ["password-gate-visible", "empty-delete-disabled"])
     ui.enter(GUARD_INPUT, "Atlas-invalid-password")
-    if not enabled(ui, GUARD_CONFIRM):
-        raise RuntimeError("Cannot submit the wrong-password test")
+    driver.wait_for(lambda: enabled(ui, GUARD_CONFIRM), "rendered confirmation after password entry", 12)
     ui.tap_at_key(GUARD_CONFIRM)
-    driver.wait_for(lambda: ui.contains_text("密码错误") or ui.contains_text("密码不正确"), "real password rejection", 14)
-    if enabled(ui, GUARD_CONFIRM) or ui.state().get("currentAccountToxId") != address:
-        raise RuntimeError("Invalid password altered the current identity or still allows confirmation")
+    driver.wait_for(lambda: (ui.contains_text("密码错误") or ui.contains_text("密码不正确"))
+                    and not enabled(ui, GUARD_CONFIRM), "real password rejection and disabled confirmation", 14)
+    if ui.state().get("currentAccountToxId") != address:
+        raise RuntimeError("Invalid password altered the current identity")
     record("toxee-account-safety", "password-error", ["wrong-password-rejected", "delete-disabled-after-rejection",
                                                            "original-account-active"])
     ui.tap(text="取消")

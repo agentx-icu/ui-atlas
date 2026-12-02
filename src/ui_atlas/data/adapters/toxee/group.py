@@ -11,6 +11,7 @@ GROUP = "周末徒步队"
 ORIGINAL = "地图和急救包我来带"
 DRAFT = "行，那我把路线发到群里。"
 FRIEND = "8F4EDB22B8B0A2F536B8BFDBA1E80AAB4B44B7E82D97BBDE1A9BFCE3E1614B5D"
+COMPOSER_VIEWS = {"toolbar", "quote-composer", "quote-draft"}
 
 
 def provision_group(capture, ui, platform):
@@ -82,19 +83,24 @@ def tap_group_toolbar(capture, ui, location_enabled):
         raise RuntimeError("Could not tap the grouped attachment action")
 
 
-def capture_group(capture, request, jobs, rows, scratch, *, ready_build=None):
+def build_group(capture, request, platform):
     source = Path(request["source"])
     output = Path(request["output"])
-    platform = jobs[0]["platform"]
     diagnostics = output / "diagnostics" / f"toxee-{platform}" / "group"
     diagnostics.mkdir(parents=True, exist_ok=True)
+    bundle_id = "com.toxee.app.uiatlas." + uuid.uuid4().hex
+    with capture.test_overlay(source, {"nearby"}) as hashes:
+        app, bundle, version, facts = capture.build(source, platform, bundle_id, diagnostics)
+    facts["test_overlay_sha256"] = hashes
+    return {"app": app, "bundle": bundle, "version": version, "facts": facts}
+
+
+def capture_group(capture, request, jobs, rows, scratch, *, ready_build=None):
+    output = Path(request["output"])
+    platform = jobs[0]["platform"]
     if ready_build is None:
-        bundle_id = "com.toxee.app.uiatlas." + uuid.uuid4().hex
-        with capture.test_overlay(source, {"nearby"}) as hashes:
-            app, bundle, version, facts = capture.build(source, platform, bundle_id, diagnostics)
-        facts["test_overlay_sha256"] = hashes
-    else:
-        app, bundle, version, facts = (ready_build[key] for key in ("app", "bundle", "version", "facts"))
+        ready_build = build_group(capture, request, platform)
+    app, bundle, version, facts = (ready_build[key] for key in ("app", "bundle", "version", "facts"))
     build_id = f"Toxee {version} · {facts['commit'][:12]} · kernel {facts['ui_kernel_sha256'][:12]} · 群聊夹具"
     context = (capture.ios_app(request, Path(app), bundle, scratch) if platform == "ios" else
                capture.macos_app(Path(app), bundle, scratch))
@@ -286,5 +292,23 @@ def capture_group(capture, request, jobs, rows, scratch, *, ready_build=None):
 
 
 def run_groups(capture, request, rows):
+    jobs = request["jobs"]
+    ready_build = build_group(capture, request, jobs[0]["platform"])
+    composer = [job for job in jobs if job["group_capture"] in COMPOSER_VIEWS]
+    actions = [job for job in jobs if job["group_capture"] not in COMPOSER_VIEWS]
+    failures = []
     with tempfile.TemporaryDirectory(prefix="ui-atlas-toxee-group-") as temporary:
-        capture_group(capture, request, request["jobs"], rows, Path(temporary))
+        # Sending cards and location adds pending rows with active animations
+        # and changes the Location toolbar preference. Composer views start
+        # in a clean account, using the same compiled product build.
+        for name, batch in (("composer", composer), ("attachments", actions)):
+            if not batch:
+                continue
+            scratch = Path(temporary) / name
+            scratch.mkdir()
+            try:
+                capture_group(capture, request, batch, rows, scratch, ready_build=ready_build)
+            except (KeyError, OSError, RuntimeError, ValueError) as error:
+                failures.append(f"{name}: {error}")
+    if failures:
+        raise RuntimeError(" · ".join(failures))

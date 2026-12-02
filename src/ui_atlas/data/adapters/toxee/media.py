@@ -18,6 +18,8 @@ FAILED_TEXT = '八点在北门见。'
 FILE_NAME = 'AtlasRoute.txt'
 CONTENTS = b'Atlas fixture: meet at the north gate\n'
 PICKER_BUTTON = 'chat_open_file_picker'
+FAILURE_NOTICE = 'send-failure-notice'
+FAILURE_GUIDANCE = '消息未发送。请在消息旁点「重试」。'
 TRANSFER_FRAMES = {('toxee-media', 'controlled-progress'), ('toxee-media-picked', 'controlled-progress'),
                    ('toxee-media-picked', 'completed'), ('toxee-media-recovered', 'main'),
                    ('toxee-media-recovered-sent', 'controlled-progress'),
@@ -142,6 +144,7 @@ def capture_media(driver, request, app, bundle, version, facts, rows, scratch):
     build_id = f"Toxee {version} · {facts['commit'][:12]} · kernel {facts['ui_kernel_sha256'][:12]}"
 
     def place_seed(data):
+        driver.command('xcrun', 'simctl', 'privacy', request['device'], 'revoke', 'location', bundle)
         docs = data / 'Documents' / 'AtlasDocuments'
         docs.mkdir(parents=True, exist_ok=True)
         (docs / FILE_NAME).write_bytes(CONTENTS)
@@ -188,12 +191,13 @@ def capture_media(driver, request, app, bundle, version, facts, rows, scratch):
             driver.write_evidence(output, platform, rows)
             print(f"captured {row['key']} {dimensions}", flush=True)
 
-        def attempt(label, run):
+        def attempt(label, run, *, required=True):
             try:
                 run()
             except (KeyError, OSError, RuntimeError, ValueError, subprocess.SubprocessError) as exc:
                 safe = re.sub(r'[A-Fa-f0-9]{12,}|http://\S+', '[fixture]', str(exc))
-                failures.append(f'{label}: {safe}')
+                if required:
+                    failures.append(f'{label}: {safe}')
                 print(f'Toxee media {label}: {safe}', flush=True)
 
         def system_capture():
@@ -212,12 +216,26 @@ def capture_media(driver, request, app, bundle, version, facts, rows, scratch):
 
         def ios_open_picker_labels():
             rows = native_controls()
-            return rows if any(r['label'] in {'浏览','Browse','位置','Locations','最近项目','Recents'}
+            permission = native.button(rows, ("Don't Allow", '不允许'))
+            if permission and any('Allow "Toxee" to use your' in r['label'] or
+                                  '允许“Toxee”使用' in r['label'] for r in rows):
+                native.click(permission)
+                return None
+            return rows if any(r['label'] in {'浏览', 'Browse', '最近项目', 'Recents'} and r['y'] > .85
                                for r in rows) else None
 
         def find_iphone(rows):
             return next((r for r in rows if 'iphone' in r['label'].casefold()
                          and any(k in r['label'].casefold() for k in ('我的','my'))), None)
+
+        def capture_send_failure_notice():
+            driver.wait_for(lambda: ui.visible(key=FAILURE_NOTICE) and ui.contains_text(FAILURE_GUIDANCE),
+                            'localized send-failure guidance', 3)
+            notice = ui.png()
+            if not ui.visible(key=FAILURE_NOTICE):
+                raise RuntimeError('The send-failure guidance expired during capture')
+            emit('toxee-chat-states', 'transport-error-toast', notice,
+                 checks={'renderSendFailure': True, 'localizedRetryGuidance': True})
 
         def chat():
             home_open(driver, ui, platform, fixture, peer)
@@ -229,10 +247,11 @@ def capture_media(driver, request, app, bundle, version, facts, rows, scratch):
                 return next((m for m in read_history(ui, peer).get('renderMessages', [])
                              if m.get('text') == FAILED_TEXT and str(m.get('status')) == '3'), None)
 
-            try:
-                failed = driver.wait_for(failed_message, 'actual composer send failure', 8)
-            except RuntimeError:
-                failed = None
+            driver.wait_for(failed_message, 'actual composer send failure', 8)
+
+            if notice_job := jobs.get(('toxee-chat-states', 'transport-error-toast')):
+                attempt('send-failure notice', capture_send_failure_notice, required=notice_job['required'])
+
             ui.l3('l3_composer_set_text', text=DRAFT)
             for text in DRAFT.splitlines():
                 driver.wait_for(lambda: ui.contains_text(text), 'actual draft text', 12)
@@ -256,15 +275,10 @@ def capture_media(driver, request, app, bundle, version, facts, rows, scratch):
 
 
             frame = 'main'
-            if failed is None:
-                raise RuntimeError('Actual composer send did not reach a visible failed state')
             driver.wait_for(lambda: ui.contains_text('失败 · 重试') or ui.contains_text('失败·重试'),
                                      'message retry rendering', 12)
-            if ('toxee-chat-states', 'transport-error-toast') in jobs and ui.contains_text('sendTextEx failed'):
-                emit('toxee-chat-states', 'transport-error-toast', take('light'),
-                     checks={'syntheticTransportFailureRendered': True})
-            driver.wait_for(lambda: not ui.contains_text('sendTextEx failed'), 'failure notification time-out', 14)
-            requirements = {'renderSendFailure': bool(failed), 'draftLines': 2}
+            driver.wait_for(lambda: not ui.visible(key=FAILURE_NOTICE), 'failure notification time-out', 14)
+            requirements = {'renderSendFailure': True, 'draftLines': 2}
             def emit_chat(scene, theme):
                 if platform == 'ios':
                     emit(scene, 'without-system-keyboard', ui.png(), checks=requirements)
@@ -288,9 +302,6 @@ def capture_media(driver, request, app, bundle, version, facts, rows, scratch):
             if platform == 'ios':
                 driver.command('xcrun', 'simctl', 'ui', request['device'], 'appearance', 'light')
 
-        if any(scene.startswith('toxee-chat-') for scene, _ in jobs):
-            attempt('chat', chat)
-
         def attachments():
             ui.setting('themeMode', 'light')
             ui.l3('l3_set_connection', connected='false')
@@ -300,7 +311,7 @@ def capture_media(driver, request, app, bundle, version, facts, rows, scratch):
             emit('toxee-media', 'empty', ui.stable_png())
             if not any((scene, frame) in jobs for scene, frame in (('toxee-media-picker','main'), ('toxee-media-picked','queued'))):
                 return
-            ui.tap(key=PICKER_BUTTON)
+            ui.tap_at_key(PICKER_BUTTON, onstage=True)
             if platform == 'macos':
                 native.wait_macos_sheet()
                 time.sleep(.55)
@@ -313,14 +324,16 @@ def capture_media(driver, request, app, bundle, version, facts, rows, scratch):
                 initial = driver.wait_for(ios_open_picker_labels, 'native iOS Files sheet', 15)
                 item = native.button(initial, (FILE_NAME, 'AtlasRoute'))
                 if item is None:
-                    browse = native.button(initial, ('浏览', 'Browse'))
-                    if browse:
-                        native.click({'x': browse['x'], 'y': browse['y'] - .024})
-                    location = driver.wait_for(lambda: find_iphone(native_controls()), 'local Files location', 12)
-                    native.click(location)
-                    folder = pick_label(('Toxee',))
-                    native.click({'x': folder['x'], 'y': folder['y'] - .042})
-                    catalog = pick_label(('AtlasDocuments',))
+                    catalog = native.button(initial, ('AtlasDocuments',))
+                    if catalog is None:
+                        browse = native.button(initial, ('浏览', 'Browse'))
+                        if browse and not find_iphone(initial):
+                            native.click({'x': browse['x'], 'y': browse['y'] - .024})
+                        location = driver.wait_for(lambda: find_iphone(native_controls()), 'local Files location', 12)
+                        native.click(location)
+                        folder = pick_label(('Toxee',))
+                        native.click({'x': folder['x'], 'y': folder['y'] - .042})
+                        catalog = pick_label(('AtlasDocuments',))
                     native.click({'x': catalog['x'], 'y': catalog['y'] - .042})
                     item = pick_label((FILE_NAME, 'AtlasRoute'))
             picker = system_capture()
@@ -353,6 +366,10 @@ def capture_media(driver, request, app, bundle, version, facts, rows, scratch):
 
         pending_attachments = any(key in jobs for key in (('toxee-media', 'empty'),
                                   ('toxee-media-picker', 'main'), ('toxee-media-picked', 'queued')))
+        if pending_attachments:
+            attempt('attachments', attachments)
+        if any(scene.startswith('toxee-chat-') for scene, _ in jobs):
+            attempt('chat', chat)
 
         def transport():
             def call(action, *, wait=False, **params):
@@ -495,12 +512,10 @@ def capture_media(driver, request, app, bundle, version, facts, rows, scratch):
                 emit('toxee-media-picked', 'local-file-unavailable', ui.stable_png(),
                      checks={'localOriginalMissing': True, 'attachmentBytes': len(CONTENTS)})
             attempt('local attachment lost', local_missing)
-        if pending_attachments:
-            attempt('attachments', attachments)
         if jobs.keys() & TRANSFER_FRAMES:
             attempt('controlled attachment transport', transport)
 
-        unreturned = {job['key'] for job in jobs.values()} - accepted
+        unreturned = {job['key'] for job in jobs.values() if job['required']} - accepted
         if unreturned:
             failures.append('states without matching assertions: ' + ', '.join(sorted(unreturned)))
     if failures:
@@ -526,9 +541,13 @@ def build_media(driver, request, rows):
         native_keyboard = platform == 'ios' and any(job['scene'].startswith('toxee-chat-')
                                                    and job['layer'] == 'system-screen' for job in jobs)
         transfer = any((job['scene'], job['frame']) in TRANSFER_FRAMES for job in jobs)
+        # Canonical bootstrap verifies the pinned native overlay before the
+        # capture fixture temporarily instruments the same service source.
+        bootstrapped_env = driver.bootstrap_dependencies(source, diagnostics) if transfer else None
         with (media_overlay(source, keyboard=native_keyboard, transport=transfer)
               if native_keyboard or transfer else nullcontext()) as fixture:
-            app, bundle, version, facts = driver.build(source, platform, bundle_id, diagnostics)
+            app, bundle, version, facts = driver.build(
+                source, platform, bundle_id, diagnostics, bootstrapped_env=bootstrapped_env)
         if fixture:
             facts['media_fixture_sha256'] = fixture
         capture_media(driver, request, app, bundle, version,

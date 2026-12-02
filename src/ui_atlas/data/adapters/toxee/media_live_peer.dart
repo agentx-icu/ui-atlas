@@ -57,8 +57,10 @@ void main() {
       final exchange = Directory(env['ATLAS_MEDIA_EXCHANGE']!);
       final received = Directory('${exchange.path}/received');
       final downloads = Directory('${exchange.path}/downloads');
+      final imageStorage = Directory('${exchange.path}/avatars');
       await received.create();
       await downloads.create();
+      await imageStorage.create();
       final library = env['ATLAS_MEDIA_NATIVE']!;
       Tim2ToxFfi.setLibraryPathOverride(library);
       setNativeLibraryName('tim2tox_ffi');
@@ -72,7 +74,7 @@ void main() {
         historyDirectory: '${exchange.path}/history',
         queueFilePath: '${exchange.path}/queue.json',
         fileRecvPath: received.path,
-        avatarsPath: '${exchange.path}/avatars',
+        avatarsPath: imageStorage.path,
       );
       final progress = <String, ({int received, int total})>{};
       String? peer;
@@ -220,6 +222,7 @@ void main() {
                         ...await _receivedFile(
                           received,
                           downloads,
+                          imageStorage,
                           row.isSelf,
                           row.isPending,
                           row.filePath,
@@ -250,6 +253,7 @@ void main() {
 Future<Map<String, String?>> _receivedFile(
   Directory received,
   Directory downloads,
+  Directory imageStorage,
   bool outgoing,
   bool pending,
   String? path,
@@ -262,6 +266,7 @@ Future<Map<String, String?>> _receivedFile(
   for (final (directory, location) in [
     (downloads, 'isolated-downloads'),
     (received, 'isolated-native-receive'),
+    (imageStorage, 'isolated-image-storage'),
   ]) {
     final root = await directory.resolveSymbolicLinks();
     if (resolved.startsWith('$root${Platform.pathSeparator}')) {

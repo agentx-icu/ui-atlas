@@ -10,7 +10,15 @@ import tempfile
 import uuid
 
 HERE = Path(__file__).resolve().parent
-STARTUP_HOOK = "      final result = await AppBootstrap.initialize();"
+STARTUP_HOOK = (
+    "Future<void> _startOwnedApp() async {\n"
+    "  final result = await AppBootstrap.initialize();"
+)
+STARTUP_FIXTURE_HOOK = (
+    "Future<void> _startOwnedApp() async {\n"
+    "  if (kDebugMode) await prepareAtlasStartup();\n"
+    "  final result = await AppBootstrap.initialize();"
+)
 
 
 @contextmanager
@@ -26,7 +34,7 @@ def startup_overlay(source):
         file.write(overlay)
     try:
         entry.write_bytes(b"import 'atlas_startup_fixture.dart';\n" + original.replace(
-            hook, b"      if (kDebugMode) await prepareAtlasStartup();\n" + hook))
+            hook, STARTUP_FIXTURE_HOOK.encode()))
         yield hashlib.sha256(overlay).hexdigest()
     finally:
         entry.write_bytes(original)

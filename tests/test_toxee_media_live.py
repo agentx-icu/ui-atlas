@@ -1,3 +1,4 @@
+import importlib.util
 from pathlib import Path
 import sys
 import tempfile
@@ -9,8 +10,21 @@ ADAPTER = Path(__file__).resolve().parents[1] / 'src/ui_atlas/data/adapters/toxe
 with patch.object(sys, 'path', [str(ADAPTER), *sys.path]):
     from media_live import active_file, capture_live, publish_terminal
 
+driver_spec = importlib.util.spec_from_file_location('toxee_capture_transport', ADAPTER / 'capture.py')
+native_driver = importlib.util.module_from_spec(driver_spec)
+driver_spec.loader.exec_module(native_driver)
+
 
 class ToxeeLiveMediaTests(unittest.TestCase):
+    def test_explicit_live_udp_overrides_inherited_tcp_mode_for_both_hosts(self):
+        for prefix in ('', 'SIMCTL_CHILD_'):
+            with self.subTest(prefix=prefix):
+                mode = f'{prefix}TOX_FORCE_TCP_ONLY'
+                udp_port = f'{prefix}TOX_UDP_START_PORT'
+                explicit = native_driver.native_transport_overrides(False, None, 48123, child_prefix=prefix)
+                self.assertEqual({mode: '1'} | explicit, {mode: '0', udp_port: '48123'})
+                self.assertEqual(native_driver.native_transport_overrides(False, None, None, child_prefix=prefix), {})
+
     def test_roles_use_fresh_profiles_even_after_one_role_fails(self):
         jobs = [dict(scene=scene, platform='ios') for scene in
                 ('toxee-media', 'toxee-media-picked', 'toxee-media-recovered-sent')]

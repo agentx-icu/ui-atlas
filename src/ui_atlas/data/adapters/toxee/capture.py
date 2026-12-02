@@ -296,8 +296,7 @@ def configure_bundle(source, bundle_id):
     return config, original
 
 
-def build(source, platform, bundle_id, diagnostics):
-    revision = command("git", "-C", source, "rev-parse", "HEAD")
+def bootstrap_dependencies(source, diagnostics):
     env = dict(os.environ)
     if command("git", "-C", source, "remote", "get-url", "origin").startswith("git@github.com:"):
         index = int(env.get("GIT_CONFIG_COUNT", 0))
@@ -305,6 +304,12 @@ def build(source, platform, bundle_id, diagnostics):
         env[f"GIT_CONFIG_VALUE_{index}"] = "https://github.com/"
         env["GIT_CONFIG_COUNT"] = str(index + 1)
     build_step(["dart", "tool/bootstrap_deps.dart"], source, diagnostics / "bootstrap.log", env)
+    return env
+
+
+def build(source, platform, bundle_id, diagnostics, *, bootstrapped_env=None):
+    revision = command("git", "-C", source, "rev-parse", "HEAD")
+    env = bootstrap_dependencies(source, diagnostics) if bootstrapped_env is None else dict(bootstrapped_env)
     build_step(["flutter", "pub", "get", "--enforce-lockfile"], source, diagnostics / "pub.log")
     if platform == "ios":
         build_step(["bash", "tool/build_ios_sim_ffi.sh"], source, diagnostics / "ios-ffi.log",
@@ -390,6 +395,17 @@ def test_overlay(source, variants):
             target.unlink(missing_ok=True)
 
 
+def native_transport_overrides(tcp_only, relay_port, udp_port, *, child_prefix=""):
+    overrides = {}
+    if tcp_only or relay_port is not None or udp_port is not None:
+        overrides[f"{child_prefix}TOX_FORCE_TCP_ONLY"] = "1" if tcp_only else "0"
+    if relay_port is not None:
+        overrides[f"{child_prefix}TOX_TCP_RELAY_PORT"] = str(relay_port)
+    if udp_port is not None:
+        overrides[f"{child_prefix}TOX_UDP_START_PORT"] = str(udp_port)
+    return overrides
+
+
 @contextmanager
 def ios_app(request, app, bundle, scratch, *, tcp_only=False, relay_port=None,
             udp_port=None, before_launch=None):
@@ -418,11 +434,9 @@ def ios_app(request, app, bundle, scratch, *, tcp_only=False, relay_port=None,
         data = Path(command("xcrun", "simctl", "get_app_container", udid, bundle, "data"))
         if before_launch is not None:
             before_launch(data)
-        env = dict(os.environ, SIMCTL_CHILD_TOX_FORCE_TCP_ONLY="1") if tcp_only else None
-        if relay_port is not None:
-            env = dict(env or os.environ, SIMCTL_CHILD_TOX_TCP_RELAY_PORT=str(relay_port))
-        if udp_port is not None:
-            env = dict(env or os.environ, SIMCTL_CHILD_TOX_UDP_START_PORT=str(udp_port))
+        overrides = native_transport_overrides(tcp_only, relay_port, udp_port,
+                                                child_prefix="SIMCTL_CHILD_")
+        env = dict(os.environ, **overrides) if overrides else None
         launched = command("xcrun", "simctl", "launch", udid, bundle,
                            "-AppleLanguages", "(zh-Hans)", "-AppleLocale", "zh_CN", env=env)
         pid = int(launched.rsplit(": ", 1)[-1])
@@ -450,12 +464,7 @@ def macos_app(app, bundle, scratch, *, tcp_only=False, relay_port=None, udp_port
     env = dict(os.environ, TOXEE_DISABLE_NOTIFICATION_PERMISSION_PROMPT="true",
                TOXEE_DISABLE_CALL_PERMISSION_PREWARM="true", FLUTTER_ENGINE_SWITCHES="1",
                FLUTTER_ENGINE_SWITCH_1="vm-service-port=0")
-    if tcp_only:
-        env["TOX_FORCE_TCP_ONLY"] = "1"
-    if relay_port is not None:
-        env["TOX_TCP_RELAY_PORT"] = str(relay_port)
-    if udp_port is not None:
-        env["TOX_UDP_START_PORT"] = str(udp_port)
+    env.update(native_transport_overrides(tcp_only, relay_port, udp_port))
     log = scratch / "macos-stdout.log"
     with log.open("w") as stdout:
         process = subprocess.Popen([exe, "-AppleLanguages", "(zh-Hans)", "-AppleLocale", "zh_CN",
@@ -476,13 +485,28 @@ def macos_app(app, bundle, scratch, *, tcp_only=False, relay_port=None, udp_port
             shutil.rmtree(container)
 
 
-def open_encrypted_backup(ui):
-    ui.tap(key=WIZARD_EXPORT)
-    ui.require(text="设置导出密码")
-    ui.enter("settings_export_password_field", PASSWORD)
-    ui.enter("settings_export_password_confirm_field", PASSWORD)
-    ui.hide_keyboard()
-    ui.tap_at_key("settings_export_password_ok_button")
+def open_encrypted_backup(ui, stage):
+    try:
+        ui.require(key=WIZARD_EXPORT)
+        ui.tap_at_key(WIZARD_EXPORT)
+        ui.enter("settings_export_password_field", PASSWORD)
+        ui.enter("settings_export_password_confirm_field", PASSWORD)
+        ui.hide_keyboard()
+        ui.require(key="settings_export_password_ok_button")
+        ui.tap_at_key("settings_export_password_ok_button")
+    except RuntimeError as error:
+        raise RuntimeError(f"{stage}: {error}") from error
+
+
+def capture_backup_sections(capture_auth, jobs, focus, backup):
+    # Close the preview-only app before the native save and restore producer.
+    # Preview dialogs and their dismissal cannot affect the actual save flow.
+    preview = [job for job in jobs if job.get("phase") is not None]
+    save = [job for job in jobs if job.get("phase") is None]
+    if preview:
+        capture_auth(preview, "auth-preview", focus())
+    if save or backup is not None:
+        capture_auth(save, "auth", focus(), restore_input=backup)
 
 
 PLAINTEXT_RESULTS = {
@@ -691,7 +715,7 @@ def capture_pilot(request, ui, native, runtime, destination, output, platform, b
         capture_kept_backup_retry(ui, native, destination, jobs, record)
     if restore_input is None and not any(job.get("phase") is None for job in jobs.values()):
         return rows
-    open_encrypted_backup(ui)
+    open_encrypted_backup(ui, "initial encrypted export")
     if desktop:
         native.wait_macos_sheet()
         native.locate(CANCEL_LABELS)
@@ -714,7 +738,7 @@ def capture_pilot(request, ui, native, runtime, destination, output, platform, b
             raise RuntimeError("iOS cancellation message lacked the Files-visible encrypted staging copy")
         cancel_state.append("staged-copy-retained")
         clip = "从 iOS 文件保存取消后返回首次备份。选定文件夹为空，Toxee → Downloads 中仍有加密副本，可以重新保存。"
-    open_encrypted_backup(ui)
+    open_encrypted_backup(ui, "reopen encrypted export after cancellation")
     if desktop:
         native.wait_macos_sheet()
         native.locate(CANCEL_LABELS)
@@ -756,7 +780,7 @@ def capture_pilot(request, ui, native, runtime, destination, output, platform, b
             fail_png = ui.stable_png()
             sandbox = Path.home() / "Library/Containers" / request["macos_test_bundle"] / "Data/Documents/AtlasInside"
             sandbox.mkdir(parents=True, exist_ok=False)
-            open_encrypted_backup(ui)
+            open_encrypted_backup(ui, "retry encrypted export in the app sandbox")
             native.wait_macos_sheet()
             native.folder(sandbox)
             native.click(native.locate(SAVE_LABELS, right=True))
@@ -1090,7 +1114,10 @@ def main():
                               job["scene"] in {"toxee-first-backup-save", "toxee-first-backup-save-cancelled", "toxee-import-file"}
                               for job in jobs)
         helper = compile_native(source, scratch) if native_required else None
-        lock = native_focus(request) if native_required else nullcontext()
+
+        def auth_focus():
+            return native_focus(request) if native_required else nullcontext()
+
         extra_phases = ("startup", "group", "media", "media-live", "nearby-share", "camera-ready", "conference")
         basis = [job for job in jobs if "overlay" not in job and job.get("phase") not in extra_phases]
         overlays = [job for job in jobs if "overlay" in job and job["overlay"] != "video"]
@@ -1137,7 +1164,7 @@ def main():
             backup_rechecks = [job for job in basis if job.get("phase") == "backup-recheck"]
             seeded = [job for job in basis if job.get("phase") == "seeded" and not job.get("tcp_only")]
             tcp_only = [job for job in basis if job.get("tcp_only")]
-            capture_auth(auth, "auth", lock, restore_input=backup)
+            capture_backup_sections(capture_auth, auth, auth_focus, backup)
             if restorations and backup:
                 from zip_restore import remove_mac_verifier
 

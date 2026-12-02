@@ -10,6 +10,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 import 'package:morsecq/ui/listen/listen_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:morsecq/training/local_learning_store.dart';
 import 'package:morsecq/ui/learn/learn_home.dart';
@@ -149,15 +150,24 @@ void registerLast(AtlasCatalog catalog) {
       expect(straight.hitTestable(), findsOneWidget);
       final lamp = find.byKey(KeyTestArea.lampKey);
       final idle = t.widget<Icon>(lamp).color;
-      final down = await t.startGesture(t.getCenter(straight));
-      await t.pump();
-      expect(t.widget<Icon>(lamp).color, isNot(idle));
-      await shot(shots, t, 'key-test-stuck');
-      expect(release.hitTestable(), findsOneWidget);
-      await t.tap(release.hitTestable());
-      await t.pump();
-      expect(t.widget<Icon>(lamp).color, idle);
-      await down.up();
+      // The catalog asks for a held Space key. A touch on the raw-pointer
+      // straight key also starts the enclosing ListView's drag, which keeps
+      // its controls out of the hit-test path until the touch ends.
+      try {
+        expect(await t.sendKeyDownEvent(LogicalKeyboardKey.space), isTrue);
+        await t.pump();
+        expect(t.widget<Icon>(lamp).color, isNot(idle));
+        expect(find.text(s.keysTestOn).hitTestable(), findsOneWidget);
+        await shot(shots, t, 'key-test-stuck');
+        expect(t.widget<Icon>(lamp).color, isNot(idle));
+        expect(release.hitTestable(), findsOneWidget);
+        await t.tap(release.hitTestable());
+        await t.pump();
+        expect(t.widget<Icon>(lamp).color, idle);
+        expect(find.text(s.keysTestReleased).hitTestable(), findsOneWidget);
+      } finally {
+        await t.sendKeyUpEvent(LogicalKeyboardKey.space);
+      }
     },
   );
 

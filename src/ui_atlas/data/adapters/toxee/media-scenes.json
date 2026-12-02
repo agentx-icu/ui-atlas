@@ -259,11 +259,11 @@
     "scene": "toxee-chat-states",
     "platform": "macos",
     "title": "发送失败即时提示",
-    "caption": "发送失败后，临时底部提示显示内部传输异常的原始文本。图中的标识属于本次合成联系人。",
+    "caption": "合成消息发送失败后，顶部提示引导从该条消息重试。",
     "entry": "聊天 → 陈亮 → 发送合成文本 → 查看即时错误",
     "expected": [
       "actual-composer-send-failed",
-      "transport-diagnostic-visible"
+      "localized-retry-guidance-visible"
     ],
     "frame": "transport-error-toast",
     "theme": "light",
@@ -271,7 +271,7 @@
     "phase": "media",
     "required": false,
     "conditions": [
-      "隔离测试账号、合成联系人和文字。正式编辑器实走；通过测试接缝设置两行草稿，不提交草稿。",
+      "隔离测试账号、合成联系人和文字。通过正式编辑器的发送路径触发实际失败。",
       "合成联系人只有本机在线提示，无实际远端收件。"
     ]
   },
