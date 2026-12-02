@@ -1,0 +1,191 @@
+[
+  {
+    "scene": "toxee-group-chat",
+    "platform": "macos",
+    "title": "群聊",
+    "frame": "quote-composer",
+    "required": false,
+    "theme": "light",
+    "layer": "flutter-content",
+    "phase": "group",
+    "group_capture": "quote-composer",
+    "entry": "群聊 → 右键原消息 → 选择引用 → 核对引用编辑器",
+    "caption": "引用编辑器保留合成群成员原消息，群历史没有新增记录。",
+    "expected": [
+      "group-quote-composer-open"
+    ]
+  },
+  {
+    "scene": "toxee-group-chat",
+    "platform": "ios",
+    "title": "群聊",
+    "frame": "quote-composer",
+    "required": false,
+    "theme": "light",
+    "layer": "flutter-content",
+    "phase": "group",
+    "group_capture": "quote-composer",
+    "entry": "群聊 → 长按原消息 → 选择引用 → 核对引用编辑器",
+    "caption": "引用编辑器保留合成群成员原消息，群历史没有新增记录。",
+    "expected": [
+      "group-quote-composer-open"
+    ]
+  },
+  {
+    "scene": "toxee-group-share-card",
+    "platform": "macos",
+    "title": "群聊文字名片",
+    "frame": "main",
+    "required": true,
+    "theme": "light",
+    "layer": "flutter-content",
+    "historical_frame": "main",
+    "phase": "group",
+    "group_capture": "card-queued",
+    "entry": "群聊名片公开确认 → 发送到群聊 → 校验本机队列",
+    "caption": "个人名片进入本机发送队列，群成员收到的状态未验证。",
+    "expected": [
+      "local-group-card-queued"
+    ]
+  },
+  {
+    "scene": "toxee-group-share-card",
+    "platform": "macos",
+    "title": "群聊文字名片",
+    "frame": "disclosure",
+    "required": true,
+    "theme": "light",
+    "layer": "flutter-content",
+    "historical_frame": "toxee-group-share-card-desktop-disclosure",
+    "phase": "group",
+    "group_capture": "card-confirm",
+    "entry": "群聊 → 名片工具栏按钮 → 核对面向全群的地址告知",
+    "caption": "核对目标群、所有成员可见并复制的明确说明，以及完整合成地址。",
+    "expected": [
+      "group-scope-confirmed"
+    ],
+    "next_action_evidence": "main",
+    "next_action": "confirm-group-card"
+  },
+  {
+    "scene": "toxee-group-share-card",
+    "platform": "ios",
+    "title": "群聊文字名片",
+    "frame": "main",
+    "required": true,
+    "theme": "light",
+    "layer": "flutter-content",
+    "historical_frame": "main",
+    "phase": "group",
+    "group_capture": "location-panel",
+    "entry": "群聊 → 发送合成位置 → 再次打开分享面板",
+    "caption": "群聊加号面板仅显示位置，同屏保留本机待发的位置消息。",
+    "expected": [
+      "location-panel-with-local-message"
+    ]
+  },
+  {
+    "scene": "toxee-group-share-location",
+    "platform": "macos",
+    "title": "群位置正在发送或排队",
+    "frame": "main",
+    "required": true,
+    "theme": "light",
+    "layer": "flutter-content",
+    "historical_frame": "main",
+    "phase": "group",
+    "group_capture": "location-queued",
+    "entry": "设置开启位置 → 群聊 → 工具栏位置 → 核对位置本机待发",
+    "caption": "位置消息已进入当前群本机待发，坐标为合成值。",
+    "expected": [
+      "local-group-location-queued"
+    ]
+  },
+  {
+    "scene": "toxee-group-share-location",
+    "platform": "ios",
+    "title": "群位置正在发送或排队",
+    "frame": "main",
+    "required": true,
+    "theme": "light",
+    "layer": "flutter-content",
+    "historical_frame": "main",
+    "phase": "group",
+    "group_capture": "location-queued",
+    "entry": "设置开启位置 → 群聊 → 加号 → 位置 → 核对位置本机待发",
+    "caption": "位置消息已进入当前群本机待发，坐标为合成值。",
+    "expected": [
+      "local-group-location-queued"
+    ]
+  },
+  {
+    "scene": "toxee-applications",
+    "platform": "ios",
+    "theme": "light",
+    "title": "应用 · IRC 未安装",
+    "frame": "not-installed",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "irc-not-installed-visible"
+    ],
+    "phase": "group",
+    "group_capture": "irc-not-installed",
+    "historical_frame": "toxee-applications-phone-not-installed",
+    "entry": "设置受控未安装状态 → 应用 → 查看 IRC 安装入口",
+    "caption": "应用页确认 IRC 尚未安装，原图保留安装入口。"
+  },
+  {
+    "scene": "toxee-applications",
+    "platform": "macos",
+    "theme": "light",
+    "title": "应用 · IRC 未安装",
+    "frame": "not-installed",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "irc-not-installed-visible"
+    ],
+    "phase": "group",
+    "group_capture": "irc-not-installed",
+    "historical_frame": "toxee-applications-desktop-not-installed",
+    "entry": "设置受控未安装状态 → 应用 → 查看 IRC 安装入口",
+    "caption": "应用页确认 IRC 尚未安装，原图保留安装入口。"
+  },
+  {
+    "scene": "toxee-group-chat",
+    "title": "群聊",
+    "platform": "ios",
+    "theme": "light",
+    "required": true,
+    "frame": "draft",
+    "layer": "flutter-content",
+    "phase": "group",
+    "group_capture": "quote-draft",
+    "historical_frame": "toxee-group-chat-phone-draft",
+    "entry": "会话列表 → 周末徒步队 → 引用群成员原消息 → 编辑未发送草稿",
+    "expected": [
+      "group-quote-visible",
+      "group-draft-unsent"
+    ],
+    "caption": "输入框上方保留载有原文的群消息引用，未发送草稿可见，群历史条数未变化。"
+  },
+  {
+    "scene": "toxee-group-chat",
+    "title": "群聊",
+    "platform": "macos",
+    "theme": "light",
+    "required": true,
+    "frame": "draft",
+    "layer": "flutter-content",
+    "phase": "group",
+    "group_capture": "quote-draft",
+    "historical_frame": "toxee-group-chat-desktop-draft",
+    "entry": "会话列表 → 周末徒步队 → 引用群成员原消息 → 编辑未发送草稿",
+    "expected": [
+      "group-quote-visible",
+      "group-draft-unsent"
+    ],
+    "caption": "输入框上方保留载有原文的群消息引用，未发送草稿可见，群历史条数未变化。"
+  }
+]

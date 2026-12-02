@@ -1,0 +1,15 @@
+[
+  {
+    "scene": "home", "platform": "macos", "title": "设备登记首页", "frame": "main",
+    "entry": "启动 → 设备登记", "expected": ["home-and-form-visible"]
+  },
+  {
+    "scene": "invalid", "platform": "macos", "title": "校验失败", "frame": "main",
+    "entry": "启动 → 留空 → 登记", "expected": ["required-error-visible", "form-stays-open"]
+  },
+  {
+    "scene": "saved", "platform": "macos", "title": "提交成功", "frame": "main",
+    "entry": "启动 → 输入演示设备 → 登记", "expected": ["submission-confirmed"],
+    "next_action": "register-another"
+  }
+]

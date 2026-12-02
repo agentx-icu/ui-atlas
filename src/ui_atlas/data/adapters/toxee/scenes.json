@@ -1,0 +1,5463 @@
+[
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-create-identity",
+    "platform": "ios",
+    "title": "注册新账号",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "登录页 → 注册新账号",
+    "historical_frame": "main",
+    "phase": "auth-register",
+    "route": [],
+    "checks": [
+      {
+        "key": "register_page_nickname_field"
+      }
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-create-identity/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-create-identity",
+    "platform": "macos",
+    "title": "注册新账号",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "登录页 → 注册新账号",
+    "historical_frame": "main",
+    "phase": "auth-register",
+    "route": [],
+    "checks": [
+      {
+        "key": "register_page_nickname_field"
+      }
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-create-identity/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-first-backup",
+    "platform": "ios",
+    "title": "首次备份提醒",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "注册 → 保存账户文件",
+    "historical_frame": "main",
+    "phase": "auth-wizard",
+    "route": [],
+    "checks": [
+      {
+        "text": "保存你的账户文件"
+      },
+      {
+        "key": "firstRunBackupWizard.exportButton"
+      }
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-first-backup/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-first-backup",
+    "platform": "macos",
+    "title": "首次备份提醒",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "注册 → 保存账户文件",
+    "historical_frame": "main",
+    "phase": "auth-wizard",
+    "route": [],
+    "checks": [
+      {
+        "text": "保存你的账户文件"
+      },
+      {
+        "key": "firstRunBackupWizard.exportButton"
+      }
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-first-backup/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-first-backup-password",
+    "platform": "ios",
+    "title": "导出密码",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "首次备份 → 立即导出 → 设置导出密码",
+    "historical_frame": "main",
+    "phase": "auth-wizard",
+    "route": [],
+    "checks": [
+      {
+        "key": "settings_export_password_field"
+      },
+      {
+        "key": "settings_export_password_confirm_field"
+      }
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-first-backup-password/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-first-backup-password",
+    "platform": "macos",
+    "title": "导出密码",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "首次备份 → 立即导出 → 设置导出密码",
+    "historical_frame": "main",
+    "phase": "auth-wizard",
+    "route": [],
+    "checks": [
+      {
+        "key": "settings_export_password_field"
+      },
+      {
+        "key": "settings_export_password_confirm_field"
+      }
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-first-backup-password/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-first-backup-unencrypted",
+    "platform": "ios",
+    "title": "未加密导出确认",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "首次备份 → 不加密导出 → 风险确认",
+    "historical_frame": "main",
+    "phase": "auth-wizard",
+    "route": [],
+    "checks": [
+      {
+        "key": "settings_export_unencrypted_confirm_button"
+      },
+      {
+        "text": "未设置导出密码"
+      }
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-first-backup-unencrypted/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-first-backup-unencrypted",
+    "platform": "macos",
+    "title": "未加密导出确认",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "首次备份 → 不加密导出 → 风险确认",
+    "historical_frame": "main",
+    "phase": "auth-wizard",
+    "route": [],
+    "checks": [
+      {
+        "key": "settings_export_unencrypted_confirm_button"
+      },
+      {
+        "text": "未设置导出密码"
+      }
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-first-backup-unencrypted/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-first-backup-later",
+    "platform": "ios",
+    "title": "跳过备份确认",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "首次备份 → 稍后再说",
+    "historical_frame": "main",
+    "phase": "auth-wizard",
+    "route": [],
+    "checks": [
+      {
+        "key": "firstRunBackupWizard.confirmDismissButton"
+      }
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-first-backup-later/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-first-backup-later",
+    "platform": "macos",
+    "title": "跳过备份确认",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "首次备份 → 稍后再说",
+    "historical_frame": "main",
+    "phase": "auth-wizard",
+    "route": [],
+    "checks": [
+      {
+        "key": "firstRunBackupWizard.confirmDismissButton"
+      }
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-first-backup-later/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-chat-index",
+    "platform": "ios",
+    "title": "会话列表",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "主导航 → 聊天",
+    "historical_frame": "main",
+    "phase": "seeded",
+    "route": [
+      {
+        "root": "chats"
+      }
+    ],
+    "checks": [
+      {
+        "type": "TencentCloudChatConversation"
+      }
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-chat-index/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-chat-index",
+    "platform": "macos",
+    "title": "会话列表",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "主导航 → 聊天",
+    "historical_frame": "main",
+    "phase": "seeded",
+    "route": [
+      {
+        "root": "chats"
+      }
+    ],
+    "checks": [
+      {
+        "type": "TencentCloudChatConversation"
+      }
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-chat-index/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-core",
+    "platform": "ios",
+    "title": "单聊",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "聊天 → 陈亮",
+    "historical_frame": "main",
+    "phase": "seeded",
+    "route": [
+      {
+        "root": "chats"
+      },
+      {
+        "open": "peer"
+      }
+    ],
+    "checks": [
+      {
+        "type": "TencentCloudChatMessage"
+      },
+      {
+        "text": "陈亮"
+      },
+      {
+        "state": "activePeerId",
+        "equals": "{peer}"
+      }
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-core/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-core",
+    "platform": "macos",
+    "title": "单聊",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "聊天 → 陈亮",
+    "historical_frame": "main",
+    "phase": "seeded",
+    "route": [
+      {
+        "root": "chats"
+      },
+      {
+        "open": "peer"
+      }
+    ],
+    "checks": [
+      {
+        "type": "TencentCloudChatMessage"
+      },
+      {
+        "text": "陈亮"
+      },
+      {
+        "state": "currentConversation.userID",
+        "equals": "{peer}"
+      }
+    ],
+    "motion": true,
+    "app": "toxee",
+    "key": "toxee/toxee-core/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-group-chat",
+    "platform": "ios",
+    "title": "群聊",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "聊天 → 周末徒步队",
+    "historical_frame": "main",
+    "phase": "seeded",
+    "route": [
+      {
+        "root": "chats"
+      },
+      {
+        "open": "group"
+      }
+    ],
+    "checks": [
+      {
+        "type": "TencentCloudChatMessage"
+      },
+      {
+        "text": "周末徒步队"
+      }
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-group-chat/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-group-chat",
+    "platform": "macos",
+    "title": "群聊",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "聊天 → 周末徒步队",
+    "historical_frame": "main",
+    "phase": "seeded",
+    "route": [
+      {
+        "root": "chats"
+      },
+      {
+        "open": "group"
+      }
+    ],
+    "checks": [
+      {
+        "type": "TencentCloudChatMessage"
+      },
+      {
+        "text": "周末徒步队"
+      },
+      {
+        "state": "currentConversation.groupID",
+        "equals": "{group}"
+      }
+    ],
+    "motion": true,
+    "app": "toxee",
+    "key": "toxee/toxee-group-chat/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-group-details",
+    "platform": "ios",
+    "title": "群资料",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "群聊 → 点群头像",
+    "historical_frame": "main",
+    "phase": "seeded",
+    "route": [
+      {
+        "root": "chats"
+      },
+      {
+        "open": "group"
+      },
+      {
+        "tap": "message_header_profile_avatar"
+      }
+    ],
+    "checks": [
+      {
+        "type": "TencentCloudChatGroupProfile"
+      }
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-group-details/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-group-details",
+    "platform": "macos",
+    "title": "群资料",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "群聊 → 点群头像",
+    "historical_frame": "main",
+    "phase": "seeded",
+    "route": [
+      {
+        "root": "chats"
+      },
+      {
+        "open": "group"
+      },
+      {
+        "tap": "message_header_profile_avatar"
+      }
+    ],
+    "checks": [
+      {
+        "type": "TencentCloudChatGroupProfile"
+      }
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-group-details/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-contacts",
+    "platform": "ios",
+    "title": "联系人",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "主导航 → 联系人",
+    "historical_frame": "main",
+    "phase": "seeded",
+    "route": [
+      {
+        "root": "contacts"
+      }
+    ],
+    "checks": [
+      {
+        "type": "TencentCloudChatContact"
+      },
+      {
+        "state": "homeShellTab",
+        "equals": "contacts"
+      }
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-contacts/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-contacts",
+    "platform": "macos",
+    "title": "联系人",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "主导航 → 联系人",
+    "historical_frame": "main",
+    "phase": "seeded",
+    "route": [
+      {
+        "root": "contacts"
+      }
+    ],
+    "checks": [
+      {
+        "type": "TencentCloudChatContact"
+      },
+      {
+        "state": "homeShellTab",
+        "equals": "contacts"
+      }
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-contacts/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-requests",
+    "platform": "ios",
+    "title": "好友申请",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "联系人 → 新联系人",
+    "historical_frame": "main",
+    "phase": "seeded",
+    "route": [
+      {
+        "root": "contacts"
+      },
+      {
+        "tap": "contact_new_contacts_tab"
+      }
+    ],
+    "checks": [
+      {
+        "key": "contact_application_userid:{request}"
+      }
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-requests/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-requests",
+    "platform": "macos",
+    "title": "好友申请",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "联系人 → 新联系人",
+    "historical_frame": "main",
+    "phase": "seeded",
+    "route": [
+      {
+        "root": "contacts"
+      },
+      {
+        "tap": "contact_new_contacts_tab"
+      }
+    ],
+    "checks": [
+      {
+        "key": "contact_application_userid:{request}"
+      }
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-requests/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-request-key",
+    "platform": "ios",
+    "title": "好友公开密钥",
+    "frame": "main",
+    "expected": [
+      "pending-applicant-visible",
+      "selectable-public-key",
+      "full-address-guidance"
+    ],
+    "entry": "联系人 → 新联系人 → 点合成申请人的公钥 → 关闭回到原申请",
+    "historical_frame": "main",
+    "phase": "local-controls",
+    "next_action": "close-key-dialog",
+    "caption": "正式申请页面显示可选中的 64 位公钥与 76 位 Tox 地址的用途说明。关闭后返回同一申请。",
+    "conditions": [
+      "受控合成申请人，使用实际 iOS 好友申请页；未提交接受、拒绝或公钥复制。"
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-request-key/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-request-key",
+    "platform": "macos",
+    "title": "好友公开密钥",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "好友申请 → 点公开密钥",
+    "historical_frame": "main",
+    "phase": "seeded",
+    "route": [
+      {
+        "root": "contacts"
+      },
+      {
+        "tap": "contact_new_contacts_tab"
+      },
+      {
+        "tap": "contact_application_userid:{request}"
+      }
+    ],
+    "checks": [
+      {
+        "key": "friend_request_public_key_dialog"
+      }
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-request-key/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-contact-add",
+    "platform": "ios",
+    "title": "添加联系人",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "联系人 → 新建 → 添加好友",
+    "historical_frame": "main",
+    "phase": "seeded",
+    "route": [
+      {
+        "root": "contacts"
+      },
+      {
+        "tap": "new_entry_menu_button"
+      },
+      {
+        "tap": "new_entry_add_contact_item"
+      },
+      {
+        "enter": [
+          "add_friend_id_input",
+          "{peer_address}"
+        ]
+      },
+      {
+        "enter": [
+          "add_friend_message_input",
+          "你好，我是图册演示成员。"
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "AddFriendDialog"
+      },
+      {
+        "key": "add_friend_submit_button"
+      },
+      {
+        "value_key": "add_friend_id_input",
+        "equals": "{peer_address}"
+      }
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-contact-add/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-contact-add",
+    "platform": "macos",
+    "title": "添加联系人",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "联系人 → 新建 → 添加好友",
+    "historical_frame": "main",
+    "phase": "seeded",
+    "route": [
+      {
+        "root": "contacts"
+      },
+      {
+        "tap": "new_entry_menu_button"
+      },
+      {
+        "tap": "new_entry_add_contact_item"
+      },
+      {
+        "enter": [
+          "add_friend_id_input",
+          "{peer_address}"
+        ]
+      },
+      {
+        "enter": [
+          "add_friend_message_input",
+          "你好，我是图册演示成员。"
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "AddFriendDialog"
+      },
+      {
+        "key": "add_friend_submit_button"
+      },
+      {
+        "value_key": "add_friend_id_input",
+        "equals": "{peer_address}"
+      }
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-contact-add/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-group-create",
+    "platform": "ios",
+    "title": "创建群组",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "联系人 → 新建 → 创建群组",
+    "historical_frame": "main",
+    "phase": "seeded",
+    "route": [
+      {
+        "root": "contacts"
+      },
+      {
+        "tap": "new_entry_menu_button"
+      },
+      {
+        "tap": "new_entry_create_group_item"
+      }
+    ],
+    "checks": [
+      {
+        "type": "AddGroupDialog"
+      }
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-group-create/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-group-create",
+    "platform": "macos",
+    "title": "创建群组",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "联系人 → 新建 → 创建群组",
+    "historical_frame": "main",
+    "phase": "seeded",
+    "route": [
+      {
+        "root": "contacts"
+      },
+      {
+        "tap": "new_entry_menu_button"
+      },
+      {
+        "tap": "new_entry_create_group_item"
+      }
+    ],
+    "checks": [
+      {
+        "type": "AddGroupDialog"
+      }
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-group-create/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-applications",
+    "platform": "ios",
+    "title": "应用 · IRC",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "主导航 → 应用 → IRC",
+    "historical_frame": "main",
+    "phase": "seeded",
+    "route": [
+      {
+        "l3": "l3_irc_set_state",
+        "args": {
+          "installed": "true",
+          "server": "irc.atlas.invalid",
+          "port": "6697"
+        }
+      },
+      {
+        "root": "applications"
+      }
+    ],
+    "checks": [
+      {
+        "type": "ApplicationsPage"
+      },
+      {
+        "text": "IRC"
+      }
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-applications/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-applications",
+    "platform": "macos",
+    "title": "应用 · IRC",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "主导航 → 应用 → IRC",
+    "historical_frame": "main",
+    "phase": "seeded",
+    "route": [
+      {
+        "l3": "l3_irc_set_state",
+        "args": {
+          "installed": "true",
+          "server": "irc.atlas.invalid",
+          "port": "6697"
+        }
+      },
+      {
+        "root": "applications"
+      }
+    ],
+    "checks": [
+      {
+        "type": "ApplicationsPage"
+      },
+      {
+        "text": "IRC"
+      }
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-applications/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-settings-main",
+    "platform": "ios",
+    "title": "设置",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "主导航 → 设置",
+    "historical_frame": "main",
+    "phase": "seeded",
+    "route": [
+      {
+        "root": "settings"
+      }
+    ],
+    "checks": [
+      {
+        "text": "外观"
+      },
+      {
+        "text": "通用"
+      }
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-settings-main/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-settings-main",
+    "platform": "macos",
+    "title": "设置",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "主导航 → 设置",
+    "historical_frame": "main",
+    "phase": "seeded",
+    "route": [
+      {
+        "root": "settings"
+      }
+    ],
+    "checks": [
+      {
+        "text": "外观"
+      },
+      {
+        "text": "通用"
+      }
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-settings-main/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-appearance",
+    "platform": "ios",
+    "title": "外观",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "设置 → 外观",
+    "historical_frame": "main",
+    "phase": "seeded",
+    "route": [
+      {
+        "root": "settings"
+      },
+      {
+        "tap": "settings_mobile_appearance_section"
+      }
+    ],
+    "checks": [
+      {
+        "type": "AppearanceSettingsSection"
+      },
+      {
+        "text": "外观"
+      }
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-appearance/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-appearance",
+    "platform": "macos",
+    "title": "外观",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "设置 → 外观",
+    "historical_frame": "main",
+    "phase": "seeded",
+    "route": [
+      {
+        "root": "settings"
+      },
+      {
+        "tap": "settings_mobile_appearance_section"
+      }
+    ],
+    "checks": [
+      {
+        "type": "AppearanceSettingsSection"
+      },
+      {
+        "text": "外观"
+      }
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-appearance/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-general",
+    "platform": "ios",
+    "title": "通用",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "设置 → 通用",
+    "historical_frame": "main",
+    "phase": "seeded",
+    "route": [
+      {
+        "root": "settings"
+      },
+      {
+        "tap": "settings_mobile_general_section"
+      }
+    ],
+    "checks": [
+      {
+        "text": "通用"
+      },
+      {
+        "text": "位置"
+      }
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-general/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-general",
+    "platform": "macos",
+    "title": "通用",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "设置 → 通用",
+    "historical_frame": "main",
+    "phase": "seeded",
+    "route": [
+      {
+        "root": "settings"
+      },
+      {
+        "tap": "settings_mobile_general_section"
+      }
+    ],
+    "checks": [
+      {
+        "text": "通用"
+      },
+      {
+        "text": "位置"
+      }
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-general/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-bootstrap",
+    "platform": "ios",
+    "title": "Bootstrap 节点",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "设置 → Bootstrap 节点",
+    "historical_frame": "main",
+    "phase": "seeded",
+    "route": [
+      {
+        "root": "settings"
+      },
+      {
+        "tap": "settings_mobile_bootstrap_section"
+      }
+    ],
+    "checks": [
+      {
+        "text": "Bootstrap 节点"
+      },
+      {
+        "key": "settings_bootstrap_mode_manual"
+      }
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-bootstrap/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-bootstrap",
+    "platform": "macos",
+    "title": "Bootstrap 节点",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "设置 → Bootstrap 节点",
+    "historical_frame": "main",
+    "phase": "seeded",
+    "route": [
+      {
+        "root": "settings"
+      },
+      {
+        "tap": "settings_mobile_bootstrap_section"
+      }
+    ],
+    "checks": [
+      {
+        "text": "Bootstrap 节点"
+      },
+      {
+        "key": "settings_bootstrap_mode_manual"
+      }
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-bootstrap/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-search",
+    "platform": "ios",
+    "title": "全局搜索",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "聊天 → 全局搜索 → 输入徒步",
+    "screen_text": [
+      "徒步",
+      "周末徒步队"
+    ],
+    "ocr_min_confidence": 0.29,
+    "historical_frame": "main",
+    "phase": "seeded",
+    "route": [
+      {
+        "root": "chats"
+      },
+      {
+        "tap_at": "conversation_global_search_button"
+      },
+      {
+        "search": "徒步"
+      }
+    ],
+    "checks": [
+      {
+        "type": "CustomSearch"
+      },
+      {
+        "key": "search_result_group:{group}"
+      },
+      {
+        "value_key": "message_search_field",
+        "equals": "徒步"
+      }
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-search/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-search",
+    "platform": "macos",
+    "title": "全局搜索",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "聊天 → 全局搜索 → 输入徒步",
+    "historical_frame": "main",
+    "phase": "seeded",
+    "route": [
+      {
+        "root": "chats"
+      },
+      {
+        "l3": "l3_open_global_search",
+        "args": {}
+      },
+      {
+        "enter": [
+          "message_search_field",
+          "徒步"
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "CustomSearch"
+      },
+      {
+        "key": "message_search_field"
+      }
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-search/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-account-safety",
+    "platform": "ios",
+    "title": "本机注销确认",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "设置 → 账号管理 → 注销账号",
+    "historical_frame": "main",
+    "phase": "seeded",
+    "route": [
+      {
+        "root": "settings"
+      },
+      {
+        "tap": "settings_mobile_account_management_section"
+      },
+      {
+        "tap": "settings_delete_account_button"
+      }
+    ],
+    "checks": [
+      {
+        "type": "AlertDialog"
+      },
+      {
+        "text": "注销账号"
+      }
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-account-safety/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-account-safety",
+    "platform": "macos",
+    "title": "本机注销确认",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "设置 → 账号管理 → 注销账号",
+    "historical_frame": "main",
+    "phase": "seeded",
+    "route": [
+      {
+        "root": "settings"
+      },
+      {
+        "tap": "settings_mobile_account_management_section"
+      },
+      {
+        "tap": "settings_delete_account_button"
+      }
+    ],
+    "checks": [
+      {
+        "type": "AlertDialog"
+      },
+      {
+        "text": "注销账号"
+      }
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-account-safety/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-backup",
+    "platform": "ios",
+    "title": "完整 ZIP 导出密码",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "设置 → 账号管理 → 导出账号 → 完整 ZIP",
+    "historical_frame": "main",
+    "phase": "seeded",
+    "route": [
+      {
+        "root": "settings"
+      },
+      {
+        "tap": "settings_mobile_account_management_section"
+      },
+      {
+        "tap": "settings_export_account_button"
+      },
+      {
+        "tap": "settings_export_full_backup_option"
+      }
+    ],
+    "checks": [
+      {
+        "key": "settings_export_password_field"
+      },
+      {
+        "key": "settings_export_password_confirm_field"
+      }
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-backup/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-backup",
+    "platform": "macos",
+    "title": "完整 ZIP 导出密码",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "设置 → 账号管理 → 导出账号 → 完整 ZIP",
+    "historical_frame": "main",
+    "phase": "seeded",
+    "route": [
+      {
+        "root": "settings"
+      },
+      {
+        "tap": "settings_mobile_account_management_section"
+      },
+      {
+        "tap": "settings_export_account_button"
+      },
+      {
+        "tap": "settings_export_full_backup_option"
+      }
+    ],
+    "checks": [
+      {
+        "key": "settings_export_password_field"
+      },
+      {
+        "key": "settings_export_password_confirm_field"
+      }
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-backup/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-backup",
+    "platform": "ios",
+    "title": "导出备份格式",
+    "frame": "format",
+    "historical_frame": "toxee-backup-phone-format",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "设置 → 账号管理 → 导出账号 → 选择格式",
+    "phase": "seeded",
+    "route": [
+      {
+        "root": "settings"
+      },
+      {
+        "tap": "settings_mobile_account_management_section"
+      },
+      {
+        "tap": "settings_export_account_button"
+      }
+    ],
+    "checks": [
+      {
+        "key": "settings_export_full_backup_option"
+      }
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-backup/ios/zh-Hans/light/format"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-backup",
+    "platform": "macos",
+    "title": "导出备份格式",
+    "frame": "format",
+    "historical_frame": "toxee-backup-desktop-format",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "设置 → 账号管理 → 导出账号 → 选择格式",
+    "phase": "seeded",
+    "route": [
+      {
+        "root": "settings"
+      },
+      {
+        "tap": "settings_mobile_account_management_section"
+      },
+      {
+        "tap": "settings_export_account_button"
+      }
+    ],
+    "checks": [
+      {
+        "key": "settings_export_full_backup_option"
+      }
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-backup/macos/zh-Hans/light/format"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-first-backup-save-cancelled",
+    "platform": "ios",
+    "title": "保留未加密副本",
+    "frame": "plaintext-kept",
+    "historical_frame": "toxee-first-backup-save-cancelled-phone-plaintext-kept",
+    "expected": [
+      "system-picker-dismissed",
+      "staged-copy-kept",
+      "unrelated-file-unchanged"
+    ],
+    "entry": "不加密导出 → 取消 iOS 系统保存 → 保留未加密副本",
+    "phase": "auth-plaintext",
+    "fixture": "保留原文件",
+    "app": "toxee",
+    "key": "toxee/toxee-first-backup-save-cancelled/ios/zh-Hans/light/plaintext-kept"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-first-backup-save-cancelled",
+    "platform": "ios",
+    "title": "删除未加密副本",
+    "frame": "plaintext-deleted",
+    "historical_frame": "toxee-first-backup-save-cancelled-phone-plaintext-deleted",
+    "expected": [
+      "system-picker-dismissed",
+      "staged-copy-deleted",
+      "unrelated-file-unchanged"
+    ],
+    "entry": "不加密导出 → 取消 iOS 系统保存 → 删除未加密副本",
+    "phase": "auth-plaintext",
+    "fixture": "取消后的新文件未改动",
+    "app": "toxee",
+    "key": "toxee/toxee-first-backup-save-cancelled/ios/zh-Hans/light/plaintext-deleted"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-first-backup-save-cancelled",
+    "platform": "ios",
+    "title": "同名文件已变动",
+    "frame": "plaintext-changed",
+    "historical_frame": "toxee-first-backup-save-cancelled-phone-plaintext-changed",
+    "expected": [
+      "system-picker-dismissed",
+      "changed-copy-preserved",
+      "unrelated-file-unchanged"
+    ],
+    "entry": "不加密导出 → 取消 iOS 系统保存 → 同名文件已变动",
+    "phase": "auth-plaintext",
+    "fixture": "将本次新副本修改为受控内容",
+    "app": "toxee",
+    "key": "toxee/toxee-first-backup-save-cancelled/ios/zh-Hans/light/plaintext-changed"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-first-backup-save-cancelled",
+    "platform": "ios",
+    "title": "本次副本已移走",
+    "frame": "plaintext-missing",
+    "historical_frame": "toxee-first-backup-save-cancelled-phone-plaintext-missing",
+    "expected": [
+      "system-picker-dismissed",
+      "staged-copy-missing",
+      "unrelated-file-unchanged"
+    ],
+    "entry": "不加密导出 → 取消 iOS 系统保存 → 本次副本已移走",
+    "phase": "auth-plaintext",
+    "fixture": "将本次新副本从原路径移走",
+    "app": "toxee",
+    "key": "toxee/toxee-first-backup-save-cancelled/ios/zh-Hans/light/plaintext-missing"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-first-backup-save-cancelled",
+    "platform": "ios",
+    "title": "删除失败",
+    "frame": "plaintext-delete-failed",
+    "historical_frame": "toxee-first-backup-save-cancelled-phone-plaintext-delete-failed",
+    "expected": [
+      "system-picker-dismissed",
+      "staged-copy-delete-rejected",
+      "unrelated-file-unchanged"
+    ],
+    "entry": "不加密导出 → 取消 iOS 系统保存 → 删除失败",
+    "phase": "auth-plaintext",
+    "fixture": "仅对本次新副本设置用户不可变标志",
+    "app": "toxee",
+    "key": "toxee/toxee-first-backup-save-cancelled/ios/zh-Hans/light/plaintext-delete-failed"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-group-entry",
+    "platform": "ios",
+    "title": "通过 ID 加入群组",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "联系人 → 新建 → 创建或加入群组 → 加入表单",
+    "phase": "seeded",
+    "route": [
+      {
+        "root": "contacts"
+      },
+      {
+        "tap": "new_entry_menu_button"
+      },
+      {
+        "tap": "new_entry_create_group_item"
+      },
+      {
+        "tap_text": "通过 ID 加入群组"
+      },
+      {
+        "enter": [
+          "add_group_join_id_input",
+          "42AB"
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "key": "add_group_join_id_input"
+      },
+      {
+        "text": "64"
+      }
+    ],
+    "historical_frame": "main",
+    "app": "toxee",
+    "key": "toxee/toxee-group-entry/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-nearby",
+    "platform": "ios",
+    "title": "附近的人",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "联系人 → 添加好友 → 附近的人",
+    "phase": "seeded",
+    "route": [
+      {
+        "root": "contacts"
+      },
+      {
+        "tap": "new_entry_menu_button"
+      },
+      {
+        "tap": "new_entry_add_contact_item"
+      },
+      {
+        "tap": "add_friend_nearby_button"
+      }
+    ],
+    "checks": [
+      {
+        "type": "NearbyPage"
+      },
+      {
+        "text": "附近的人"
+      }
+    ],
+    "historical_frame": "main",
+    "app": "toxee",
+    "key": "toxee/toxee-nearby/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-public-profile",
+    "platform": "ios",
+    "title": "个人档案与二维码",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "设置 → 本人头像 → 查看资料二维码",
+    "phase": "seeded",
+    "route": [
+      {
+        "root": "settings"
+      },
+      {
+        "tap": "settings_mobile_profile_tile"
+      }
+    ],
+    "checks": [
+      {
+        "type": "ProfilePage"
+      },
+      {
+        "key": "profile_qr_card_image"
+      }
+    ],
+    "historical_frame": "main",
+    "conditions": [
+      "公开身份二维码来自本次合成账号，其私钥不进入结果。"
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-public-profile/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-group-share",
+    "platform": "ios",
+    "title": "群聊附件工具栏",
+    "frame": "main",
+    "expected": [
+      "group-share-toolbar-verified"
+    ],
+    "entry": "聊天 → 周末徒步队 → 检查群聊附件与工具栏",
+    "phase": "group",
+    "historical_frame": "main",
+    "group_capture": "toolbar",
+    "caption": "手机群聊的附件面板提供位置入口。",
+    "app": "toxee",
+    "key": "toxee/toxee-group-share/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-contact-scan",
+    "platform": "ios",
+    "title": "模拟器相机回退",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "联系人 → 添加好友 → 扫描二维码 → 相机回退",
+    "phase": "seeded",
+    "route": [
+      {
+        "root": "contacts"
+      },
+      {
+        "tap": "new_entry_menu_button"
+      },
+      {
+        "tap": "new_entry_add_contact_item"
+      },
+      {
+        "tap": "add_friend_scan_qr"
+      }
+    ],
+    "checks": [
+      {
+        "type": "QrScannerView"
+      },
+      {
+        "text": "相机"
+      }
+    ],
+    "historical_frame": "main",
+    "conditions": [
+      "相机由专用模拟器负责，图像为实际系统约束下的 Flutter 内容。"
+    ],
+    "camera_denied": true,
+    "app": "toxee",
+    "key": "toxee/toxee-contact-scan/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-group-entry",
+    "platform": "macos",
+    "title": "通过 ID 加入群组",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "联系人 → 新建 → 创建或加入群组 → 加入表单",
+    "phase": "seeded",
+    "route": [
+      {
+        "root": "contacts"
+      },
+      {
+        "tap": "new_entry_menu_button"
+      },
+      {
+        "tap": "new_entry_create_group_item"
+      },
+      {
+        "enter": [
+          "add_group_join_id_input",
+          "42AB"
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "key": "add_group_join_id_input"
+      },
+      {
+        "text": "64"
+      }
+    ],
+    "historical_frame": "main",
+    "app": "toxee",
+    "key": "toxee/toxee-group-entry/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-nearby",
+    "platform": "macos",
+    "title": "附近的人",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "联系人 → 添加好友 → 附近的人",
+    "phase": "seeded",
+    "route": [
+      {
+        "root": "contacts"
+      },
+      {
+        "tap": "new_entry_menu_button"
+      },
+      {
+        "tap": "new_entry_add_contact_item"
+      },
+      {
+        "tap": "add_friend_nearby_button"
+      }
+    ],
+    "checks": [
+      {
+        "type": "NearbyPage"
+      },
+      {
+        "text": "附近的人"
+      }
+    ],
+    "historical_frame": "main",
+    "app": "toxee",
+    "key": "toxee/toxee-nearby/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-public-profile",
+    "platform": "macos",
+    "title": "个人档案与二维码",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "主导航 → 本人头像 → 查看资料二维码",
+    "phase": "seeded",
+    "route": [
+      {
+        "root": "chats"
+      },
+      {
+        "tap": "sidebar_user_avatar"
+      }
+    ],
+    "checks": [
+      {
+        "type": "ProfilePage"
+      },
+      {
+        "key": "profile_qr_card_image"
+      }
+    ],
+    "historical_frame": "main",
+    "conditions": [
+      "公开身份二维码来自本次合成账号，其私钥不进入结果。"
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-public-profile/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-group-share",
+    "platform": "macos",
+    "title": "群聊附件工具栏",
+    "frame": "main",
+    "expected": [
+      "group-share-toolbar-verified"
+    ],
+    "entry": "聊天 → 周末徒步队 → 检查群聊附件与工具栏",
+    "phase": "group",
+    "historical_frame": "main",
+    "group_capture": "toolbar",
+    "caption": "桌面群聊工具栏显示群名片按钮，私聊文件入口不在群聊工具栏。",
+    "app": "toxee",
+    "key": "toxee/toxee-group-share/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-contact-scan",
+    "platform": "macos",
+    "title": "桌面手填 Tox 地址",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "联系人 → 新建 → 添加好友 → 填入完整演示地址",
+    "phase": "seeded",
+    "route": [
+      {
+        "root": "contacts"
+      },
+      {
+        "tap": "new_entry_menu_button"
+      },
+      {
+        "tap": "new_entry_add_contact_item"
+      },
+      {
+        "enter": [
+          "add_friend_id_input",
+          "{peer_address}"
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "AddFriendDialog"
+      },
+      {
+        "value_key": "add_friend_id_input",
+        "equals": "{peer_address}"
+      }
+    ],
+    "historical_frame": "main",
+    "app": "toxee",
+    "key": "toxee/toxee-contact-scan/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-nearby-privacy",
+    "platform": "ios",
+    "title": "附近的人 · 开启前确认",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "historical_frame": "main",
+    "entry": "设置 → 通用 → 位置 → 对附近的人可见 → 开启前确认",
+    "route": [
+      {
+        "root": "settings"
+      },
+      {
+        "tap": "settings_mobile_general_section"
+      },
+      {
+        "scroll": "settings_location_switch"
+      },
+      {
+        "tap": "settings_location_switch"
+      },
+      {
+        "scroll": "settings_nearby_visible_switch"
+      },
+      {
+        "tap": "settings_nearby_visible_switch"
+      }
+    ],
+    "checks": [
+      {
+        "type": "AlertDialog"
+      },
+      {
+        "text": "分享地址并打招呼"
+      }
+    ],
+    "phase": "seeded",
+    "overlay": "nearby",
+    "conditions": [
+      "固定合成位置；附近传输留在内存；首次可见性确认尚未批准"
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-nearby-privacy/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-nearby-privacy",
+    "platform": "macos",
+    "title": "附近的人 · 开启前确认",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "historical_frame": "main",
+    "entry": "设置 → 通用 → 位置 → 对附近的人可见 → 开启前确认",
+    "route": [
+      {
+        "root": "settings"
+      },
+      {
+        "tap": "settings_mobile_general_section"
+      },
+      {
+        "scroll": "settings_location_switch"
+      },
+      {
+        "tap": "settings_location_switch"
+      },
+      {
+        "scroll": "settings_nearby_visible_switch"
+      },
+      {
+        "tap": "settings_nearby_visible_switch"
+      }
+    ],
+    "checks": [
+      {
+        "type": "AlertDialog"
+      },
+      {
+        "text": "分享地址并打招呼"
+      }
+    ],
+    "phase": "seeded",
+    "overlay": "nearby",
+    "conditions": [
+      "固定合成位置；附近传输留在内存；首次可见性确认尚未批准"
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-nearby-privacy/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-incoming-call",
+    "title": "语音来电",
+    "entry": "聊天 → 陈亮 → 受控语音来电",
+    "platform": "ios",
+    "frame": "main",
+    "historical_frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "route": [
+      {
+        "call_fixture": "reset"
+      },
+      {
+        "root": "chats"
+      },
+      {
+        "open": "peer"
+      },
+      {
+        "call_fixture": "audio"
+      }
+    ],
+    "checks": [
+      {
+        "type": "IncomingCallView"
+      },
+      {
+        "key": "call_accept_button"
+      }
+    ],
+    "phase": "seeded",
+    "overlay": "call",
+    "motion": true,
+    "conditions": [
+      "受控本地来电信令和音频路由；真实通话界面；未连接对端、麦克风或扬声器"
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-incoming-call/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-call",
+    "title": "语音通话",
+    "entry": "聊天 → 陈亮 → 受控语音来电 → 接听",
+    "platform": "ios",
+    "frame": "main",
+    "historical_frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "route": [
+      {
+        "call_fixture": "reset"
+      },
+      {
+        "root": "chats"
+      },
+      {
+        "open": "peer"
+      },
+      {
+        "call_fixture": "audio"
+      },
+      {
+        "tap": "call_accept_button"
+      }
+    ],
+    "checks": [
+      {
+        "type": "InCallView"
+      },
+      {
+        "key": "call_hangup_button"
+      }
+    ],
+    "phase": "seeded",
+    "overlay": "call",
+    "motion": true,
+    "conditions": [
+      "受控本地来电信令和音频路由；真实通话界面；未连接对端、麦克风或扬声器"
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-call/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-call-audio-route",
+    "title": "语音通话 · 音频输出",
+    "entry": "聊天 → 陈亮 → 受控语音来电 → 接听 → 通话信息",
+    "platform": "ios",
+    "frame": "main",
+    "historical_frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "route": [
+      {
+        "call_fixture": "reset"
+      },
+      {
+        "root": "chats"
+      },
+      {
+        "open": "peer"
+      },
+      {
+        "call_fixture": "audio"
+      },
+      {
+        "tap": "call_accept_button"
+      },
+      {
+        "tap": "call_audio_route_button"
+      }
+    ],
+    "checks": [
+      {
+        "text": "扬声器"
+      }
+    ],
+    "phase": "seeded",
+    "overlay": "call",
+    "motion": true,
+    "conditions": [
+      "受控本地来电信令和音频路由；真实通话界面；未连接对端、麦克风或扬声器"
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-call-audio-route/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-incoming-call",
+    "title": "语音来电",
+    "entry": "聊天 → 陈亮 → 受控语音来电",
+    "platform": "macos",
+    "frame": "main",
+    "historical_frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "route": [
+      {
+        "call_fixture": "reset"
+      },
+      {
+        "root": "chats"
+      },
+      {
+        "open": "peer"
+      },
+      {
+        "call_fixture": "audio"
+      }
+    ],
+    "checks": [
+      {
+        "type": "IncomingCallView"
+      },
+      {
+        "key": "call_accept_button"
+      }
+    ],
+    "phase": "seeded",
+    "overlay": "call",
+    "motion": true,
+    "conditions": [
+      "受控本地来电信令和音频路由；真实通话界面；未连接对端、麦克风或扬声器"
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-incoming-call/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-call",
+    "title": "语音通话",
+    "entry": "聊天 → 陈亮 → 受控语音来电 → 接听",
+    "platform": "macos",
+    "frame": "main",
+    "historical_frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "route": [
+      {
+        "call_fixture": "reset"
+      },
+      {
+        "root": "chats"
+      },
+      {
+        "open": "peer"
+      },
+      {
+        "call_fixture": "audio"
+      },
+      {
+        "tap": "call_accept_button"
+      }
+    ],
+    "checks": [
+      {
+        "type": "InCallView"
+      },
+      {
+        "key": "call_hangup_button"
+      }
+    ],
+    "phase": "seeded",
+    "overlay": "call",
+    "motion": true,
+    "conditions": [
+      "受控本地来电信令和音频路由；真实通话界面；未连接对端、麦克风或扬声器"
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-call/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-call-audio-route",
+    "title": "语音通话 · 音频输出",
+    "entry": "聊天 → 陈亮 → 受控语音来电 → 接听 → 通话信息",
+    "platform": "macos",
+    "frame": "main",
+    "historical_frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "route": [
+      {
+        "call_fixture": "reset"
+      },
+      {
+        "root": "chats"
+      },
+      {
+        "open": "peer"
+      },
+      {
+        "call_fixture": "audio"
+      },
+      {
+        "tap": "call_accept_button"
+      }
+    ],
+    "checks": [
+      {
+        "text": "此平台音频输出由系统管理"
+      }
+    ],
+    "phase": "seeded",
+    "overlay": "call",
+    "motion": true,
+    "conditions": [
+      "受控本地来电信令和音频路由；真实通话界面；未连接对端、麦克风或扬声器"
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-call-audio-route/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-bootstrap-unavailable",
+    "title": "仅 TCP · 节点未验证",
+    "entry": "设置 → Bootstrap 节点 → 手动 → 填写节点 → 测试",
+    "platform": "ios",
+    "phase": "local-controls",
+    "frame": "main",
+    "historical_frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "conditions": [
+      "独立实例以仅 TCP 模式启动，节点地址属于文档保留网段。测试没有发送 UDP 探测。"
+    ],
+    "caption": "仅 TCP 实例无法发送 UDP 节点探测，候选节点仍标记为未经验证。",
+    "app": "toxee",
+    "key": "toxee/toxee-bootstrap-unavailable/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-bootstrap-unavailable",
+    "title": "仅 TCP · 节点未验证",
+    "entry": "设置 → Bootstrap 节点 → 手动 → 填写节点 → 测试",
+    "platform": "macos",
+    "phase": "local-controls",
+    "frame": "main",
+    "historical_frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "conditions": [
+      "独立实例以仅 TCP 模式启动，节点地址属于文档保留网段。测试没有发送 UDP 探测。"
+    ],
+    "caption": "仅 TCP 实例无法发送 UDP 节点探测，候选节点仍标记为未经验证。",
+    "app": "toxee",
+    "key": "toxee/toxee-bootstrap-unavailable/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-first-backup-restore-password",
+    "platform": "ios",
+    "title": "恢复已保存的 .tox · 导出密码",
+    "entry": "欢迎 → 从 .tox 文件恢复 → 解锁保存的 .tox",
+    "frame": "main",
+    "expected": [
+      "encrypted-backup-password-prompt"
+    ],
+    "phase": "restore",
+    "app": "toxee",
+    "key": "toxee/toxee-first-backup-restore-password/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-import-tox-review",
+    "platform": "ios",
+    "title": "核对待导入身份",
+    "entry": "欢迎 → 从 .tox 文件恢复 → 解密 → 核对身份",
+    "frame": "main",
+    "expected": [
+      "backup-decrypted",
+      "import-review-visible"
+    ],
+    "phase": "restore",
+    "historical_frame": "main",
+    "app": "toxee",
+    "key": "toxee/toxee-import-tox-review/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-first-backup-restore-complete",
+    "platform": "ios",
+    "title": "恢复已保存的 .tox · 登录",
+    "entry": "确认导入 → 点恢复的账号 → 登录",
+    "frame": "main",
+    "expected": [
+      "identity-matched",
+      "restore-login-confirmed"
+    ],
+    "phase": "restore",
+    "next_action": "login-restored-account",
+    "app": "toxee",
+    "key": "toxee/toxee-first-backup-restore-complete/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-first-backup-restore-password",
+    "platform": "macos",
+    "title": "恢复已保存的 .tox · 导出密码",
+    "entry": "欢迎 → 从 .tox 文件恢复 → 解锁保存的 .tox",
+    "frame": "main",
+    "expected": [
+      "encrypted-backup-password-prompt"
+    ],
+    "phase": "restore",
+    "app": "toxee",
+    "key": "toxee/toxee-first-backup-restore-password/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-import-tox-review",
+    "platform": "macos",
+    "title": "核对待导入身份",
+    "entry": "欢迎 → 从 .tox 文件恢复 → 解密 → 核对身份",
+    "frame": "main",
+    "expected": [
+      "backup-decrypted",
+      "import-review-visible"
+    ],
+    "phase": "restore",
+    "historical_frame": "main",
+    "app": "toxee",
+    "key": "toxee/toxee-import-tox-review/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-first-backup-restore-complete",
+    "platform": "macos",
+    "title": "恢复已保存的 .tox · 登录",
+    "entry": "确认导入 → 点恢复的账号 → 登录",
+    "frame": "main",
+    "expected": [
+      "identity-matched",
+      "restore-login-confirmed"
+    ],
+    "phase": "restore",
+    "next_action": "login-restored-account",
+    "app": "toxee",
+    "key": "toxee/toxee-first-backup-restore-complete/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "app": "toxee",
+    "phase": "account-recheck",
+    "scene": "toxee-identity",
+    "title": "欢迎与选择身份",
+    "platform": "ios",
+    "frame": "main",
+    "historical_frame": "main",
+    "entry": "启动 → 在已保存的账号中核对演示身份",
+    "caption": "已保存的演示账号可以重新打开，恢复卡提示配置缺失时应先选择上方账号。",
+    "expected": [
+      "saved-account-visible",
+      "missing-profile-guidance"
+    ],
+    "conditions": [
+      "在正式启动与退出界面中操作独立的调试演示账户。"
+    ],
+    "key": "toxee/toxee-identity/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "dark",
+    "locale": "zh-Hans",
+    "app": "toxee",
+    "phase": "account-recheck",
+    "scene": "toxee-identity",
+    "title": "欢迎与选择身份",
+    "platform": "ios",
+    "frame": "dark-recovery",
+    "historical_frame": "toxee-identity-phone-dark-recovery",
+    "entry": "已保存的演示身份 → 用应用测试设置将主题预设为深色 → 正常退出登录",
+    "caption": "深色登录页保留已保存的账号和 .tox 恢复指引。",
+    "expected": [
+      "saved-account-visible",
+      "missing-profile-guidance",
+      "login-theme-selected-dark"
+    ],
+    "conditions": [
+      "在独立演示账号中使用应用的外观设置适配器写入深色，正常退出后核对真实登录页。"
+    ],
+    "historical_theme": "dark",
+    "key": "toxee/toxee-identity/ios/zh-Hans/dark/dark-recovery"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "app": "toxee",
+    "phase": "account-recheck",
+    "scene": "toxee-recovery",
+    "title": "身份仍登记 · 配置文件缺失",
+    "platform": "ios",
+    "frame": "main",
+    "historical_frame": "main",
+    "entry": "欢迎页 → 选择已保存的账号 → 重新检查本机配置",
+    "caption": "应用仍保留已登记身份。重查后确认本机配置缺失，可另选原 .tox 文件。",
+    "expected": [
+      "profile-missing-visible",
+      "local-recheck-still-missing"
+    ],
+    "conditions": [
+      "隔离账户的真正配置先移入同目录保护位置；文件提交使用应用已有的调试入口，后续比较、写入和登录经过生产逻辑。"
+    ],
+    "key": "toxee/toxee-recovery/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "app": "toxee",
+    "phase": "account-recheck",
+    "scene": "toxee-recovery",
+    "title": "身份仍登记 · 配置文件缺失",
+    "platform": "ios",
+    "frame": "different",
+    "historical_frame": "toxee-recovery-phone-different",
+    "entry": "选择缺少配置的账号 → 选择不同身份的原生 .tox",
+    "caption": "不同身份的文件被拒绝。已登记账号的配置仍缺失，相邻独立文件保持原样。",
+    "expected": [
+      "different-identity-rejected",
+      "missing-profile-preserved"
+    ],
+    "conditions": [
+      "隔离账户的真正配置先移入同目录保护位置；文件提交使用应用已有的调试入口，后续比较、写入和登录经过生产逻辑。"
+    ],
+    "key": "toxee/toxee-recovery/ios/zh-Hans/light/different"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "app": "toxee",
+    "phase": "account-recheck",
+    "scene": "toxee-recovery-found",
+    "title": "原配置已找回 · 重新打开",
+    "platform": "ios",
+    "frame": "main",
+    "historical_frame": "main",
+    "entry": "选择缺少配置的账号 → 选择匹配的实际 .tox → 登录",
+    "caption": "匹配的文件已恢复原配置。另行点击登录后，打开同一身份。",
+    "expected": [
+      "same-profile-restored",
+      "same-identity-reopened"
+    ],
+    "conditions": [
+      "隔离账户的真正配置先移入同目录保护位置；文件提交使用应用已有的调试入口，后续比较、写入和登录经过生产逻辑。"
+    ],
+    "next_action": "reopen-matching-account",
+    "key": "toxee/toxee-recovery-found/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "system-screen",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "app": "toxee",
+    "phase": "account-recheck",
+    "scene": "toxee-import-file",
+    "title": "选择身份文件",
+    "platform": "ios",
+    "frame": "main",
+    "historical_frame": "main",
+    "entry": "欢迎页 → 导入账号 → 在真实系统选择器查看 .tox 和 ZIP → 点 .tox 进入预览",
+    "caption": "系统选择器列出两个隔离文件。选中加密 .tox、输入口令后看到身份预览，未确认导入。",
+    "expected": [
+      "native-pick-visible",
+      "isolated-tox-and-zip-visible",
+      "selected-tox-opens-preview"
+    ],
+    "conditions": [
+      "真实系统文件选择器打开应用准备的独立目录；两个文件均是隔离合成字节。仅打开预览。"
+    ],
+    "next_action": "open-selected-tox-preview",
+    "key": "toxee/toxee-import-file/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "app": "toxee",
+    "phase": "account-recheck",
+    "scene": "toxee-identity",
+    "title": "欢迎与选择身份",
+    "platform": "macos",
+    "frame": "main",
+    "historical_frame": "main",
+    "entry": "启动 → 在已保存的账号中核对演示身份",
+    "caption": "已保存的演示账号可以重新打开，恢复卡提示配置缺失时应先选择上方账号。",
+    "expected": [
+      "saved-account-visible",
+      "missing-profile-guidance"
+    ],
+    "conditions": [
+      "在正式启动与退出界面中操作独立的调试演示账户。"
+    ],
+    "key": "toxee/toxee-identity/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "app": "toxee",
+    "phase": "account-recheck",
+    "scene": "toxee-identity",
+    "title": "欢迎与选择身份",
+    "platform": "macos",
+    "frame": "no-identity",
+    "historical_frame": "toxee-identity-desktop-no-identity",
+    "entry": "冷启动 → 确认暂无已保存的账号",
+    "caption": "冷启动时没有已保存的账号。欢迎页提供 .tox 恢复、账号导入和注册。",
+    "expected": [
+      "welcome-actions",
+      "empty-saved-accounts"
+    ],
+    "conditions": [
+      "在正式启动与退出界面中操作独立的调试演示账户。"
+    ],
+    "key": "toxee/toxee-identity/macos/zh-Hans/light/no-identity"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "dark",
+    "locale": "zh-Hans",
+    "app": "toxee",
+    "phase": "account-recheck",
+    "scene": "toxee-identity",
+    "title": "欢迎与选择身份",
+    "platform": "macos",
+    "frame": "dark-recovery",
+    "historical_frame": "toxee-identity-desktop-dark-recovery",
+    "entry": "已保存的演示身份 → 用应用测试设置将主题预设为深色 → 正常退出登录",
+    "caption": "深色登录页保留已保存的账号和 .tox 恢复指引。",
+    "expected": [
+      "saved-account-visible",
+      "missing-profile-guidance",
+      "login-theme-selected-dark"
+    ],
+    "conditions": [
+      "在独立演示账号中使用应用的外观设置适配器写入深色，正常退出后核对真实登录页。"
+    ],
+    "historical_theme": "dark",
+    "key": "toxee/toxee-identity/macos/zh-Hans/dark/dark-recovery"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "app": "toxee",
+    "phase": "account-recheck",
+    "scene": "toxee-recovery",
+    "title": "身份仍登记 · 配置文件缺失",
+    "platform": "macos",
+    "frame": "main",
+    "historical_frame": "main",
+    "entry": "欢迎页 → 选择已保存的账号 → 重新检查本机配置",
+    "caption": "应用仍保留已登记身份。重查后确认本机配置缺失，可另选原 .tox 文件。",
+    "expected": [
+      "profile-missing-visible",
+      "local-recheck-still-missing"
+    ],
+    "conditions": [
+      "隔离账户的真正配置先移入同目录保护位置；文件提交使用应用已有的调试入口，后续比较、写入和登录经过生产逻辑。"
+    ],
+    "key": "toxee/toxee-recovery/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "app": "toxee",
+    "phase": "account-recheck",
+    "scene": "toxee-recovery",
+    "title": "身份仍登记 · 配置文件缺失",
+    "platform": "macos",
+    "frame": "different",
+    "historical_frame": "toxee-recovery-desktop-different",
+    "entry": "选择缺少配置的账号 → 选择不同身份的原生 .tox",
+    "caption": "不同身份的文件被拒绝。已登记账号的配置仍缺失，相邻独立文件保持原样。",
+    "expected": [
+      "different-identity-rejected",
+      "missing-profile-preserved"
+    ],
+    "conditions": [
+      "隔离账户的真正配置先移入同目录保护位置；文件提交使用应用已有的调试入口，后续比较、写入和登录经过生产逻辑。"
+    ],
+    "key": "toxee/toxee-recovery/macos/zh-Hans/light/different"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "app": "toxee",
+    "phase": "account-recheck",
+    "scene": "toxee-recovery-found",
+    "title": "原配置已找回 · 重新打开",
+    "platform": "macos",
+    "frame": "main",
+    "historical_frame": "main",
+    "entry": "选择缺少配置的账号 → 选择匹配的实际 .tox → 登录",
+    "caption": "匹配的文件已恢复原配置。另行点击登录后，打开同一身份。",
+    "expected": [
+      "same-profile-restored",
+      "same-identity-reopened"
+    ],
+    "conditions": [
+      "隔离账户的真正配置先移入同目录保护位置；文件提交使用应用已有的调试入口，后续比较、写入和登录经过生产逻辑。"
+    ],
+    "next_action": "reopen-matching-account",
+    "key": "toxee/toxee-recovery-found/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "native-window",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "app": "toxee",
+    "phase": "account-recheck",
+    "scene": "toxee-import-file",
+    "title": "选择身份文件",
+    "platform": "macos",
+    "frame": "main",
+    "historical_frame": "main",
+    "entry": "欢迎页 → 导入账号 → 在真实系统选择器查看 .tox 和 ZIP → 点 .tox 进入预览",
+    "caption": "系统选择器列出两个隔离文件。选中加密 .tox、输入口令后看到身份预览，未确认导入。",
+    "expected": [
+      "native-pick-visible",
+      "isolated-tox-and-zip-visible",
+      "selected-tox-opens-preview"
+    ],
+    "conditions": [
+      "真实系统文件选择器打开应用准备的独立目录；两个文件均是隔离合成字节。仅打开预览。"
+    ],
+    "next_action": "open-selected-tox-preview",
+    "key": "toxee/toxee-import-file/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-first-backup-password",
+    "title": "导出密码",
+    "frame": "keep-copy-retry",
+    "historical_frame": "toxee-first-backup-password-phone-keep-copy-retry",
+    "entry": "取消系统保存 → 保留未加密副本 → 重新保存 → 设置导出密码",
+    "expected": [
+      "plaintext-copy-kept",
+      "retry-password-prompt"
+    ],
+    "app": "toxee",
+    "platform": "ios",
+    "phase": "backup-recheck",
+    "key": "toxee/toxee-first-backup-password/ios/zh-Hans/light/keep-copy-retry"
+  },
+  {
+    "layer": "system-screen",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-first-backup-save",
+    "title": "首次备份 · 系统保存",
+    "frame": "new-encrypted-target",
+    "historical_frame": "toxee-first-backup-save-phone-new-encrypted-target",
+    "entry": "保留原副本 → 重新填写导出密码 → 选中空测试目录",
+    "expected": [
+      "native-encrypted-retry-picker",
+      "separate-target-empty",
+      "plaintext-copy-preserved"
+    ],
+    "app": "toxee",
+    "platform": "ios",
+    "phase": "backup-recheck",
+    "key": "toxee/toxee-first-backup-save/ios/zh-Hans/light/new-encrypted-target"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-contact-scan",
+    "platform": "ios",
+    "title": "扫码取景与地址回填",
+    "label": "相机就绪 · 测试摄像帧",
+    "frame": "camera-ready",
+    "phase": "camera-ready",
+    "expected": [
+      "scanner-viewfinder-visible",
+      "manual-entry-visible",
+      "synthetic-valid-address-returned"
+    ],
+    "next_action": "return-detected-address",
+    "entry": "联系人 → 添加联系人 → 扫描二维码 → 核对取景与手输入口 → 模拟识别并回填表单",
+    "historical_frame": "toxee-contact-scan-phone-camera-ready",
+    "app": "toxee",
+    "key": "toxee/toxee-contact-scan/ios/zh-Hans/light/camera-ready"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-conference",
+    "platform": "ios",
+    "title": "群语音会议",
+    "frame": "main",
+    "historical_frame": "main",
+    "phase": "conference",
+    "entry": "本地原生 FFI 种子 → 创建隔离语音会议群 → 聊天 → 会议群顶栏加入 → 实际点击产品会议页蓝色「重试」 → 同一页面显示「已启用会议语音」及「暂未收到远端音频」",
+    "expected": [
+      "conference-enabled-no-remote"
+    ],
+    "caption": "受控桥为已启用，产品会议页提示暂未收到远端音频。实际麦克风和对端投递未验证。",
+    "app": "toxee",
+    "key": "toxee/toxee-conference/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-conference",
+    "platform": "ios",
+    "title": "群语音会议",
+    "frame": "join-failed",
+    "historical_frame": "toxee-conference-phone-join-failed",
+    "phase": "conference",
+    "entry": "本地原生 FFI 种子 → 创建隔离语音会议群 → 聊天 → 会议群顶栏加入",
+    "expected": [
+      "conference-join-refused"
+    ],
+    "next_action": "retry-conference-join",
+    "caption": "受控桥拒绝入会，正式会议界面显示失败和重试。实际重试在同一会议页进入启用状态。",
+    "next_action_evidence": "main",
+    "app": "toxee",
+    "key": "toxee/toxee-conference/ios/zh-Hans/light/join-failed"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-conference",
+    "platform": "ios",
+    "title": "群语音会议",
+    "frame": "diagnostics",
+    "historical_frame": "toxee-conference-phone-diagnostics",
+    "phase": "conference",
+    "entry": "本地原生 FFI 种子 → 创建隔离语音会议群 → 聊天 → 会议群顶栏加入 → 通话信息 → 展开音频诊断",
+    "expected": [
+      "conference-audio-diagnostics-zero"
+    ],
+    "caption": "展开音频诊断，显示已接收 0 帧。会话用受控桥自成。",
+    "app": "toxee",
+    "key": "toxee/toxee-conference/ios/zh-Hans/light/diagnostics"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-conference",
+    "platform": "macos",
+    "title": "群语音会议",
+    "frame": "main",
+    "historical_frame": "main",
+    "phase": "conference",
+    "entry": "本地原生 FFI 种子 → 创建隔离语音会议群 → 聊天 → 会议群顶栏加入 → 实际点击产品会议页蓝色「重试」 → 同一页面显示「已启用会议语音」及「暂未收到远端音频」",
+    "expected": [
+      "conference-enabled-no-remote"
+    ],
+    "caption": "受控桥为已启用，产品会议页提示暂未收到远端音频。实际麦克风和对端投递未验证。",
+    "app": "toxee",
+    "key": "toxee/toxee-conference/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-conference",
+    "platform": "macos",
+    "title": "群语音会议",
+    "frame": "join-failed",
+    "historical_frame": "toxee-conference-desktop-join-failed",
+    "phase": "conference",
+    "entry": "本地原生 FFI 种子 → 创建隔离语音会议群 → 聊天 → 会议群顶栏加入",
+    "expected": [
+      "conference-join-refused"
+    ],
+    "next_action": "retry-conference-join",
+    "caption": "受控桥拒绝入会，正式会议界面显示失败和重试。实际重试在同一会议页进入启用状态。",
+    "next_action_evidence": "main",
+    "app": "toxee",
+    "key": "toxee/toxee-conference/macos/zh-Hans/light/join-failed"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-conference",
+    "platform": "macos",
+    "title": "群语音会议",
+    "frame": "diagnostics",
+    "historical_frame": "toxee-conference-desktop-diagnostics",
+    "phase": "conference",
+    "entry": "本地原生 FFI 种子 → 创建隔离语音会议群 → 聊天 → 会议群顶栏加入 → 通话信息 → 展开音频诊断",
+    "expected": [
+      "conference-audio-diagnostics-zero"
+    ],
+    "caption": "展开音频诊断，显示已接收 0 帧。会话用受控桥自成。",
+    "app": "toxee",
+    "key": "toxee/toxee-conference/macos/zh-Hans/light/diagnostics"
+  },
+  {
+    "layer": "flutter-content",
+    "required": false,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-group-chat",
+    "platform": "macos",
+    "title": "群聊",
+    "frame": "quote-composer",
+    "phase": "group",
+    "group_capture": "quote-composer",
+    "entry": "群聊 → 右键原消息 → 选择引用 → 核对引用编辑器",
+    "caption": "引用编辑器保留合成群成员原消息，群历史没有新增记录。",
+    "expected": [
+      "group-quote-composer-open"
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-group-chat/macos/zh-Hans/light/quote-composer"
+  },
+  {
+    "layer": "flutter-content",
+    "required": false,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-group-chat",
+    "platform": "ios",
+    "title": "群聊",
+    "frame": "quote-composer",
+    "phase": "group",
+    "group_capture": "quote-composer",
+    "entry": "群聊 → 长按原消息 → 选择引用 → 核对引用编辑器",
+    "caption": "引用编辑器保留合成群成员原消息，群历史没有新增记录。",
+    "expected": [
+      "group-quote-composer-open"
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-group-chat/ios/zh-Hans/light/quote-composer"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-group-share-card",
+    "platform": "macos",
+    "title": "群聊文字名片",
+    "frame": "main",
+    "historical_frame": "main",
+    "phase": "group",
+    "group_capture": "card-queued",
+    "entry": "群聊名片公开确认 → 发送到群聊 → 校验本机队列",
+    "caption": "个人名片进入本机发送队列，群成员收到的状态未验证。",
+    "expected": [
+      "local-group-card-queued"
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-group-share-card/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-group-share-card",
+    "platform": "macos",
+    "title": "群聊文字名片",
+    "frame": "disclosure",
+    "historical_frame": "toxee-group-share-card-desktop-disclosure",
+    "phase": "group",
+    "group_capture": "card-confirm",
+    "entry": "群聊 → 名片工具栏按钮 → 核对面向全群的地址告知",
+    "caption": "核对目标群、所有成员可见并复制的明确说明，以及完整合成地址。",
+    "expected": [
+      "group-scope-confirmed"
+    ],
+    "next_action_evidence": "main",
+    "next_action": "confirm-group-card",
+    "app": "toxee",
+    "key": "toxee/toxee-group-share-card/macos/zh-Hans/light/disclosure"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-group-share-card",
+    "platform": "ios",
+    "title": "群聊文字名片",
+    "frame": "main",
+    "historical_frame": "main",
+    "phase": "group",
+    "group_capture": "location-panel",
+    "entry": "群聊 → 发送合成位置 → 再次打开分享面板",
+    "caption": "群聊加号面板仅显示位置，同屏保留本机待发的位置消息。",
+    "expected": [
+      "location-panel-with-local-message"
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-group-share-card/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-group-share-location",
+    "platform": "macos",
+    "title": "群位置正在发送或排队",
+    "frame": "main",
+    "historical_frame": "main",
+    "phase": "group",
+    "group_capture": "location-queued",
+    "entry": "设置开启位置 → 群聊 → 工具栏位置 → 核对位置本机待发",
+    "caption": "位置消息已进入当前群本机待发，坐标为合成值。",
+    "expected": [
+      "local-group-location-queued"
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-group-share-location/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-group-share-location",
+    "platform": "ios",
+    "title": "群位置正在发送或排队",
+    "frame": "main",
+    "historical_frame": "main",
+    "phase": "group",
+    "group_capture": "location-queued",
+    "entry": "设置开启位置 → 群聊 → 加号 → 位置 → 核对位置本机待发",
+    "caption": "位置消息已进入当前群本机待发，坐标为合成值。",
+    "expected": [
+      "local-group-location-queued"
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-group-share-location/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-applications",
+    "platform": "ios",
+    "title": "应用 · IRC 未安装",
+    "frame": "not-installed",
+    "expected": [
+      "irc-not-installed-visible"
+    ],
+    "phase": "group",
+    "group_capture": "irc-not-installed",
+    "historical_frame": "toxee-applications-phone-not-installed",
+    "entry": "设置受控未安装状态 → 应用 → 查看 IRC 安装入口",
+    "caption": "应用页确认 IRC 尚未安装，原图保留安装入口。",
+    "app": "toxee",
+    "key": "toxee/toxee-applications/ios/zh-Hans/light/not-installed"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-applications",
+    "platform": "macos",
+    "title": "应用 · IRC 未安装",
+    "frame": "not-installed",
+    "expected": [
+      "irc-not-installed-visible"
+    ],
+    "phase": "group",
+    "group_capture": "irc-not-installed",
+    "historical_frame": "toxee-applications-desktop-not-installed",
+    "entry": "设置受控未安装状态 → 应用 → 查看 IRC 安装入口",
+    "caption": "应用页确认 IRC 尚未安装，原图保留安装入口。",
+    "app": "toxee",
+    "key": "toxee/toxee-applications/macos/zh-Hans/light/not-installed"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-group-chat",
+    "title": "群聊",
+    "platform": "ios",
+    "frame": "draft",
+    "phase": "group",
+    "group_capture": "quote-draft",
+    "historical_frame": "toxee-group-chat-phone-draft",
+    "entry": "会话列表 → 周末徒步队 → 引用群成员原消息 → 编辑未发送草稿",
+    "expected": [
+      "group-quote-visible",
+      "group-draft-unsent"
+    ],
+    "caption": "输入框上方保留载有原文的群消息引用，未发送草稿可见，群历史条数未变化。",
+    "app": "toxee",
+    "key": "toxee/toxee-group-chat/ios/zh-Hans/light/draft"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-group-chat",
+    "title": "群聊",
+    "platform": "macos",
+    "frame": "draft",
+    "phase": "group",
+    "group_capture": "quote-draft",
+    "historical_frame": "toxee-group-chat-desktop-draft",
+    "entry": "会话列表 → 周末徒步队 → 引用群成员原消息 → 编辑未发送草稿",
+    "expected": [
+      "group-quote-visible",
+      "group-draft-unsent"
+    ],
+    "caption": "输入框上方保留载有原文的群消息引用，未发送草稿可见，群历史条数未变化。",
+    "app": "toxee",
+    "key": "toxee/toxee-group-chat/macos/zh-Hans/light/draft"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "app": "toxee",
+    "platform": "macos",
+    "phase": "local-controls",
+    "scene": "toxee-account-safety",
+    "frame": "password-empty",
+    "title": "本机注销确认",
+    "historical_frame": "toxee-account-safety-desktop-password-empty",
+    "entry": "设置 → 账号管理 → 设置独立账号密码 → 进入注销确认",
+    "caption": "要求当前账号密码。空密码时注销按钮处于禁用状态。",
+    "expected": [
+      "password-gate-visible",
+      "empty-delete-disabled"
+    ],
+    "conditions": [
+      "隔离测试身份与本地表单；未删除账号或加入远端群。"
+    ],
+    "key": "toxee/toxee-account-safety/macos/zh-Hans/light/password-empty"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "app": "toxee",
+    "platform": "macos",
+    "phase": "local-controls",
+    "scene": "toxee-account-safety",
+    "frame": "password-error",
+    "title": "本机注销确认",
+    "historical_frame": "toxee-account-safety-desktop-password-error",
+    "entry": "设置 → 账号管理 → 注销账号 → 输入错误密码",
+    "caption": "注销确认保留错误提示，危险按钮已禁用，原账号保持活动。",
+    "expected": [
+      "wrong-password-rejected",
+      "delete-disabled-after-rejection",
+      "original-account-active"
+    ],
+    "conditions": [
+      "隔离测试身份与本地表单；未删除账号或加入远端群。"
+    ],
+    "key": "toxee/toxee-account-safety/macos/zh-Hans/light/password-error"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "app": "toxee",
+    "platform": "macos",
+    "phase": "local-controls",
+    "scene": "toxee-group-entry",
+    "frame": "password-limit",
+    "title": "通过 ID 加入群组",
+    "historical_frame": "toxee-group-entry-desktop-password-limit",
+    "entry": "联系人 → 创建或加入群组 → 提交超过 32 字节的群密码",
+    "caption": "群密码保持遮蔽，表单以内联方式提示最多 32 字节。",
+    "expected": [
+      "group-password-masked",
+      "utf8-password-too-long",
+      "join-form-remains"
+    ],
+    "conditions": [
+      "隔离测试身份与本地表单；未删除账号或加入远端群。"
+    ],
+    "key": "toxee/toxee-group-entry/macos/zh-Hans/light/password-limit"
+  },
+  {
+    "layer": "system-screen",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-chat-states",
+    "platform": "ios",
+    "title": "聊天草稿与发送失败",
+    "caption": "历史消息在本地标为失败并可重试，与两行草稿和发送控件同屏。",
+    "entry": "聊天 → 陈亮 → 发送合成文本 → 在编辑器输入两行草稿 → 打开系统键盘",
+    "expected": [
+      "render-send-failure",
+      "real-multiline-draft",
+      "send-control-visible",
+      "system-software-keyboard-visible"
+    ],
+    "frame": "main",
+    "phase": "media",
+    "conditions": [
+      "隔离测试账号、合成联系人和文字。正式编辑器实走；通过测试接缝设置两行草稿，不提交草稿。",
+      "合成联系人只有本机在线提示，无实际远端收件。",
+      "测试接缝只向真实聊天编辑器请求系统键盘，核对设备窗口的物理底部 inset 后由 simctl 抓屏。"
+    ],
+    "historical_frame": "main",
+    "app": "toxee",
+    "key": "toxee/toxee-chat-states/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "system-screen",
+    "required": true,
+    "theme": "dark",
+    "locale": "zh-Hans",
+    "scene": "toxee-chat-failure-dark",
+    "platform": "ios",
+    "title": "聊天草稿与发送失败",
+    "caption": "历史消息在本地标为失败并可重试，与两行草稿和发送控件同屏。",
+    "entry": "聊天 → 陈亮 → 发送合成文本 → 在编辑器输入两行草稿",
+    "expected": [
+      "render-send-failure",
+      "real-multiline-draft",
+      "send-control-visible",
+      "system-software-keyboard-visible"
+    ],
+    "frame": "main",
+    "phase": "media",
+    "conditions": [
+      "隔离测试账号、合成联系人和文字。正式编辑器实走；通过测试接缝设置两行草稿，不提交草稿。",
+      "合成联系人只有本机在线提示，无实际远端收件。",
+      "测试接缝只向真实聊天编辑器请求系统键盘，核对设备窗口的物理底部 inset 后由 simctl 抓屏。"
+    ],
+    "historical_frame": "main",
+    "app": "toxee",
+    "key": "toxee/toxee-chat-failure-dark/ios/zh-Hans/dark/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": false,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-media",
+    "platform": "ios",
+    "title": "会话文件",
+    "caption": "陈亮的会话文件为空，显示选择文件及固定收件人。",
+    "entry": "聊天 → 陈亮 → 文件",
+    "expected": [
+      "recipient-disclosed",
+      "file-workspace-empty",
+      "open-picker-visible"
+    ],
+    "frame": "empty",
+    "phase": "media",
+    "conditions": [
+      "隔离测试账号、合成联系人，无传输记录。"
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-media/ios/zh-Hans/light/empty"
+  },
+  {
+    "layer": "system-screen",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-media-picker",
+    "platform": "ios",
+    "title": "系统文件选择器",
+    "caption": "实际系统文件选择器显示本机隔离文本，选择尚未提交。",
+    "entry": "聊天 → 陈亮 → 文件 → 打开文件选择器 → 找到测试文本",
+    "expected": [
+      "native-document-picker-visible",
+      "fixture-document-visible"
+    ],
+    "frame": "main",
+    "phase": "media",
+    "conditions": [
+      "模拟器或原生窗口中的真实系统层。文本是仅用于图册的合成数据。"
+    ],
+    "historical_frame": "main",
+    "app": "toxee",
+    "key": "toxee/toxee-media-picker/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": false,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-media-picked",
+    "platform": "ios",
+    "title": "本地文件已排队",
+    "caption": "系统选择的 AtlasRoute.txt 显示等待网络。仅验证该文件已加入本地发送队列。",
+    "entry": "聊天 → 陈亮 → 文件 → 打开文件选择器 → 选取测试文本 → 查看文件队列",
+    "expected": [
+      "native-file-selected",
+      "real-local-queue-row",
+      "remote-receipt-unverified"
+    ],
+    "frame": "queued",
+    "phase": "media",
+    "conditions": [
+      "测试令本机网络状态断开，通过真实选择器提交合成文件。"
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-media-picked/ios/zh-Hans/light/queued"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-media-picked",
+    "platform": "ios",
+    "title": "本机文件不可用",
+    "caption": "自己的会话中缺失的测试文本显示本机文件不可用和重新添加原文件。",
+    "entry": "聊天 → 自己的会话 → 文件 → 添加测试文件 → 移走本机副本 → 重开会话文件",
+    "expected": [
+      "local-file-registered",
+      "local-copy-unavailable",
+      "readd-original-visible"
+    ],
+    "frame": "local-file-unavailable",
+    "phase": "media",
+    "conditions": [
+      "受控选文件接缝生成 38 B 本机文件。仅移动经文件名与内容校验的测试副本。"
+    ],
+    "historical_frame": "toxee-media-picked-phone-local-file-unavailable",
+    "app": "toxee",
+    "key": "toxee/toxee-media-picked/ios/zh-Hans/light/local-file-unavailable"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-chat-states",
+    "platform": "macos",
+    "title": "聊天草稿与发送失败",
+    "caption": "历史消息在本地标为失败并可重试，与两行草稿和发送控件同屏。",
+    "entry": "聊天 → 陈亮 → 发送合成文本 → 在编辑器输入两行草稿",
+    "expected": [
+      "render-send-failure",
+      "real-multiline-draft",
+      "send-control-visible",
+      "multiline-shortcut-visible"
+    ],
+    "frame": "main",
+    "phase": "media",
+    "conditions": [
+      "隔离测试账号、合成联系人和文字。正式编辑器实走；通过测试接缝设置两行草稿，不提交草稿。",
+      "合成联系人只有本机在线提示，无实际远端收件。"
+    ],
+    "historical_frame": "main",
+    "app": "toxee",
+    "key": "toxee/toxee-chat-states/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "dark",
+    "locale": "zh-Hans",
+    "scene": "toxee-chat-failure-dark",
+    "platform": "macos",
+    "title": "聊天草稿与发送失败",
+    "caption": "历史消息在本地标为失败并可重试，与两行草稿和发送控件同屏。",
+    "entry": "聊天 → 陈亮 → 发送合成文本 → 在编辑器输入两行草稿",
+    "expected": [
+      "render-send-failure",
+      "real-multiline-draft",
+      "send-control-visible",
+      "multiline-shortcut-visible"
+    ],
+    "frame": "main",
+    "phase": "media",
+    "conditions": [
+      "隔离测试账号、合成联系人和文字。正式编辑器实走；通过测试接缝设置两行草稿，不提交草稿。",
+      "合成联系人只有本机在线提示，无实际远端收件。"
+    ],
+    "historical_frame": "main",
+    "app": "toxee",
+    "key": "toxee/toxee-chat-failure-dark/macos/zh-Hans/dark/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": false,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-media",
+    "platform": "macos",
+    "title": "会话文件",
+    "caption": "陈亮的会话文件为空，显示选择文件及固定收件人。",
+    "entry": "聊天 → 陈亮 → 文件",
+    "expected": [
+      "recipient-disclosed",
+      "file-workspace-empty",
+      "open-picker-visible"
+    ],
+    "frame": "empty",
+    "phase": "media",
+    "conditions": [
+      "隔离测试账号、合成联系人，无传输记录。"
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-media/macos/zh-Hans/light/empty"
+  },
+  {
+    "layer": "native-window",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-media-picker",
+    "platform": "macos",
+    "title": "系统文件选择器",
+    "caption": "实际系统文件选择器显示本机隔离文本，选择尚未提交。",
+    "entry": "聊天 → 陈亮 → 文件 → 打开文件选择器 → 找到测试文本",
+    "expected": [
+      "native-document-picker-visible",
+      "fixture-document-visible"
+    ],
+    "frame": "main",
+    "phase": "media",
+    "conditions": [
+      "模拟器或原生窗口中的真实系统层。文本是仅用于图册的合成数据。"
+    ],
+    "historical_frame": "main",
+    "app": "toxee",
+    "key": "toxee/toxee-media-picker/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": false,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-media-picked",
+    "platform": "macos",
+    "title": "本地文件已排队",
+    "caption": "系统选择的 AtlasRoute.txt 显示等待网络。仅验证该文件已加入本地发送队列。",
+    "entry": "聊天 → 陈亮 → 文件 → 打开文件选择器 → 选取测试文本 → 查看文件队列",
+    "expected": [
+      "native-file-selected",
+      "real-local-queue-row",
+      "remote-receipt-unverified"
+    ],
+    "frame": "queued",
+    "phase": "media",
+    "conditions": [
+      "测试令本机网络状态断开，通过真实选择器提交合成文件。"
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-media-picked/macos/zh-Hans/light/queued"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-media-picked",
+    "platform": "macos",
+    "title": "本机文件不可用",
+    "caption": "自己的会话中缺失的测试文本显示本机文件不可用和重新添加原文件。",
+    "entry": "聊天 → 自己的会话 → 文件 → 添加测试文件 → 移走本机副本 → 重开会话文件",
+    "expected": [
+      "local-file-registered",
+      "local-copy-unavailable",
+      "readd-original-visible"
+    ],
+    "frame": "local-file-unavailable",
+    "phase": "media",
+    "conditions": [
+      "受控选文件接缝生成 38 B 本机文件。仅移动经文件名与内容校验的测试副本。"
+    ],
+    "historical_frame": "toxee-media-picked-desktop-local-file-unavailable",
+    "app": "toxee",
+    "key": "toxee/toxee-media-picked/macos/zh-Hans/light/local-file-unavailable"
+  },
+  {
+    "layer": "flutter-content",
+    "required": false,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-chat-states",
+    "platform": "macos",
+    "title": "发送失败即时提示",
+    "caption": "发送失败后，临时底部提示显示内部传输异常的原始文本。图中的标识属于本次合成联系人。",
+    "entry": "聊天 → 陈亮 → 发送合成文本 → 查看即时错误",
+    "expected": [
+      "actual-composer-send-failed",
+      "transport-diagnostic-visible"
+    ],
+    "frame": "transport-error-toast",
+    "phase": "media",
+    "conditions": [
+      "隔离测试账号、合成联系人和文字。正式编辑器实走；通过测试接缝设置两行草稿，不提交草稿。",
+      "合成联系人只有本机在线提示，无实际远端收件。"
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-chat-states/macos/zh-Hans/light/transport-error-toast"
+  },
+  {
+    "layer": "flutter-content",
+    "required": false,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-chat-states",
+    "platform": "ios",
+    "title": "聊天草稿与发送失败",
+    "caption": "实际发送后消息状态为失败且可重试，两行草稿仍在编辑器。此帧覆盖应用内容层。",
+    "entry": "聊天 → 陈亮 → 发送合成文本 → 在编辑器输入两行草稿",
+    "expected": [
+      "render-send-failure",
+      "real-multiline-draft",
+      "send-control-visible"
+    ],
+    "frame": "without-system-keyboard",
+    "phase": "media",
+    "conditions": [
+      "隔离测试账号、合成联系人和文字。正式编辑器实走；通过测试接缝设置两行草稿，不提交草稿。",
+      "合成联系人只有本机在线提示，无实际远端收件。"
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-chat-states/ios/zh-Hans/light/without-system-keyboard"
+  },
+  {
+    "layer": "flutter-content",
+    "required": false,
+    "theme": "dark",
+    "locale": "zh-Hans",
+    "scene": "toxee-chat-failure-dark",
+    "platform": "ios",
+    "title": "聊天草稿与发送失败",
+    "caption": "实际发送后消息状态为失败且可重试，两行草稿仍在编辑器。此帧覆盖应用内容层。",
+    "entry": "聊天 → 陈亮 → 发送合成文本 → 在编辑器输入两行草稿",
+    "expected": [
+      "render-send-failure",
+      "real-multiline-draft",
+      "send-control-visible"
+    ],
+    "frame": "without-system-keyboard",
+    "phase": "media",
+    "conditions": [
+      "隔离测试账号、合成联系人和文字。正式编辑器实走；通过测试接缝设置两行草稿，不提交草稿。",
+      "合成联系人只有本机在线提示，无实际远端收件。"
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-chat-failure-dark/ios/zh-Hans/dark/without-system-keyboard"
+  },
+  {
+    "layer": "flutter-content",
+    "required": false,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-media",
+    "platform": "ios",
+    "title": "会话文件 · 受控进度",
+    "caption": "陈亮的会话文件同时显示一个 47% 的本地发送进度和一个已完成的本地文件。",
+    "entry": "聊天 → 陈亮 → 文件 → 添加合成附件 → 回放指定字节进度",
+    "expected": [
+      "same-recipient-files",
+      "file-transfer-progress-47-percent",
+      "prior-file-completed"
+    ],
+    "frame": "controlled-progress",
+    "phase": "media",
+    "conditions": [
+      "隔离测试账号，向该会话提交 38 B 的合成文本。使用受控选择结果，通过正式发送创建历史行。",
+      "仅在调试夹具中控制指定文件的一次原生 offer，将精确字节进度交给正式处理器，不使用对端或真实数据。",
+      "受控传输没有实际原生文件控制句柄，未验证取消传输及对端收件。"
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-media/ios/zh-Hans/light/controlled-progress"
+  },
+  {
+    "layer": "flutter-content",
+    "required": false,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-media-picked",
+    "platform": "ios",
+    "title": "选中文件正在传输",
+    "caption": "选中的 38 B 合成文本收到 18/38 B 的进度回调，应用显示 47%。",
+    "entry": "聊天 → 陈亮 → 文件 → 选取合成文本 → 回放 18/38 B",
+    "expected": [
+      "same-attachment-file-row",
+      "file-transfer-progress-47-percent"
+    ],
+    "frame": "controlled-progress",
+    "phase": "media",
+    "conditions": [
+      "隔离测试账号，向该会话提交 38 B 的合成文本。使用受控选择结果，通过正式发送创建历史行。",
+      "仅在调试夹具中控制指定文件的一次原生 offer，将精确字节进度交给正式处理器，不使用对端或真实数据。",
+      "受控传输没有实际原生文件控制句柄，未验证取消传输及对端收件。"
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-media-picked/ios/zh-Hans/light/controlled-progress"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-media-picked",
+    "platform": "ios",
+    "title": "重开会话文件仍可读取",
+    "caption": "同一附件处理完成回调后关闭并重开文件页，本机文件仍可读取并显示打开文件。",
+    "entry": "同一会话文件 → 回放 38/38 B → 关闭再打开文件页 → 检查本机文本内容与打开动作",
+    "expected": [
+      "same-attachment-terminal",
+      "reopened-file-workspace",
+      "local-file-bytes-match",
+      "open-file-visible"
+    ],
+    "frame": "completed",
+    "phase": "media",
+    "conditions": [
+      "隔离测试账号，向该会话提交 38 B 的合成文本。使用受控选择结果，通过正式发送创建历史行。",
+      "仅在调试夹具中控制指定文件的一次原生 offer，将精确字节进度交给正式处理器，不使用对端或真实数据。",
+      "完成代表调试回调经过正式处理器后得到的发送端状态。文件内容核对仍在本机。"
+    ],
+    "historical_frame": "toxee-media-picked-phone-completed",
+    "app": "toxee",
+    "key": "toxee/toxee-media-picked/ios/zh-Hans/light/completed"
+  },
+  {
+    "layer": "flutter-content",
+    "required": false,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-media",
+    "platform": "macos",
+    "title": "会话文件 · 受控进度",
+    "caption": "陈亮的会话文件同时显示一个 47% 的本地发送进度和一个已完成的本地文件。",
+    "entry": "聊天 → 陈亮 → 文件 → 添加合成附件 → 回放指定字节进度",
+    "expected": [
+      "same-recipient-files",
+      "file-transfer-progress-47-percent",
+      "prior-file-completed"
+    ],
+    "frame": "controlled-progress",
+    "phase": "media",
+    "conditions": [
+      "隔离测试账号，向该会话提交 38 B 的合成文本。使用受控选择结果，通过正式发送创建历史行。",
+      "仅在调试夹具中控制指定文件的一次原生 offer，将精确字节进度交给正式处理器，不使用对端或真实数据。",
+      "受控传输没有实际原生文件控制句柄，未验证取消传输及对端收件。"
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-media/macos/zh-Hans/light/controlled-progress"
+  },
+  {
+    "layer": "flutter-content",
+    "required": false,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-media-picked",
+    "platform": "macos",
+    "title": "选中文件正在传输",
+    "caption": "选中的 38 B 合成文本收到 18/38 B 的进度回调，应用显示 47%。",
+    "entry": "聊天 → 陈亮 → 文件 → 选取合成文本 → 回放 18/38 B",
+    "expected": [
+      "same-attachment-file-row",
+      "file-transfer-progress-47-percent"
+    ],
+    "frame": "controlled-progress",
+    "phase": "media",
+    "conditions": [
+      "隔离测试账号，向该会话提交 38 B 的合成文本。使用受控选择结果，通过正式发送创建历史行。",
+      "仅在调试夹具中控制指定文件的一次原生 offer，将精确字节进度交给正式处理器，不使用对端或真实数据。",
+      "受控传输没有实际原生文件控制句柄，未验证取消传输及对端收件。"
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-media-picked/macos/zh-Hans/light/controlled-progress"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-media-picked",
+    "platform": "macos",
+    "title": "重开会话文件仍可读取",
+    "caption": "同一附件处理完成回调后关闭并重开文件页，本机文件仍可读取并显示打开文件。",
+    "entry": "同一会话文件 → 回放 38/38 B → 关闭再打开文件页 → 检查本机文本内容与打开动作",
+    "expected": [
+      "same-attachment-terminal",
+      "reopened-file-workspace",
+      "local-file-bytes-match",
+      "open-file-visible"
+    ],
+    "frame": "completed",
+    "phase": "media",
+    "conditions": [
+      "隔离测试账号，向该会话提交 38 B 的合成文本。使用受控选择结果，通过正式发送创建历史行。",
+      "仅在调试夹具中控制指定文件的一次原生 offer，将精确字节进度交给正式处理器，不使用对端或真实数据。",
+      "完成代表调试回调经过正式处理器后得到的发送端状态。文件内容核对仍在本机。"
+    ],
+    "historical_frame": "toxee-media-picked-desktop-completed",
+    "app": "toxee",
+    "key": "toxee/toxee-media-picked/macos/zh-Hans/light/completed"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-media-recovered",
+    "platform": "ios",
+    "title": "恢复上次拍摄的照片",
+    "caption": "正式恢复弹窗显示合成绿叶预览、原收件人、丢弃和发送。",
+    "entry": "记录隔离会话的待恢复照片 → 通过正式首页恢复入口重新打开 → 检查预览和选项",
+    "expected": [
+      "recorded-recipient-visible",
+      "photo-preview-loaded",
+      "discard-and-send-visible"
+    ],
+    "frame": "main",
+    "phase": "media",
+    "conditions": [
+      "合成绿叶图由隔离调试夹具提交到正式恢复暂存器，随后重开会话首页。当前 iOS 与 macOS 不包含原生相机取回丢失结果的入口。"
+    ],
+    "historical_frame": "main",
+    "app": "toxee",
+    "key": "toxee/toxee-media-recovered/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": false,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-media-recovered-sent",
+    "platform": "ios",
+    "title": "恢复照片正在传输",
+    "caption": "确认发送后，同一张合成照片由正式进度处理器更新至 47%。",
+    "entry": "从正式恢复弹窗选择发送 → 会话文件 → 回放 494/1050 B",
+    "expected": [
+      "confirmed-recovered-photo-row",
+      "file-transfer-progress-47-percent"
+    ],
+    "frame": "controlled-progress",
+    "phase": "media",
+    "conditions": [
+      "合成绿叶图由隔离调试夹具提交到正式恢复暂存器，随后重开会话首页。当前 iOS 与 macOS 不包含原生相机取回丢失结果的入口。",
+      "确认按钮实际走正式发送流程。指定附件通过受控调试 offer 和生产处理器回放字节数。对端收件和原生取消手柄未验证。"
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-media-recovered-sent/ios/zh-Hans/light/controlled-progress"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-media-recovered-sent",
+    "platform": "ios",
+    "title": "重开后可读取已完成的照片",
+    "caption": "处理完成回调后关闭再重开会话文件，同一张照片仍可在本机打开。",
+    "entry": "确认发送恢复照片 → 回放 1050/1050 B → 关闭再打开文件页 → 校验本地图片和打开动作",
+    "expected": [
+      "same-recovered-photo-terminal",
+      "reopened-file-workspace",
+      "local-file-bytes-match",
+      "open-file-visible"
+    ],
+    "frame": "completed",
+    "phase": "media",
+    "conditions": [
+      "合成绿叶图由隔离调试夹具提交到正式恢复暂存器，随后重开会话首页。当前 iOS 与 macOS 不包含原生相机取回丢失结果的入口。",
+      "确认按钮实际走正式发送流程。指定附件通过受控调试 offer 和生产处理器回放字节数。对端收件和原生取消手柄未验证。"
+    ],
+    "historical_frame": "toxee-media-recovered-sent-phone-completed",
+    "app": "toxee",
+    "key": "toxee/toxee-media-recovered-sent/ios/zh-Hans/light/completed"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-media-recovered",
+    "platform": "macos",
+    "title": "恢复上次拍摄的照片",
+    "caption": "正式恢复弹窗显示合成绿叶预览、原收件人、丢弃和发送。",
+    "entry": "记录隔离会话的待恢复照片 → 通过正式首页恢复入口重新打开 → 检查预览和选项",
+    "expected": [
+      "recorded-recipient-visible",
+      "photo-preview-loaded",
+      "discard-and-send-visible"
+    ],
+    "frame": "main",
+    "phase": "media",
+    "conditions": [
+      "合成绿叶图由隔离调试夹具提交到正式恢复暂存器，随后重开会话首页。当前 iOS 与 macOS 不包含原生相机取回丢失结果的入口。"
+    ],
+    "historical_frame": "main",
+    "app": "toxee",
+    "key": "toxee/toxee-media-recovered/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": false,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-media-recovered-sent",
+    "platform": "macos",
+    "title": "恢复照片正在传输",
+    "caption": "确认发送后，同一张合成照片由正式进度处理器更新至 47%。",
+    "entry": "从正式恢复弹窗选择发送 → 会话文件 → 回放 494/1050 B",
+    "expected": [
+      "confirmed-recovered-photo-row",
+      "file-transfer-progress-47-percent"
+    ],
+    "frame": "controlled-progress",
+    "phase": "media",
+    "conditions": [
+      "合成绿叶图由隔离调试夹具提交到正式恢复暂存器，随后重开会话首页。当前 iOS 与 macOS 不包含原生相机取回丢失结果的入口。",
+      "确认按钮实际走正式发送流程。指定附件通过受控调试 offer 和生产处理器回放字节数。对端收件和原生取消手柄未验证。"
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-media-recovered-sent/macos/zh-Hans/light/controlled-progress"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-media-recovered-sent",
+    "platform": "macos",
+    "title": "重开后可读取已完成的照片",
+    "caption": "处理完成回调后关闭再重开会话文件，同一张照片仍可在本机打开。",
+    "entry": "确认发送恢复照片 → 回放 1050/1050 B → 关闭再打开文件页 → 校验本地图片和打开动作",
+    "expected": [
+      "same-recovered-photo-terminal",
+      "reopened-file-workspace",
+      "local-file-bytes-match",
+      "open-file-visible"
+    ],
+    "frame": "completed",
+    "phase": "media",
+    "conditions": [
+      "合成绿叶图由隔离调试夹具提交到正式恢复暂存器，随后重开会话首页。当前 iOS 与 macOS 不包含原生相机取回丢失结果的入口。",
+      "确认按钮实际走正式发送流程。指定附件通过受控调试 offer 和生产处理器回放字节数。对端收件和原生取消手柄未验证。"
+    ],
+    "historical_frame": "toxee-media-recovered-sent-desktop-completed",
+    "app": "toxee",
+    "key": "toxee/toxee-media-recovered-sent/macos/zh-Hans/light/completed"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-nearby-share-id",
+    "platform": "ios",
+    "title": "附近分享 · 地址确认",
+    "frame": "main",
+    "phase": "nearby-share",
+    "expected": [
+      "nearby-peer-visible",
+      "address-disclosure-confirmation",
+      "no-send-before-consent"
+    ],
+    "entry": "设置 → 通用 → 开启位置和附近可见 → 联系人 → 附近的人 → 打招呼 → 继续 → 核对合成收件人和地址说明",
+    "historical_frame": "main",
+    "label": "附近分享 · 地址确认",
+    "caption": "收件人为合成对象陈亮，确认页说明将分享本机 Tox 地址。拍摄此图时尚未传送。",
+    "next_action": "queue-nearby-greeting",
+    "app": "toxee",
+    "key": "toxee/toxee-nearby-share-id/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-nearby-share-id",
+    "platform": "ios",
+    "title": "附近分享 · 招呼已排队",
+    "frame": "greeting-queued",
+    "phase": "nearby-share",
+    "expected": [
+      "one-encrypted-intent",
+      "synthetic-account-address-matched",
+      "queue-feedback-visible"
+    ],
+    "entry": "设置 → 通用 → 开启位置和附近可见 → 联系人 → 附近的人 → 打招呼 → 确认分享地址 → 验证受控队列中只有一个发给合成对象的实际加密意图",
+    "historical_frame": "toxee-nearby-share-id-phone-greeting-queued",
+    "label": "附近分享 · 招呼已排队",
+    "caption": "正式页面提示招呼与地址已排队。隔离内存夹具核对了意图的签名、解密和对应地址。",
+    "app": "toxee",
+    "key": "toxee/toxee-nearby-share-id/ios/zh-Hans/light/greeting-queued"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-nearby-share-id",
+    "platform": "macos",
+    "title": "附近分享 · 地址确认",
+    "frame": "main",
+    "phase": "nearby-share",
+    "expected": [
+      "nearby-peer-visible",
+      "address-disclosure-confirmation",
+      "no-send-before-consent"
+    ],
+    "entry": "设置 → 通用 → 开启位置和附近可见 → 联系人 → 附近的人 → 打招呼 → 继续 → 核对合成收件人和地址说明",
+    "historical_frame": "main",
+    "label": "附近分享 · 地址确认",
+    "caption": "收件人为合成对象陈亮，确认页说明将分享本机 Tox 地址。拍摄此图时尚未传送。",
+    "next_action": "queue-nearby-greeting",
+    "app": "toxee",
+    "key": "toxee/toxee-nearby-share-id/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-nearby-share-id",
+    "platform": "macos",
+    "title": "附近分享 · 招呼已排队",
+    "frame": "greeting-queued",
+    "phase": "nearby-share",
+    "expected": [
+      "one-encrypted-intent",
+      "synthetic-account-address-matched",
+      "queue-feedback-visible"
+    ],
+    "entry": "设置 → 通用 → 开启位置和附近可见 → 联系人 → 附近的人 → 打招呼 → 确认分享地址 → 验证受控队列中只有一个发给合成对象的实际加密意图",
+    "historical_frame": "toxee-nearby-share-id-desktop-greeting-queued",
+    "label": "附近分享 · 招呼已排队",
+    "caption": "正式页面提示招呼与地址已排队。隔离内存夹具核对了意图的签名、解密和对应地址。",
+    "app": "toxee",
+    "key": "toxee/toxee-nearby-share-id/macos/zh-Hans/light/greeting-queued"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-account-safety",
+    "platform": "ios",
+    "title": "本机注销确认",
+    "frame": "inline-error",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "设置 → 账号管理 → 注销账号 → 输入错误确认词",
+    "historical_frame": "toxee-account-safety-phone-inline-error",
+    "phase": "seeded",
+    "route": [
+      {
+        "root": "settings"
+      },
+      {
+        "tap": "settings_mobile_account_management_section"
+      },
+      {
+        "tap_at": "settings_delete_account_button"
+      },
+      {
+        "enter": [
+          "settings_delete_account_confirm_input",
+          "ATLAS-INVALID"
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "AlertDialog"
+      },
+      {
+        "text": "注销账号"
+      },
+      {
+        "text": "输入的单词不正确"
+      },
+      {
+        "value_key": "settings_delete_account_confirm_input",
+        "equals": "ATLAS-INVALID"
+      },
+      {
+        "disabled_key": "settings_delete_account_confirm_button"
+      }
+    ],
+    "caption": "确认词无效，注销按钮仍禁用。",
+    "screen_text": [
+      "输入的单词不正确",
+      "ATLAS-INVALID"
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-account-safety/ios/zh-Hans/light/inline-error"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-account-safety",
+    "platform": "macos",
+    "title": "本机注销确认",
+    "frame": "inline-error",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "设置 → 账号管理 → 注销账号 → 输入错误确认词",
+    "historical_frame": "toxee-account-safety-desktop-inline-error",
+    "phase": "seeded",
+    "route": [
+      {
+        "root": "settings"
+      },
+      {
+        "tap": "settings_mobile_account_management_section"
+      },
+      {
+        "tap_at": "settings_delete_account_button"
+      },
+      {
+        "enter": [
+          "settings_delete_account_confirm_input",
+          "ATLAS-INVALID"
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "AlertDialog"
+      },
+      {
+        "text": "注销账号"
+      },
+      {
+        "text": "输入的单词不正确"
+      },
+      {
+        "value_key": "settings_delete_account_confirm_input",
+        "equals": "ATLAS-INVALID"
+      },
+      {
+        "disabled_key": "settings_delete_account_confirm_button"
+      }
+    ],
+    "caption": "确认词无效，注销按钮仍禁用。",
+    "screen_text": [
+      "输入的单词不正确",
+      "ATLAS-INVALID"
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-account-safety/macos/zh-Hans/light/inline-error"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "app": "toxee",
+    "scene": "toxee-recovery-blocked",
+    "platform": "ios",
+    "title": "账号恢复未完成",
+    "entry": "冷启动 → 隔离的账号删除记录不可读取 → 恢复保护",
+    "frame": "main",
+    "phase": "startup",
+    "expected": [
+      "startup-recovery-blocked",
+      "no-account-ui",
+      "malformed-record-preserved"
+    ],
+    "historical_frame": "main",
+    "key": "toxee/toxee-recovery-blocked/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "app": "toxee",
+    "scene": "toxee-update-required",
+    "platform": "ios",
+    "title": "请升级应用",
+    "entry": "冷启动 → 本机数据的架构版本超出当前应用支持范围",
+    "frame": "main",
+    "phase": "startup",
+    "expected": [
+      "startup-upgrade-required",
+      "no-account-ui",
+      "future-prefs-preserved"
+    ],
+    "historical_frame": "main",
+    "key": "toxee/toxee-update-required/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "app": "toxee",
+    "scene": "toxee-update-required",
+    "platform": "ios",
+    "title": "无法打开版本下载页",
+    "entry": "启动门禁 → 打开下载页 → 受控平台返回失败",
+    "frame": "browser-unavailable",
+    "phase": "startup",
+    "expected": [
+      "release-launch-failure-shown",
+      "future-prefs-preserved",
+      "no-account-ui"
+    ],
+    "historical_frame": "toxee-update-required-phone-browser-unavailable",
+    "key": "toxee/toxee-update-required/ios/zh-Hans/light/browser-unavailable"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "app": "toxee",
+    "scene": "toxee-recovery-blocked",
+    "platform": "macos",
+    "title": "账号恢复未完成",
+    "entry": "冷启动 → 隔离的账号删除记录不可读取 → 恢复保护",
+    "frame": "main",
+    "phase": "startup",
+    "expected": [
+      "startup-recovery-blocked",
+      "no-account-ui",
+      "malformed-record-preserved"
+    ],
+    "historical_frame": "main",
+    "key": "toxee/toxee-recovery-blocked/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "app": "toxee",
+    "scene": "toxee-update-required",
+    "platform": "macos",
+    "title": "请升级应用",
+    "entry": "冷启动 → 本机数据的架构版本超出当前应用支持范围",
+    "frame": "main",
+    "phase": "startup",
+    "expected": [
+      "startup-upgrade-required",
+      "no-account-ui",
+      "future-prefs-preserved"
+    ],
+    "historical_frame": "main",
+    "key": "toxee/toxee-update-required/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "app": "toxee",
+    "scene": "toxee-update-required",
+    "platform": "macos",
+    "title": "无法打开版本下载页",
+    "entry": "启动门禁 → 打开下载页 → 受控平台返回失败",
+    "frame": "browser-unavailable",
+    "phase": "startup",
+    "expected": [
+      "release-launch-failure-shown",
+      "future-prefs-preserved",
+      "no-account-ui"
+    ],
+    "historical_frame": "toxee-update-required-desktop-browser-unavailable",
+    "key": "toxee/toxee-update-required/macos/zh-Hans/light/browser-unavailable"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-incoming-video",
+    "platform": "ios",
+    "title": "视频来电",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "聊天 → 陈亮 → 受控视频来电 → 核对受控无相机时的接听说明",
+    "historical_frame": "main",
+    "phase": "seeded",
+    "overlay": "video",
+    "motion": true,
+    "conditions": [
+      "调试夹具经正式聊天入口触发原生应用的通话界面。来电、音频路由和本地及远端视频帧均为合成，没有启动麦克风、相机或真实对端通话。"
+    ],
+    "route": [
+      {
+        "video_fixture": "reset"
+      },
+      {
+        "root": "chats"
+      },
+      {
+        "open": "peer"
+      },
+      {
+        "video_fixture": "receive-only"
+      }
+    ],
+    "caption": "应用按受控相机能力显示来电提示。",
+    "checks": [
+      {
+        "type": "IncomingCallView"
+      },
+      {
+        "text": "视频来电"
+      },
+      {
+        "text": "接听需要麦克风权限。此设备没有可用相机，仍可观看对方画面。"
+      },
+      {
+        "key": "call_accept_button"
+      },
+      {
+        "key": "call_decline_button"
+      }
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-incoming-video/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-incoming-video",
+    "platform": "ios",
+    "title": "视频来电",
+    "frame": "camera-supported",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "聊天 → 陈亮 → 受控视频来电 → 核对合成相机就绪",
+    "historical_frame": "toxee-incoming-video-phone-camera-supported",
+    "phase": "seeded",
+    "overlay": "video",
+    "motion": true,
+    "conditions": [
+      "调试夹具经正式聊天入口触发原生应用的通话界面。来电、音频路由和本地及远端视频帧均为合成，没有启动麦克风、相机或真实对端通话。"
+    ],
+    "route": [
+      {
+        "video_fixture": "reset"
+      },
+      {
+        "root": "chats"
+      },
+      {
+        "open": "peer"
+      },
+      {
+        "video_fixture": "camera-supported"
+      }
+    ],
+    "caption": "应用按受控相机能力显示来电提示。",
+    "checks": [
+      {
+        "type": "IncomingCallView"
+      },
+      {
+        "text": "视频来电"
+      },
+      {
+        "text": "继续通话需要麦克风和相机权限。"
+      },
+      {
+        "key": "call_accept_button"
+      },
+      {
+        "key": "call_decline_button"
+      }
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-incoming-video/ios/zh-Hans/light/camera-supported"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-incoming-video",
+    "platform": "macos",
+    "title": "视频来电",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "聊天 → 陈亮 → 受控视频来电 → 核对受控无相机时的接听说明",
+    "historical_frame": "main",
+    "phase": "seeded",
+    "overlay": "video",
+    "motion": true,
+    "conditions": [
+      "调试夹具经正式聊天入口触发原生应用的通话界面。来电、音频路由和本地及远端视频帧均为合成，没有启动麦克风、相机或真实对端通话。"
+    ],
+    "route": [
+      {
+        "video_fixture": "reset"
+      },
+      {
+        "root": "chats"
+      },
+      {
+        "open": "peer"
+      },
+      {
+        "video_fixture": "receive-only"
+      }
+    ],
+    "caption": "应用按受控相机能力显示来电提示。",
+    "checks": [
+      {
+        "type": "IncomingCallView"
+      },
+      {
+        "text": "视频来电"
+      },
+      {
+        "text": "接听需要麦克风权限。此设备没有可用相机，仍可观看对方画面。"
+      },
+      {
+        "key": "call_accept_button"
+      },
+      {
+        "key": "call_decline_button"
+      }
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-incoming-video/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-incoming-video",
+    "platform": "macos",
+    "title": "视频来电",
+    "frame": "camera-supported",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "聊天 → 陈亮 → 受控视频来电 → 核对合成相机就绪",
+    "historical_frame": "toxee-incoming-video-desktop-camera-supported",
+    "phase": "seeded",
+    "overlay": "video",
+    "motion": true,
+    "conditions": [
+      "调试夹具经正式聊天入口触发原生应用的通话界面。来电、音频路由和本地及远端视频帧均为合成，没有启动麦克风、相机或真实对端通话。"
+    ],
+    "route": [
+      {
+        "video_fixture": "reset"
+      },
+      {
+        "root": "chats"
+      },
+      {
+        "open": "peer"
+      },
+      {
+        "video_fixture": "camera-supported"
+      }
+    ],
+    "caption": "应用按受控相机能力显示来电提示。",
+    "checks": [
+      {
+        "type": "IncomingCallView"
+      },
+      {
+        "text": "视频来电"
+      },
+      {
+        "text": "继续通话需要麦克风和相机权限。"
+      },
+      {
+        "key": "call_accept_button"
+      },
+      {
+        "key": "call_decline_button"
+      }
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-incoming-video/macos/zh-Hans/light/camera-supported"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-video-call",
+    "platform": "ios",
+    "title": "视频通话与本地预览",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "聊天 → 陈亮 → 受控视频来电 → 接听",
+    "historical_frame": "main",
+    "phase": "seeded",
+    "overlay": "video",
+    "motion": true,
+    "conditions": [
+      "调试夹具经正式聊天入口触发原生应用的通话界面。来电、音频路由和本地及远端视频帧均为合成，没有启动麦克风、相机或真实对端通话。"
+    ],
+    "route": [
+      {
+        "video_fixture": "reset"
+      },
+      {
+        "root": "chats"
+      },
+      {
+        "open": "peer"
+      },
+      {
+        "video_fixture": "camera-supported"
+      },
+      {
+        "tap": "call_accept_button"
+      }
+    ],
+    "checks": [
+      {
+        "type": "InCallView"
+      },
+      {
+        "type": "RawImage"
+      },
+      {
+        "key": "call_hangup_button"
+      },
+      {
+        "key": "call_mic_mute_button"
+      },
+      {
+        "key": "call-local-preview-card"
+      },
+      {
+        "key": "call_camera_toggle_button"
+      },
+      {
+        "key": "atlas-video-local-frame"
+      }
+    ],
+    "caption": "接听受控样例后，通话界面显示合成远端画面和合成本地画中画。",
+    "app": "toxee",
+    "key": "toxee/toxee-video-call/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-video-call",
+    "platform": "macos",
+    "title": "视频通话与本地预览",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "聊天 → 陈亮 → 受控视频来电 → 接听",
+    "historical_frame": "main",
+    "phase": "seeded",
+    "overlay": "video",
+    "motion": true,
+    "conditions": [
+      "调试夹具经正式聊天入口触发原生应用的通话界面。来电、音频路由和本地及远端视频帧均为合成，没有启动麦克风、相机或真实对端通话。"
+    ],
+    "route": [
+      {
+        "video_fixture": "reset"
+      },
+      {
+        "root": "chats"
+      },
+      {
+        "open": "peer"
+      },
+      {
+        "video_fixture": "camera-supported"
+      },
+      {
+        "tap": "call_accept_button"
+      }
+    ],
+    "checks": [
+      {
+        "type": "InCallView"
+      },
+      {
+        "type": "RawImage"
+      },
+      {
+        "key": "call_hangup_button"
+      },
+      {
+        "key": "call_mic_mute_button"
+      },
+      {
+        "key": "call-local-preview-card"
+      },
+      {
+        "key": "call_camera_toggle_button"
+      },
+      {
+        "key": "atlas-video-local-frame"
+      }
+    ],
+    "caption": "接听受控样例后，通话界面显示合成远端画面和合成本地画中画。",
+    "app": "toxee",
+    "key": "toxee/toxee-video-call/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-video-camera-paused",
+    "platform": "ios",
+    "title": "视频通话中的相机暂停",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "聊天 → 陈亮 → 受控视频来电 → 接听 → 向应用相机状态入口注入多任务暂停",
+    "historical_frame": "main",
+    "phase": "seeded",
+    "overlay": "video",
+    "motion": true,
+    "conditions": [
+      "调试夹具经正式聊天入口触发原生应用的通话界面。来电、音频路由和本地及远端视频帧均为合成，没有启动麦克风、相机或真实对端通话。",
+      "通过 CameraAvailability.apply 注入应用状态。两端都未触发真实的操作系统相机中断。"
+    ],
+    "route": [
+      {
+        "video_fixture": "reset"
+      },
+      {
+        "root": "chats"
+      },
+      {
+        "open": "peer"
+      },
+      {
+        "video_fixture": "camera-supported"
+      },
+      {
+        "tap": "call_accept_button"
+      },
+      {
+        "video_fixture": "paused"
+      }
+    ],
+    "checks": [
+      {
+        "type": "InCallView"
+      },
+      {
+        "type": "RawImage"
+      },
+      {
+        "key": "call_hangup_button"
+      },
+      {
+        "key": "call_mic_mute_button"
+      },
+      {
+        "key": "call-local-preview-card"
+      },
+      {
+        "key": "call_camera_toggle_button"
+      },
+      {
+        "key": "call-local-camera-paused"
+      },
+      {
+        "text": "多任务模式下，本机摄像头已暂停"
+      }
+    ],
+    "caption": "接听受控样例后，相机提示覆盖本机画中画，远端合成图和通话控制仍可见。",
+    "app": "toxee",
+    "key": "toxee/toxee-video-camera-paused/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-video-camera-paused",
+    "platform": "macos",
+    "title": "视频通话中的相机暂停",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "聊天 → 陈亮 → 受控视频来电 → 接听 → 向应用相机状态入口注入多任务暂停",
+    "historical_frame": "main",
+    "phase": "seeded",
+    "overlay": "video",
+    "motion": true,
+    "conditions": [
+      "调试夹具经正式聊天入口触发原生应用的通话界面。来电、音频路由和本地及远端视频帧均为合成，没有启动麦克风、相机或真实对端通话。",
+      "通过 CameraAvailability.apply 注入应用状态。两端都未触发真实的操作系统相机中断。"
+    ],
+    "route": [
+      {
+        "video_fixture": "reset"
+      },
+      {
+        "root": "chats"
+      },
+      {
+        "open": "peer"
+      },
+      {
+        "video_fixture": "camera-supported"
+      },
+      {
+        "tap": "call_accept_button"
+      },
+      {
+        "video_fixture": "paused"
+      }
+    ],
+    "checks": [
+      {
+        "type": "InCallView"
+      },
+      {
+        "type": "RawImage"
+      },
+      {
+        "key": "call_hangup_button"
+      },
+      {
+        "key": "call_mic_mute_button"
+      },
+      {
+        "key": "call-local-preview-card"
+      },
+      {
+        "key": "call_camera_toggle_button"
+      },
+      {
+        "key": "call-local-camera-paused"
+      },
+      {
+        "text": "多任务模式下，本机摄像头已暂停"
+      }
+    ],
+    "caption": "接听受控样例后，相机提示覆盖本机画中画，远端合成图和通话控制仍可见。",
+    "app": "toxee",
+    "key": "toxee/toxee-video-camera-paused/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-video-camera-unavailable",
+    "platform": "ios",
+    "title": "视频通话中的相机不可用",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "聊天 → 陈亮 → 受控视频来电 → 接听 → 向应用相机状态入口注入相机不可用",
+    "historical_frame": "main",
+    "phase": "seeded",
+    "overlay": "video",
+    "motion": true,
+    "conditions": [
+      "调试夹具经正式聊天入口触发原生应用的通话界面。来电、音频路由和本地及远端视频帧均为合成，没有启动麦克风、相机或真实对端通话。",
+      "通过 CameraAvailability.apply 注入应用状态。两端都未触发真实的操作系统相机中断。"
+    ],
+    "route": [
+      {
+        "video_fixture": "reset"
+      },
+      {
+        "root": "chats"
+      },
+      {
+        "open": "peer"
+      },
+      {
+        "video_fixture": "camera-supported"
+      },
+      {
+        "tap": "call_accept_button"
+      },
+      {
+        "video_fixture": "unavailable"
+      }
+    ],
+    "checks": [
+      {
+        "type": "InCallView"
+      },
+      {
+        "type": "RawImage"
+      },
+      {
+        "key": "call_hangup_button"
+      },
+      {
+        "key": "call_mic_mute_button"
+      },
+      {
+        "key": "call-local-preview-card"
+      },
+      {
+        "key": "call_camera_toggle_button"
+      },
+      {
+        "key": "call-local-camera-paused"
+      },
+      {
+        "text": "本机相机不可用，语音可继续。轻点下方相机键两次重启视频。"
+      }
+    ],
+    "caption": "接听受控样例后，相机提示覆盖本机画中画，远端合成图和通话控制仍可见。",
+    "app": "toxee",
+    "key": "toxee/toxee-video-camera-unavailable/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-video-camera-unavailable",
+    "platform": "macos",
+    "title": "视频通话中的相机不可用",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "聊天 → 陈亮 → 受控视频来电 → 接听 → 向应用相机状态入口注入相机不可用",
+    "historical_frame": "main",
+    "phase": "seeded",
+    "overlay": "video",
+    "motion": true,
+    "conditions": [
+      "调试夹具经正式聊天入口触发原生应用的通话界面。来电、音频路由和本地及远端视频帧均为合成，没有启动麦克风、相机或真实对端通话。",
+      "通过 CameraAvailability.apply 注入应用状态。两端都未触发真实的操作系统相机中断。"
+    ],
+    "route": [
+      {
+        "video_fixture": "reset"
+      },
+      {
+        "root": "chats"
+      },
+      {
+        "open": "peer"
+      },
+      {
+        "video_fixture": "camera-supported"
+      },
+      {
+        "tap": "call_accept_button"
+      },
+      {
+        "video_fixture": "unavailable"
+      }
+    ],
+    "checks": [
+      {
+        "type": "InCallView"
+      },
+      {
+        "type": "RawImage"
+      },
+      {
+        "key": "call_hangup_button"
+      },
+      {
+        "key": "call_mic_mute_button"
+      },
+      {
+        "key": "call-local-preview-card"
+      },
+      {
+        "key": "call_camera_toggle_button"
+      },
+      {
+        "key": "call-local-camera-paused"
+      },
+      {
+        "text": "本机相机不可用，语音可继续。轻点下方相机键两次重启视频。"
+      }
+    ],
+    "caption": "接听受控样例后，相机提示覆盖本机画中画，远端合成图和通话控制仍可见。",
+    "app": "toxee",
+    "key": "toxee/toxee-video-camera-unavailable/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "app": "toxee",
+    "scene": "toxee-import-identity",
+    "platform": "ios",
+    "title": "解锁 ZIP 备份",
+    "entry": "登录页 → 导入账号 → 选择旧版加密 ZIP → 解锁 ZIP 备份",
+    "frame": "main",
+    "phase": "zip",
+    "expected": [
+      "archive-password-prompt",
+      "empty-password-disabled"
+    ],
+    "historical_frame": "main",
+    "key": "toxee/toxee-import-identity/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "app": "toxee",
+    "scene": "toxee-import-identity",
+    "platform": "ios",
+    "title": "ZIP 导出密码错误",
+    "entry": "登录 → 导入账号 → 选择加密 ZIP → 输入错误的导出密码",
+    "frame": "wrong-password",
+    "phase": "zip",
+    "expected": [
+      "wrong-archive-password-rejected",
+      "retry-visible",
+      "no-account-written"
+    ],
+    "historical_frame": "toxee-import-identity-phone-wrong-password",
+    "key": "toxee/toxee-import-identity/ios/zh-Hans/light/wrong-password"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "app": "toxee",
+    "scene": "toxee-import-identity",
+    "platform": "ios",
+    "title": "同一 ZIP 的密码重试",
+    "entry": "欢迎 → 导入账号 → 选加密 ZIP → 输入错误导出密码 → 错误提示中点「重试」",
+    "frame": "password-retry",
+    "phase": "zip",
+    "expected": [
+      "archive-password-retried",
+      "empty-password-disabled"
+    ],
+    "historical_frame": "toxee-import-identity-phone-password-retry",
+    "key": "toxee/toxee-import-identity/ios/zh-Hans/light/password-retry"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "app": "toxee",
+    "scene": "toxee-import-legacy-password",
+    "platform": "ios",
+    "title": "旧版 ZIP 的原账号密码",
+    "entry": "登录页 → 导入账号 → 解锁外层 ZIP → 输入旧身份密码",
+    "frame": "main",
+    "phase": "zip",
+    "expected": [
+      "archive-unlocked",
+      "legacy-profile-password-prompt"
+    ],
+    "historical_frame": "main",
+    "key": "toxee/toxee-import-legacy-password/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "app": "toxee",
+    "scene": "toxee-import-review",
+    "platform": "ios",
+    "title": "核对待导入的完整备份身份",
+    "entry": "登录 → 导入账号 → 验证 ZIP 密码 → 核对待导入身份",
+    "frame": "main",
+    "phase": "zip",
+    "expected": [
+      "full-backup-decrypted",
+      "import-review-visible",
+      "no-account-written"
+    ],
+    "historical_frame": "main",
+    "key": "toxee/toxee-import-review/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "app": "toxee",
+    "scene": "toxee-import-complete",
+    "platform": "ios",
+    "title": "完整 ZIP 已导入",
+    "entry": "登录 → 导入账号 → 核对 ZIP → 确认导入",
+    "frame": "main",
+    "phase": "zip",
+    "expected": [
+      "zip-import-complete",
+      "matching-account-written"
+    ],
+    "historical_frame": "main",
+    "key": "toxee/toxee-import-complete/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "app": "toxee",
+    "scene": "toxee-import-conflict",
+    "platform": "ios",
+    "title": "导入已停止 · 身份已存在",
+    "entry": "登录页 → 重复导入同一 ZIP → 识别已保存账号",
+    "frame": "main",
+    "phase": "zip",
+    "expected": [
+      "duplicate-identity-rejected",
+      "saved-account-list-unchanged"
+    ],
+    "historical_frame": "main",
+    "key": "toxee/toxee-import-conflict/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "app": "toxee",
+    "scene": "toxee-import-identity",
+    "platform": "macos",
+    "title": "解锁 ZIP 备份",
+    "entry": "登录页 → 导入账号 → 选择旧版加密 ZIP → 解锁 ZIP 备份",
+    "frame": "main",
+    "phase": "zip",
+    "expected": [
+      "archive-password-prompt",
+      "empty-password-disabled"
+    ],
+    "historical_frame": "main",
+    "key": "toxee/toxee-import-identity/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "app": "toxee",
+    "scene": "toxee-import-identity",
+    "platform": "macos",
+    "title": "ZIP 导出密码错误",
+    "entry": "登录 → 导入账号 → 选择加密 ZIP → 输入错误的导出密码",
+    "frame": "wrong-password",
+    "phase": "zip",
+    "expected": [
+      "wrong-archive-password-rejected",
+      "retry-visible",
+      "no-account-written"
+    ],
+    "historical_frame": "toxee-import-identity-desktop-wrong-password",
+    "key": "toxee/toxee-import-identity/macos/zh-Hans/light/wrong-password"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "app": "toxee",
+    "scene": "toxee-import-identity",
+    "platform": "macos",
+    "title": "同一 ZIP 的密码重试",
+    "entry": "欢迎 → 导入账号 → 选加密 ZIP → 输入错误导出密码 → 错误提示中点「重试」",
+    "frame": "password-retry",
+    "phase": "zip",
+    "expected": [
+      "archive-password-retried",
+      "empty-password-disabled"
+    ],
+    "historical_frame": "toxee-import-identity-desktop-password-retry",
+    "key": "toxee/toxee-import-identity/macos/zh-Hans/light/password-retry"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "app": "toxee",
+    "scene": "toxee-import-legacy-password",
+    "platform": "macos",
+    "title": "旧版 ZIP 的原账号密码",
+    "entry": "登录页 → 导入账号 → 解锁外层 ZIP → 输入旧身份密码",
+    "frame": "main",
+    "phase": "zip",
+    "expected": [
+      "archive-unlocked",
+      "legacy-profile-password-prompt"
+    ],
+    "historical_frame": "main",
+    "key": "toxee/toxee-import-legacy-password/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "app": "toxee",
+    "scene": "toxee-import-review",
+    "platform": "macos",
+    "title": "核对待导入的完整备份身份",
+    "entry": "登录 → 导入账号 → 验证 ZIP 密码 → 核对待导入身份",
+    "frame": "main",
+    "phase": "zip",
+    "expected": [
+      "full-backup-decrypted",
+      "import-review-visible",
+      "no-account-written"
+    ],
+    "historical_frame": "main",
+    "key": "toxee/toxee-import-review/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "app": "toxee",
+    "scene": "toxee-import-complete",
+    "platform": "macos",
+    "title": "完整 ZIP 已导入",
+    "entry": "登录 → 导入账号 → 核对 ZIP → 确认导入",
+    "frame": "main",
+    "phase": "zip",
+    "expected": [
+      "zip-import-complete",
+      "matching-account-written"
+    ],
+    "historical_frame": "main",
+    "key": "toxee/toxee-import-complete/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "app": "toxee",
+    "scene": "toxee-import-conflict",
+    "platform": "macos",
+    "title": "导入已停止 · 身份已存在",
+    "entry": "登录页 → 重复导入同一 ZIP → 识别已保存账号",
+    "frame": "main",
+    "phase": "zip",
+    "expected": [
+      "duplicate-identity-rejected",
+      "saved-account-list-unchanged"
+    ],
+    "historical_frame": "main",
+    "key": "toxee/toxee-import-conflict/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-first-backup-save-cancelled",
+    "platform": "ios",
+    "title": "首次备份 · 取消系统保存",
+    "frame": "after-dismiss",
+    "historical_frame": "main",
+    "expected": [
+      "system-picker-dismissed",
+      "backup-page-visible",
+      "selected-destination-empty",
+      "staged-copy-retained"
+    ],
+    "entry": "注册新账号 → 立即导出 → 加密并导出 → 取消 iOS 文件保存",
+    "next_action": "reopen-picker",
+    "app": "toxee",
+    "key": "toxee/toxee-first-backup-save-cancelled/ios/zh-Hans/light/after-dismiss"
+  },
+  {
+    "layer": "system-screen",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-first-backup-save",
+    "platform": "ios",
+    "title": "首次备份 · 系统保存",
+    "frame": "picker",
+    "historical_frame": "main",
+    "expected": [
+      "system-picker-visible",
+      "selected-destination-empty"
+    ],
+    "entry": "首次备份 → 重新保存 → 加密并导出 → iOS 文件保存",
+    "app": "toxee",
+    "key": "toxee/toxee-first-backup-save/ios/zh-Hans/light/picker"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-first-backup-save",
+    "platform": "ios",
+    "title": "首次备份 · 系统保存",
+    "frame": "after-save",
+    "expected": [
+      "encrypted-file-written",
+      "home-visible"
+    ],
+    "entry": "iOS 文件保存 → 选择测试位置 → 保存 → 首页",
+    "app": "toxee",
+    "key": "toxee/toxee-first-backup-save/ios/zh-Hans/light/after-save"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-first-backup-save-cancelled",
+    "platform": "macos",
+    "title": "首次备份 · 取消系统保存",
+    "frame": "after-dismiss",
+    "historical_frame": "main",
+    "expected": [
+      "system-picker-dismissed",
+      "backup-page-visible",
+      "selected-destination-empty"
+    ],
+    "entry": "注册新账号 → 立即导出 → 加密并导出 → 取消 macOS 保存",
+    "next_action": "reopen-picker",
+    "app": "toxee",
+    "key": "toxee/toxee-first-backup-save-cancelled/macos/zh-Hans/light/after-dismiss"
+  },
+  {
+    "layer": "native-window",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-first-backup-save",
+    "platform": "macos",
+    "title": "首次备份 · 系统保存",
+    "frame": "picker",
+    "historical_frame": "main",
+    "expected": [
+      "system-picker-visible",
+      "selected-destination-empty"
+    ],
+    "entry": "首次备份 → 重新保存 → 加密并导出 → macOS 保存面板",
+    "app": "toxee",
+    "key": "toxee/toxee-first-backup-save/macos/zh-Hans/light/picker"
+  },
+  {
+    "layer": "flutter-content",
+    "required": false,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-first-backup-save",
+    "platform": "macos",
+    "title": "首次备份 · 系统保存",
+    "frame": "external-save-failed",
+    "expected": [
+      "external-save-rejected",
+      "selected-destination-empty",
+      "backup-page-visible"
+    ],
+    "entry": "macOS 保存面板 → 已选沙盒外测试文件夹 → 保存 → 返回错误提示",
+    "next_action": "retry-sandbox-destination",
+    "app": "toxee",
+    "key": "toxee/toxee-first-backup-save/macos/zh-Hans/light/external-save-failed"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-first-backup-save",
+    "platform": "macos",
+    "title": "首次备份 · 系统保存",
+    "frame": "after-save",
+    "expected": [
+      "encrypted-file-written",
+      "home-visible"
+    ],
+    "entry": "macOS 保存面板 → 选择临时文件夹 → 存储 → 首页",
+    "app": "toxee",
+    "key": "toxee/toxee-first-backup-save/macos/zh-Hans/light/after-save"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-media",
+    "platform": "ios",
+    "title": "会话文件 · 受控进度",
+    "label": "收件人为陈亮。「周末路线图.pdf」已传输 47%，可取消传输；「集合路线.txt」已完成，可打开文件。",
+    "frame": "main",
+    "driver": false,
+    "expected": [],
+    "entry": "聊天首页 → 陈亮 → 文件 → 会话文件与收件人",
+    "historical_frame": "main",
+    "gap_reason": "缺少本轮系统选择器、权限回退或实际文件传输的对应状态证据",
+    "app": "toxee",
+    "key": "toxee/toxee-media/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-media",
+    "platform": "macos",
+    "title": "会话文件 · 受控进度",
+    "label": "收件人为陈亮。「周末路线图.pdf」已传输 47%，可取消传输；「集合路线.txt」已完成，可打开文件。",
+    "frame": "main",
+    "driver": false,
+    "expected": [],
+    "entry": "聊天首页 → 陈亮 → 文件 → 会话文件与收件人",
+    "historical_frame": "main",
+    "gap_reason": "缺少本轮系统选择器、权限回退或实际文件传输的对应状态证据",
+    "app": "toxee",
+    "key": "toxee/toxee-media/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-media-picked",
+    "platform": "ios",
+    "title": "重开会话文件仍可读取",
+    "label": "「周六徒步路线.txt」为 38 B，正在传输 47%，可「取消传输」。已完成的「集合路线.txt」可以打开。",
+    "frame": "main",
+    "driver": false,
+    "expected": [],
+    "entry": "聊天 → 陈亮 → 文件 → 选择文件 → 会话文件 → 传输中",
+    "historical_frame": "main",
+    "gap_reason": "缺少本轮系统选择器、权限回退或实际文件传输的对应状态证据",
+    "app": "toxee",
+    "key": "toxee/toxee-media-picked/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-media-picked",
+    "platform": "macos",
+    "title": "重开会话文件仍可读取",
+    "label": "「周六徒步路线.txt」为 38 B，正在传输 47%，可「取消传输」。已完成的「集合路线.txt」可以打开。",
+    "frame": "main",
+    "driver": false,
+    "expected": [],
+    "entry": "聊天 → 陈亮 → 文件 → 选择文件 → 会话文件 → 传输中",
+    "historical_frame": "main",
+    "gap_reason": "缺少本轮系统选择器、权限回退或实际文件传输的对应状态证据",
+    "app": "toxee",
+    "key": "toxee/toxee-media-picked/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-media-recovered-sent",
+    "platform": "ios",
+    "title": "重开后可读取已完成的照片",
+    "label": "「周六徒步.jpg」正在传输 47%，可「取消传输」。已完成的「集合路线.txt」可以打开。",
+    "frame": "main",
+    "driver": false,
+    "expected": [],
+    "entry": "聊天 → 陈亮 → 确认发送恢复照片 → 会话文件 → 传输中",
+    "historical_frame": "main",
+    "gap_reason": "缺少本轮系统选择器、权限回退或实际文件传输的对应状态证据",
+    "app": "toxee",
+    "key": "toxee/toxee-media-recovered-sent/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-media-recovered-sent",
+    "platform": "macos",
+    "title": "重开后可读取已完成的照片",
+    "label": "「周六徒步.jpg」正在传输 47%，可「取消传输」。已完成的「集合路线.txt」可以打开。",
+    "frame": "main",
+    "driver": false,
+    "expected": [],
+    "entry": "聊天 → 陈亮 → 确认发送恢复照片 → 会话文件 → 传输中",
+    "historical_frame": "main",
+    "gap_reason": "缺少本轮系统选择器、权限回退或实际文件传输的对应状态证据",
+    "app": "toxee",
+    "key": "toxee/toxee-media-recovered-sent/macos/zh-Hans/light/main"
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "scene": "toxee-first-backup-password",
+    "title": "导出密码",
+    "frame": "keep-copy-retry",
+    "layer": "flutter-content",
+    "historical_frame": "toxee-first-backup-password-phone-keep-copy-retry",
+    "entry": "取消系统保存 → 保留未加密副本 → 重新保存 → 设置导出密码",
+    "expected": [
+      "plaintext-copy-kept",
+      "retry-password-prompt"
+    ],
+    "app": "toxee",
+    "platform": "ios",
+    "theme": "light",
+    "required": true,
+    "phase": "backup-recheck"
+  },
+  {
+    "scene": "toxee-first-backup-save",
+    "title": "首次备份 · 系统保存",
+    "frame": "new-encrypted-target",
+    "layer": "system-screen",
+    "historical_frame": "toxee-first-backup-save-phone-new-encrypted-target",
+    "entry": "保留原副本 → 重新填写导出密码 → 选中空测试目录",
+    "expected": [
+      "native-encrypted-retry-picker",
+      "separate-target-empty",
+      "plaintext-copy-preserved"
+    ],
+    "app": "toxee",
+    "platform": "ios",
+    "theme": "light",
+    "required": true,
+    "phase": "backup-recheck"
+  }
+]

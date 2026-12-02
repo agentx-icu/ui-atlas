@@ -1,0 +1,166 @@
+[
+  {
+    "scene": "dit-delivery",
+    "platform": "ios",
+    "title": "发送失败、重试与投递详情",
+    "theme": "light",
+    "frame": "failed-details",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "real-startup-gate",
+      "morse-send-control-used",
+      "message-failed",
+      "failure-next-step-visible"
+    ],
+    "entry": "启动 → 聊天 → 陈亮 → 用直键输入 T → 点「发送」 → 受控传输返回失败 → 点失败图标",
+    "next_action_evidence": "failed-outbox",
+    "next_action": "open-failed-outbox",
+    "historical_frame": "dit-delivery-phone-failed-next-step"
+  },
+  {
+    "scene": "dit-delivery",
+    "platform": "ios",
+    "title": "发送失败、重试与投递详情",
+    "theme": "light",
+    "frame": "failed-outbox",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "message-failed",
+      "same-message-in-outbox",
+      "retry-control-visible"
+    ],
+    "entry": "投递详情 → 待发送与失败消息",
+    "next_action_evidence": "retry-queued",
+    "next_action": "retry-same-message"
+  },
+  {
+    "scene": "dit-delivery",
+    "platform": "ios",
+    "title": "发送失败、重试与投递详情",
+    "theme": "light",
+    "frame": "retry-queued",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "same-message-locally-queued",
+      "one-message-row",
+      "cancel-queued-visible"
+    ],
+    "entry": "待发送与失败消息 → 重试 → 同一条消息"
+  },
+  {
+    "scene": "dit-delivery",
+    "platform": "ios",
+    "title": "发送失败、重试与投递详情",
+    "theme": "light",
+    "frame": "transport-accepted",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "controlled-transport-accepted",
+      "peer-receipt-not-present",
+      "transport-boundary-visible"
+    ],
+    "entry": "重试后排队 → 受控好友恢复在线 → 返回投递详情"
+  },
+  {
+    "scene": "dit-delivery",
+    "platform": "ios",
+    "title": "发送失败、重试与投递详情",
+    "theme": "light",
+    "frame": "peer-acknowledged",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "controlled-peer-acknowledged",
+      "same-message-id",
+      "receipt-not-read-visible"
+    ],
+    "entry": "投递详情 → 受控测试接口发出对端回执 → 原页面更新",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-delivery",
+    "platform": "macos",
+    "title": "发送失败、重试与投递详情",
+    "theme": "light",
+    "frame": "failed-details",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "real-startup-gate",
+      "morse-send-control-used",
+      "message-failed",
+      "failure-next-step-visible"
+    ],
+    "entry": "启动 → 聊天 → 陈亮 → 用直键输入 T → 点「发送」 → 受控传输返回失败 → 点失败图标",
+    "next_action_evidence": "failed-outbox",
+    "next_action": "open-failed-outbox",
+    "historical_frame": "dit-delivery-desktop-failed-next-step"
+  },
+  {
+    "scene": "dit-delivery",
+    "platform": "macos",
+    "title": "发送失败、重试与投递详情",
+    "theme": "light",
+    "frame": "failed-outbox",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "message-failed",
+      "same-message-in-outbox",
+      "retry-control-visible"
+    ],
+    "entry": "投递详情 → 待发送与失败消息",
+    "next_action_evidence": "retry-queued",
+    "next_action": "retry-same-message"
+  },
+  {
+    "scene": "dit-delivery",
+    "platform": "macos",
+    "title": "发送失败、重试与投递详情",
+    "theme": "light",
+    "frame": "retry-queued",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "same-message-locally-queued",
+      "one-message-row",
+      "cancel-queued-visible"
+    ],
+    "entry": "待发送与失败消息 → 重试 → 同一条消息"
+  },
+  {
+    "scene": "dit-delivery",
+    "platform": "macos",
+    "title": "发送失败、重试与投递详情",
+    "theme": "light",
+    "frame": "transport-accepted",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "controlled-transport-accepted",
+      "peer-receipt-not-present",
+      "transport-boundary-visible"
+    ],
+    "entry": "重试后排队 → 受控好友恢复在线 → 返回投递详情"
+  },
+  {
+    "scene": "dit-delivery",
+    "platform": "macos",
+    "title": "发送失败、重试与投递详情",
+    "theme": "light",
+    "frame": "peer-acknowledged",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "controlled-peer-acknowledged",
+      "same-message-id",
+      "receipt-not-read-visible"
+    ],
+    "entry": "投递详情 → 受控测试接口发出对端回执 → 原页面更新",
+    "historical_frame": "main"
+  }
+]

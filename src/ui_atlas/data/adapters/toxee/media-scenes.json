@@ -1,0 +1,582 @@
+[
+  {
+    "scene": "toxee-chat-states",
+    "platform": "ios",
+    "title": "聊天草稿与发送失败",
+    "caption": "历史消息在本地标为失败并可重试，与两行草稿和发送控件同屏。",
+    "entry": "聊天 → 陈亮 → 发送合成文本 → 在编辑器输入两行草稿 → 打开系统键盘",
+    "expected": [
+      "render-send-failure",
+      "real-multiline-draft",
+      "send-control-visible",
+      "system-software-keyboard-visible"
+    ],
+    "frame": "main",
+    "theme": "light",
+    "layer": "system-screen",
+    "phase": "media",
+    "required": true,
+    "conditions": [
+      "隔离测试账号、合成联系人和文字。正式编辑器实走；通过测试接缝设置两行草稿，不提交草稿。",
+      "合成联系人只有本机在线提示，无实际远端收件。",
+      "测试接缝只向真实聊天编辑器请求系统键盘，核对设备窗口的物理底部 inset 后由 simctl 抓屏。"
+    ],
+    "historical_frame": "main"
+  },
+  {
+    "scene": "toxee-chat-failure-dark",
+    "platform": "ios",
+    "title": "聊天草稿与发送失败",
+    "caption": "历史消息在本地标为失败并可重试，与两行草稿和发送控件同屏。",
+    "entry": "聊天 → 陈亮 → 发送合成文本 → 在编辑器输入两行草稿",
+    "expected": [
+      "render-send-failure",
+      "real-multiline-draft",
+      "send-control-visible",
+      "system-software-keyboard-visible"
+    ],
+    "frame": "main",
+    "theme": "dark",
+    "layer": "system-screen",
+    "phase": "media",
+    "required": true,
+    "conditions": [
+      "隔离测试账号、合成联系人和文字。正式编辑器实走；通过测试接缝设置两行草稿，不提交草稿。",
+      "合成联系人只有本机在线提示，无实际远端收件。",
+      "测试接缝只向真实聊天编辑器请求系统键盘，核对设备窗口的物理底部 inset 后由 simctl 抓屏。"
+    ],
+    "historical_frame": "main"
+  },
+  {
+    "scene": "toxee-media",
+    "platform": "ios",
+    "title": "会话文件",
+    "caption": "陈亮的会话文件为空，显示选择文件及固定收件人。",
+    "entry": "聊天 → 陈亮 → 文件",
+    "expected": [
+      "recipient-disclosed",
+      "file-workspace-empty",
+      "open-picker-visible"
+    ],
+    "frame": "empty",
+    "theme": "light",
+    "layer": "flutter-content",
+    "phase": "media",
+    "required": false,
+    "conditions": [
+      "隔离测试账号、合成联系人，无传输记录。"
+    ]
+  },
+  {
+    "scene": "toxee-media-picker",
+    "platform": "ios",
+    "title": "系统文件选择器",
+    "caption": "实际系统文件选择器显示本机隔离文本，选择尚未提交。",
+    "entry": "聊天 → 陈亮 → 文件 → 打开文件选择器 → 找到测试文本",
+    "expected": [
+      "native-document-picker-visible",
+      "fixture-document-visible"
+    ],
+    "frame": "main",
+    "theme": "light",
+    "layer": "system-screen",
+    "phase": "media",
+    "required": true,
+    "conditions": [
+      "模拟器或原生窗口中的真实系统层。文本是仅用于图册的合成数据。"
+    ],
+    "historical_frame": "main"
+  },
+  {
+    "scene": "toxee-media-picked",
+    "platform": "ios",
+    "title": "本地文件已排队",
+    "caption": "系统选择的 AtlasRoute.txt 显示等待网络。仅验证该文件已加入本地发送队列。",
+    "entry": "聊天 → 陈亮 → 文件 → 打开文件选择器 → 选取测试文本 → 查看文件队列",
+    "expected": [
+      "native-file-selected",
+      "real-local-queue-row",
+      "remote-receipt-unverified"
+    ],
+    "frame": "queued",
+    "theme": "light",
+    "layer": "flutter-content",
+    "phase": "media",
+    "required": false,
+    "conditions": [
+      "测试令本机网络状态断开，通过真实选择器提交合成文件。"
+    ]
+  },
+  {
+    "scene": "toxee-media-picked",
+    "platform": "ios",
+    "title": "本机文件不可用",
+    "caption": "自己的会话中缺失的测试文本显示本机文件不可用和重新添加原文件。",
+    "entry": "聊天 → 自己的会话 → 文件 → 添加测试文件 → 移走本机副本 → 重开会话文件",
+    "expected": [
+      "local-file-registered",
+      "local-copy-unavailable",
+      "readd-original-visible"
+    ],
+    "frame": "local-file-unavailable",
+    "theme": "light",
+    "layer": "flutter-content",
+    "phase": "media",
+    "required": true,
+    "conditions": [
+      "受控选文件接缝生成 38 B 本机文件。仅移动经文件名与内容校验的测试副本。"
+    ],
+    "historical_frame": "toxee-media-picked-phone-local-file-unavailable"
+  },
+  {
+    "scene": "toxee-chat-states",
+    "platform": "macos",
+    "title": "聊天草稿与发送失败",
+    "caption": "历史消息在本地标为失败并可重试，与两行草稿和发送控件同屏。",
+    "entry": "聊天 → 陈亮 → 发送合成文本 → 在编辑器输入两行草稿",
+    "expected": [
+      "render-send-failure",
+      "real-multiline-draft",
+      "send-control-visible",
+      "multiline-shortcut-visible"
+    ],
+    "frame": "main",
+    "theme": "light",
+    "layer": "flutter-content",
+    "phase": "media",
+    "required": true,
+    "conditions": [
+      "隔离测试账号、合成联系人和文字。正式编辑器实走；通过测试接缝设置两行草稿，不提交草稿。",
+      "合成联系人只有本机在线提示，无实际远端收件。"
+    ],
+    "historical_frame": "main"
+  },
+  {
+    "scene": "toxee-chat-failure-dark",
+    "platform": "macos",
+    "title": "聊天草稿与发送失败",
+    "caption": "历史消息在本地标为失败并可重试，与两行草稿和发送控件同屏。",
+    "entry": "聊天 → 陈亮 → 发送合成文本 → 在编辑器输入两行草稿",
+    "expected": [
+      "render-send-failure",
+      "real-multiline-draft",
+      "send-control-visible",
+      "multiline-shortcut-visible"
+    ],
+    "frame": "main",
+    "theme": "dark",
+    "layer": "flutter-content",
+    "phase": "media",
+    "required": true,
+    "conditions": [
+      "隔离测试账号、合成联系人和文字。正式编辑器实走；通过测试接缝设置两行草稿，不提交草稿。",
+      "合成联系人只有本机在线提示，无实际远端收件。"
+    ],
+    "historical_frame": "main"
+  },
+  {
+    "scene": "toxee-media",
+    "platform": "macos",
+    "title": "会话文件",
+    "caption": "陈亮的会话文件为空，显示选择文件及固定收件人。",
+    "entry": "聊天 → 陈亮 → 文件",
+    "expected": [
+      "recipient-disclosed",
+      "file-workspace-empty",
+      "open-picker-visible"
+    ],
+    "frame": "empty",
+    "theme": "light",
+    "layer": "flutter-content",
+    "phase": "media",
+    "required": false,
+    "conditions": [
+      "隔离测试账号、合成联系人，无传输记录。"
+    ]
+  },
+  {
+    "scene": "toxee-media-picker",
+    "platform": "macos",
+    "title": "系统文件选择器",
+    "caption": "实际系统文件选择器显示本机隔离文本，选择尚未提交。",
+    "entry": "聊天 → 陈亮 → 文件 → 打开文件选择器 → 找到测试文本",
+    "expected": [
+      "native-document-picker-visible",
+      "fixture-document-visible"
+    ],
+    "frame": "main",
+    "theme": "light",
+    "layer": "native-window",
+    "phase": "media",
+    "required": true,
+    "conditions": [
+      "模拟器或原生窗口中的真实系统层。文本是仅用于图册的合成数据。"
+    ],
+    "historical_frame": "main"
+  },
+  {
+    "scene": "toxee-media-picked",
+    "platform": "macos",
+    "title": "本地文件已排队",
+    "caption": "系统选择的 AtlasRoute.txt 显示等待网络。仅验证该文件已加入本地发送队列。",
+    "entry": "聊天 → 陈亮 → 文件 → 打开文件选择器 → 选取测试文本 → 查看文件队列",
+    "expected": [
+      "native-file-selected",
+      "real-local-queue-row",
+      "remote-receipt-unverified"
+    ],
+    "frame": "queued",
+    "theme": "light",
+    "layer": "flutter-content",
+    "phase": "media",
+    "required": false,
+    "conditions": [
+      "测试令本机网络状态断开，通过真实选择器提交合成文件。"
+    ]
+  },
+  {
+    "scene": "toxee-media-picked",
+    "platform": "macos",
+    "title": "本机文件不可用",
+    "caption": "自己的会话中缺失的测试文本显示本机文件不可用和重新添加原文件。",
+    "entry": "聊天 → 自己的会话 → 文件 → 添加测试文件 → 移走本机副本 → 重开会话文件",
+    "expected": [
+      "local-file-registered",
+      "local-copy-unavailable",
+      "readd-original-visible"
+    ],
+    "frame": "local-file-unavailable",
+    "theme": "light",
+    "layer": "flutter-content",
+    "phase": "media",
+    "required": true,
+    "conditions": [
+      "受控选文件接缝生成 38 B 本机文件。仅移动经文件名与内容校验的测试副本。"
+    ],
+    "historical_frame": "toxee-media-picked-desktop-local-file-unavailable"
+  },
+  {
+    "scene": "toxee-chat-states",
+    "platform": "macos",
+    "title": "发送失败即时提示",
+    "caption": "发送失败后，临时底部提示显示内部传输异常的原始文本。图中的标识属于本次合成联系人。",
+    "entry": "聊天 → 陈亮 → 发送合成文本 → 查看即时错误",
+    "expected": [
+      "actual-composer-send-failed",
+      "transport-diagnostic-visible"
+    ],
+    "frame": "transport-error-toast",
+    "theme": "light",
+    "layer": "flutter-content",
+    "phase": "media",
+    "required": false,
+    "conditions": [
+      "隔离测试账号、合成联系人和文字。正式编辑器实走；通过测试接缝设置两行草稿，不提交草稿。",
+      "合成联系人只有本机在线提示，无实际远端收件。"
+    ]
+  },
+  {
+    "scene": "toxee-chat-states",
+    "platform": "ios",
+    "title": "聊天草稿与发送失败",
+    "caption": "实际发送后消息状态为失败且可重试，两行草稿仍在编辑器。此帧覆盖应用内容层。",
+    "entry": "聊天 → 陈亮 → 发送合成文本 → 在编辑器输入两行草稿",
+    "expected": [
+      "render-send-failure",
+      "real-multiline-draft",
+      "send-control-visible"
+    ],
+    "frame": "without-system-keyboard",
+    "theme": "light",
+    "layer": "flutter-content",
+    "phase": "media",
+    "required": false,
+    "conditions": [
+      "隔离测试账号、合成联系人和文字。正式编辑器实走；通过测试接缝设置两行草稿，不提交草稿。",
+      "合成联系人只有本机在线提示，无实际远端收件。"
+    ]
+  },
+  {
+    "scene": "toxee-chat-failure-dark",
+    "platform": "ios",
+    "title": "聊天草稿与发送失败",
+    "caption": "实际发送后消息状态为失败且可重试，两行草稿仍在编辑器。此帧覆盖应用内容层。",
+    "entry": "聊天 → 陈亮 → 发送合成文本 → 在编辑器输入两行草稿",
+    "expected": [
+      "render-send-failure",
+      "real-multiline-draft",
+      "send-control-visible"
+    ],
+    "frame": "without-system-keyboard",
+    "theme": "dark",
+    "layer": "flutter-content",
+    "phase": "media",
+    "required": false,
+    "conditions": [
+      "隔离测试账号、合成联系人和文字。正式编辑器实走；通过测试接缝设置两行草稿，不提交草稿。",
+      "合成联系人只有本机在线提示，无实际远端收件。"
+    ]
+  },
+  {
+    "scene": "toxee-media",
+    "platform": "ios",
+    "title": "会话文件 · 受控进度",
+    "caption": "陈亮的会话文件同时显示一个 47% 的本地发送进度和一个已完成的本地文件。",
+    "entry": "聊天 → 陈亮 → 文件 → 添加合成附件 → 回放指定字节进度",
+    "expected": [
+      "same-recipient-files",
+      "file-transfer-progress-47-percent",
+      "prior-file-completed"
+    ],
+    "frame": "controlled-progress",
+    "theme": "light",
+    "layer": "flutter-content",
+    "phase": "media",
+    "required": false,
+    "conditions": [
+      "隔离测试账号，向该会话提交 38 B 的合成文本。使用受控选择结果，通过正式发送创建历史行。",
+      "仅在调试夹具中控制指定文件的一次原生 offer，将精确字节进度交给正式处理器，不使用对端或真实数据。",
+      "受控传输没有实际原生文件控制句柄，未验证取消传输及对端收件。"
+    ]
+  },
+  {
+    "scene": "toxee-media-picked",
+    "platform": "ios",
+    "title": "选中文件正在传输",
+    "caption": "选中的 38 B 合成文本收到 18/38 B 的进度回调，应用显示 47%。",
+    "entry": "聊天 → 陈亮 → 文件 → 选取合成文本 → 回放 18/38 B",
+    "expected": [
+      "same-attachment-file-row",
+      "file-transfer-progress-47-percent"
+    ],
+    "frame": "controlled-progress",
+    "theme": "light",
+    "layer": "flutter-content",
+    "phase": "media",
+    "required": false,
+    "conditions": [
+      "隔离测试账号，向该会话提交 38 B 的合成文本。使用受控选择结果，通过正式发送创建历史行。",
+      "仅在调试夹具中控制指定文件的一次原生 offer，将精确字节进度交给正式处理器，不使用对端或真实数据。",
+      "受控传输没有实际原生文件控制句柄，未验证取消传输及对端收件。"
+    ]
+  },
+  {
+    "scene": "toxee-media-picked",
+    "platform": "ios",
+    "title": "重开会话文件仍可读取",
+    "caption": "同一附件处理完成回调后关闭并重开文件页，本机文件仍可读取并显示打开文件。",
+    "entry": "同一会话文件 → 回放 38/38 B → 关闭再打开文件页 → 检查本机文本内容与打开动作",
+    "expected": [
+      "same-attachment-terminal",
+      "reopened-file-workspace",
+      "local-file-bytes-match",
+      "open-file-visible"
+    ],
+    "frame": "completed",
+    "theme": "light",
+    "layer": "flutter-content",
+    "phase": "media",
+    "required": true,
+    "conditions": [
+      "隔离测试账号，向该会话提交 38 B 的合成文本。使用受控选择结果，通过正式发送创建历史行。",
+      "仅在调试夹具中控制指定文件的一次原生 offer，将精确字节进度交给正式处理器，不使用对端或真实数据。",
+      "完成代表调试回调经过正式处理器后得到的发送端状态。文件内容核对仍在本机。"
+    ],
+    "historical_frame": "toxee-media-picked-phone-completed"
+  },
+  {
+    "scene": "toxee-media",
+    "platform": "macos",
+    "title": "会话文件 · 受控进度",
+    "caption": "陈亮的会话文件同时显示一个 47% 的本地发送进度和一个已完成的本地文件。",
+    "entry": "聊天 → 陈亮 → 文件 → 添加合成附件 → 回放指定字节进度",
+    "expected": [
+      "same-recipient-files",
+      "file-transfer-progress-47-percent",
+      "prior-file-completed"
+    ],
+    "frame": "controlled-progress",
+    "theme": "light",
+    "layer": "flutter-content",
+    "phase": "media",
+    "required": false,
+    "conditions": [
+      "隔离测试账号，向该会话提交 38 B 的合成文本。使用受控选择结果，通过正式发送创建历史行。",
+      "仅在调试夹具中控制指定文件的一次原生 offer，将精确字节进度交给正式处理器，不使用对端或真实数据。",
+      "受控传输没有实际原生文件控制句柄，未验证取消传输及对端收件。"
+    ]
+  },
+  {
+    "scene": "toxee-media-picked",
+    "platform": "macos",
+    "title": "选中文件正在传输",
+    "caption": "选中的 38 B 合成文本收到 18/38 B 的进度回调，应用显示 47%。",
+    "entry": "聊天 → 陈亮 → 文件 → 选取合成文本 → 回放 18/38 B",
+    "expected": [
+      "same-attachment-file-row",
+      "file-transfer-progress-47-percent"
+    ],
+    "frame": "controlled-progress",
+    "theme": "light",
+    "layer": "flutter-content",
+    "phase": "media",
+    "required": false,
+    "conditions": [
+      "隔离测试账号，向该会话提交 38 B 的合成文本。使用受控选择结果，通过正式发送创建历史行。",
+      "仅在调试夹具中控制指定文件的一次原生 offer，将精确字节进度交给正式处理器，不使用对端或真实数据。",
+      "受控传输没有实际原生文件控制句柄，未验证取消传输及对端收件。"
+    ]
+  },
+  {
+    "scene": "toxee-media-picked",
+    "platform": "macos",
+    "title": "重开会话文件仍可读取",
+    "caption": "同一附件处理完成回调后关闭并重开文件页，本机文件仍可读取并显示打开文件。",
+    "entry": "同一会话文件 → 回放 38/38 B → 关闭再打开文件页 → 检查本机文本内容与打开动作",
+    "expected": [
+      "same-attachment-terminal",
+      "reopened-file-workspace",
+      "local-file-bytes-match",
+      "open-file-visible"
+    ],
+    "frame": "completed",
+    "theme": "light",
+    "layer": "flutter-content",
+    "phase": "media",
+    "required": true,
+    "conditions": [
+      "隔离测试账号，向该会话提交 38 B 的合成文本。使用受控选择结果，通过正式发送创建历史行。",
+      "仅在调试夹具中控制指定文件的一次原生 offer，将精确字节进度交给正式处理器，不使用对端或真实数据。",
+      "完成代表调试回调经过正式处理器后得到的发送端状态。文件内容核对仍在本机。"
+    ],
+    "historical_frame": "toxee-media-picked-desktop-completed"
+  },
+  {
+    "scene": "toxee-media-recovered",
+    "platform": "ios",
+    "title": "恢复上次拍摄的照片",
+    "caption": "正式恢复弹窗显示合成绿叶预览、原收件人、丢弃和发送。",
+    "entry": "记录隔离会话的待恢复照片 → 通过正式首页恢复入口重新打开 → 检查预览和选项",
+    "expected": [
+      "recorded-recipient-visible",
+      "photo-preview-loaded",
+      "discard-and-send-visible"
+    ],
+    "frame": "main",
+    "theme": "light",
+    "layer": "flutter-content",
+    "phase": "media",
+    "required": true,
+    "conditions": [
+      "合成绿叶图由隔离调试夹具提交到正式恢复暂存器，随后重开会话首页。当前 iOS 与 macOS 不包含原生相机取回丢失结果的入口。"
+    ],
+    "historical_frame": "main"
+  },
+  {
+    "scene": "toxee-media-recovered-sent",
+    "platform": "ios",
+    "title": "恢复照片正在传输",
+    "caption": "确认发送后，同一张合成照片由正式进度处理器更新至 47%。",
+    "entry": "从正式恢复弹窗选择发送 → 会话文件 → 回放 494/1050 B",
+    "expected": [
+      "confirmed-recovered-photo-row",
+      "file-transfer-progress-47-percent"
+    ],
+    "frame": "controlled-progress",
+    "theme": "light",
+    "layer": "flutter-content",
+    "phase": "media",
+    "required": false,
+    "conditions": [
+      "合成绿叶图由隔离调试夹具提交到正式恢复暂存器，随后重开会话首页。当前 iOS 与 macOS 不包含原生相机取回丢失结果的入口。",
+      "确认按钮实际走正式发送流程。指定附件通过受控调试 offer 和生产处理器回放字节数。对端收件和原生取消手柄未验证。"
+    ]
+  },
+  {
+    "scene": "toxee-media-recovered-sent",
+    "platform": "ios",
+    "title": "重开后可读取已完成的照片",
+    "caption": "处理完成回调后关闭再重开会话文件，同一张照片仍可在本机打开。",
+    "entry": "确认发送恢复照片 → 回放 1050/1050 B → 关闭再打开文件页 → 校验本地图片和打开动作",
+    "expected": [
+      "same-recovered-photo-terminal",
+      "reopened-file-workspace",
+      "local-file-bytes-match",
+      "open-file-visible"
+    ],
+    "frame": "completed",
+    "theme": "light",
+    "layer": "flutter-content",
+    "phase": "media",
+    "required": true,
+    "conditions": [
+      "合成绿叶图由隔离调试夹具提交到正式恢复暂存器，随后重开会话首页。当前 iOS 与 macOS 不包含原生相机取回丢失结果的入口。",
+      "确认按钮实际走正式发送流程。指定附件通过受控调试 offer 和生产处理器回放字节数。对端收件和原生取消手柄未验证。"
+    ],
+    "historical_frame": "toxee-media-recovered-sent-phone-completed"
+  },
+  {
+    "scene": "toxee-media-recovered",
+    "platform": "macos",
+    "title": "恢复上次拍摄的照片",
+    "caption": "正式恢复弹窗显示合成绿叶预览、原收件人、丢弃和发送。",
+    "entry": "记录隔离会话的待恢复照片 → 通过正式首页恢复入口重新打开 → 检查预览和选项",
+    "expected": [
+      "recorded-recipient-visible",
+      "photo-preview-loaded",
+      "discard-and-send-visible"
+    ],
+    "frame": "main",
+    "theme": "light",
+    "layer": "flutter-content",
+    "phase": "media",
+    "required": true,
+    "conditions": [
+      "合成绿叶图由隔离调试夹具提交到正式恢复暂存器，随后重开会话首页。当前 iOS 与 macOS 不包含原生相机取回丢失结果的入口。"
+    ],
+    "historical_frame": "main"
+  },
+  {
+    "scene": "toxee-media-recovered-sent",
+    "platform": "macos",
+    "title": "恢复照片正在传输",
+    "caption": "确认发送后，同一张合成照片由正式进度处理器更新至 47%。",
+    "entry": "从正式恢复弹窗选择发送 → 会话文件 → 回放 494/1050 B",
+    "expected": [
+      "confirmed-recovered-photo-row",
+      "file-transfer-progress-47-percent"
+    ],
+    "frame": "controlled-progress",
+    "theme": "light",
+    "layer": "flutter-content",
+    "phase": "media",
+    "required": false,
+    "conditions": [
+      "合成绿叶图由隔离调试夹具提交到正式恢复暂存器，随后重开会话首页。当前 iOS 与 macOS 不包含原生相机取回丢失结果的入口。",
+      "确认按钮实际走正式发送流程。指定附件通过受控调试 offer 和生产处理器回放字节数。对端收件和原生取消手柄未验证。"
+    ]
+  },
+  {
+    "scene": "toxee-media-recovered-sent",
+    "platform": "macos",
+    "title": "重开后可读取已完成的照片",
+    "caption": "处理完成回调后关闭再重开会话文件，同一张照片仍可在本机打开。",
+    "entry": "确认发送恢复照片 → 回放 1050/1050 B → 关闭再打开文件页 → 校验本地图片和打开动作",
+    "expected": [
+      "same-recovered-photo-terminal",
+      "reopened-file-workspace",
+      "local-file-bytes-match",
+      "open-file-visible"
+    ],
+    "frame": "completed",
+    "theme": "light",
+    "layer": "flutter-content",
+    "phase": "media",
+    "required": true,
+    "conditions": [
+      "合成绿叶图由隔离调试夹具提交到正式恢复暂存器，随后重开会话首页。当前 iOS 与 macOS 不包含原生相机取回丢失结果的入口。",
+      "确认按钮实际走正式发送流程。指定附件通过受控调试 offer 和生产处理器回放字节数。对端收件和原生取消手柄未验证。"
+    ],
+    "historical_frame": "toxee-media-recovered-sent-desktop-completed"
+  }
+]

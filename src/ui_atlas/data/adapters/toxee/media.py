@@ -1,0 +1,536 @@
+"""Capture Toxee chat and document picker app states on isolated accounts."""
+
+import base64
+from contextlib import ExitStack, contextmanager, nullcontext
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+import time
+import uuid
+
+
+HERE = Path(__file__).resolve().parent
+DRAFT = '我补充了集合地点和路线。\n如果下雨，我们在车站见面。'
+FAILED_TEXT = '八点在北门见。'
+FILE_NAME = 'AtlasRoute.txt'
+CONTENTS = b'Atlas fixture: meet at the north gate\n'
+PICKER_BUTTON = 'chat_open_file_picker'
+TRANSFER_FRAMES = {('toxee-media', 'controlled-progress'), ('toxee-media-picked', 'controlled-progress'),
+                   ('toxee-media-picked', 'completed'), ('toxee-media-recovered', 'main'),
+                   ('toxee-media-recovered-sent', 'controlled-progress'),
+                   ('toxee-media-recovered-sent', 'completed')}
+
+
+def definitions():
+    return json.loads((HERE / 'media-scenes.json').read_text())
+
+
+@contextmanager
+def media_overlay(source, *, keyboard=True, transport=False):
+    entry = source / 'lib' / 'main.dart'
+    original = entry.read_bytes()
+    hook = b'Future<void> main() async {'
+    if original.count(hook) != 1:
+        raise RuntimeError('Toxee media test hook insertion point changed')
+    with ExitStack() as restore:
+        digest = hashlib.sha256()
+
+        def install(directory, name):
+            payload = (HERE / (name + '.dart')).read_bytes()
+            target = directory / ('atlas_' + name + '.dart')
+            with target.open('xb') as stream:
+                restore.callback(target.unlink, missing_ok=True)
+                stream.write(payload)
+            digest.update(payload)
+            return target.name.encode('ascii')
+
+        imports, calls = [], []
+        if keyboard:
+            imports.append(install(entry.parent, 'media_fixture'))
+            calls.append(b'registerAtlasMediaFixture()')
+        if transport:
+            imports.append(install(entry.parent, 'media_transport_tool'))
+            install(entry.parent, 'media_recovery_fixture')
+            calls.append(b'registerAtlasMediaTransport()')
+            service = source / 'third_party/tim2tox/dart/lib/service/ffi_chat_service.dart'
+            original_service = service.read_bytes()
+            typedef = b'typedef _init_c ='
+            offer = b'? _ffi.sendFileTracked(instanceId, pto, pfp)'
+            if original_service.count(typedef) != 1 or original_service.count(offer) != 1:
+                raise RuntimeError('Toxee tracked transport fixture insertion point changed')
+            part = install(service.parent, 'media_transport_fixture')
+            restore.callback(service.write_bytes, original_service)
+            service.write_bytes(original_service.replace(typedef, b"part '" + part + b"';\n\n" + typedef)
+                                .replace(offer, b'? (_atlasMediaOffer(this, normalizedPeerId, filePath) '
+                                         b'?? _ffi.sendFileTracked(instanceId, pto, pfp))'))
+        restore.callback(entry.write_bytes, original)
+        entry.write_bytes(b''.join(b"import '" + name + b"';\n" for name in imports) + original.replace(
+            hook, hook + b''.join(b'\n  if (kDebugMode) ' + call + b';' for call in calls)))
+        yield digest.hexdigest()
+
+
+def read_history(ui, peer):
+    return ui.call('ext.mcp.toolkit.l3_dump_state', isolateId=ui.isolate, userId=peer)
+
+
+def home_open(driver, ui, platform, fixture, peer, for_self=False):
+    if for_self:
+        ui.l3('l3_force_home_root', tab='chats')
+        ui.l3('l3_open_chat', userId=peer)
+        ui.hide_keyboard()
+    else:
+        driver.seeded_route(ui, platform, fixture, [{'root': 'chats'}, {'open': 'peer'}])
+    driver.wait_for(lambda: ui.skill('findByType', type='TencentCloudChatMessage').get('elements'),
+                    'real Toxee chat', 18)
+
+
+def open_files(driver, ui, platform, fixture, peer, for_self=False):
+    home_open(driver, ui, platform, fixture, peer, for_self)
+    open_files_from_chat(ui, platform)
+
+
+def open_files_from_chat(ui, platform):
+    if platform == 'ios':
+        ui.tap_at_key('message_attachment_options_button', onstage=True)
+        ui.tap(text='文件')
+    else:
+        # The additional desktop toolbar option may be exposed by tooltip or by
+        # the rendered Material attachment glyph in this toolkit revision.
+        if ui.visible(key='message_attachment_file_button'):
+            ui.tap_at_key('message_attachment_file_button')
+        if not ui.visible(key=PICKER_BUTTON):
+            ui.tap(text=chr(0xe0b1))
+    ui.require(key=PICKER_BUTTON)
+
+
+def macos_picker_region(driver, native, path, scratch, *, fixture_name=FILE_NAME):
+    labels = native.labels(path)
+    column = native.button(labels, ('名称', 'Name'))
+    confirm = native.button(labels, ('打开', 'Open'), right=True)
+    if column is None or confirm is None:
+        raise RuntimeError('The native picker document header or confirm action was absent')
+    _, _, width, height = json.loads(driver.command(native.executable, 'bounds', native.target))
+    left = round(width * (column['x'] - .031))
+    right = round(width * (confirm['x'] + .040))
+    top = round(height * (column['y'] - .10))
+    bottom = round(height * (confirm['y'] + .035))
+    if width != 1280 or height != 800 or not (350 < left < 445 and 100 < top < 225 and right > 1010):
+        raise RuntimeError('The native picker does not fit the verified document-content region')
+    extent = [right - left, bottom - top]
+    cropped = scratch / 'picker-document-content.png'
+    pixel_width, pixel_height = driver.size_of(path.read_bytes())
+    px, py = pixel_width / width, pixel_height / height
+    driver.command('sips', '-c', str(round(extent[1] * py)), str(round(extent[0] * px)),
+                   '--cropOffset', str(round(top * py)), str(round(left * px)), path, '--out', cropped)
+    observed = native.labels(cropped)
+    fixture_names = (fixture_name,) if isinstance(fixture_name, str) else fixture_name
+    if not all(native.button(observed, candidates) for candidates in
+               (fixture_names, ('打开', 'Open'), ('取消', 'Cancel'))):
+        raise RuntimeError('Native document region did not preserve the file and actions')
+    return cropped.read_bytes(), extent
+
+
+def capture_media(driver, request, app, bundle, version, facts, rows, scratch):
+    source, output = Path(request['source']), Path(request['output'])
+    jobs = {(j['scene'], j['frame']): j for j in request['jobs']}
+    platform = request['jobs'][0]['platform']
+    helper = driver.compile_native(source, scratch)
+    failures = []
+    build_id = f"Toxee {version} · {facts['commit'][:12]} · kernel {facts['ui_kernel_sha256'][:12]}"
+
+    def place_seed(data):
+        docs = data / 'Documents' / 'AtlasDocuments'
+        docs.mkdir(parents=True, exist_ok=True)
+        (docs / FILE_NAME).write_bytes(CONTENTS)
+
+    launch = (driver.ios_app(request, app, bundle, scratch, before_launch=place_seed)
+              if platform == 'ios' else driver.macos_app(app, bundle, scratch))
+    with driver.native_focus(request), launch as (ui, target, runtime, _):
+        fixture = driver.provision_seed(ui, source, platform, scratch)
+        peer = fixture['peer']
+        native = driver.Native(helper, target, scratch, request.get('device') if platform == 'ios' else None)
+        if platform == 'ios':
+            simulator = driver.command('xcode-select', '-p') + '/Applications/Simulator.app'
+            driver.command('open', '-a', simulator, '--args', '-CurrentDeviceUDID', request['device'])
+        else:
+            picked = scratch / 'AtlasDocuments'
+            picked.mkdir()
+            (picked / FILE_NAME).write_bytes(CONTENTS)
+        accepted = set()
+
+        def emit(scene, frame, png, *, checks=None, next_action=None, logical_extent=None):
+            if (scene, frame) not in jobs:
+                return
+            job = jobs[scene, frame]
+            suffix = '' if job['theme'] == 'light' else '-' + job['theme']
+            image = Path('images/toxee') / platform / scene / f'{frame}{suffix}.png'
+            path = output / image
+            path.parent.mkdir(parents=True, exist_ok=True)
+            temp = path.with_suffix('.tmp')
+            temp.write_bytes(png)
+            temp.replace(path)
+            dimensions = driver.size_of(png)
+            logical = logical_extent or ([round(n / 3) for n in dimensions] if platform == 'ios' and job['layer'] == 'system-screen'
+                       else dimensions if job['layer'] == 'flutter-content' else [1280, 800])
+            row = {**{field: job[field] for field in ('key', 'layer', 'caption', 'conditions')},
+                   'observed': job['expected'], 'image': image.as_posix(), 'logical_size': logical,
+                   'device': str(target) if platform == 'ios' else 'macOS 原生窗口',
+                   'runtime': runtime, 'build': build_id, 'build_inputs': facts,
+                   'steps': job['entry'].split(' → '), 'checks': checks or {}}
+            if next_action:
+                row['next_action_checked'] = next_action
+            rows[:] = [existing for existing in rows if existing['key'] != row['key']]
+            rows.append(row)
+            accepted.add(row['key'])
+            driver.write_evidence(output, platform, rows)
+            print(f"captured {row['key']} {dimensions}", flush=True)
+
+        def attempt(label, run):
+            try:
+                run()
+            except (KeyError, OSError, RuntimeError, ValueError, subprocess.SubprocessError) as exc:
+                safe = re.sub(r'[A-Fa-f0-9]{12,}|http://\S+', '[fixture]', str(exc))
+                failures.append(f'{label}: {safe}')
+                print(f'Toxee media {label}: {safe}', flush=True)
+
+        def system_capture():
+            if platform == 'macos':
+                return native.host_png()[0]
+            image = scratch / 'phone-screen.png'
+            driver.command('xcrun', 'simctl', 'io', request['device'], 'screenshot', '--type=png', image)
+            return image
+
+        def native_controls():
+            return native.labels(system_capture())
+
+        def pick_label(names, **where):
+            return driver.wait_for(lambda: native.button(native_controls(), names, **where),
+                                   'file-picker control ' + '/'.join(names), 20)
+
+        def ios_open_picker_labels():
+            rows = native_controls()
+            return rows if any(r['label'] in {'浏览','Browse','位置','Locations','最近项目','Recents'}
+                               for r in rows) else None
+
+        def find_iphone(rows):
+            return next((r for r in rows if 'iphone' in r['label'].casefold()
+                         and any(k in r['label'].casefold() for k in ('我的','my'))), None)
+
+        def chat():
+            home_open(driver, ui, platform, fixture, peer)
+            ui.l3('l3_set_connection', connected='true')
+            ui.l3('l3_seed_friend', userId=peer, nickname='陈亮', online='true')
+            ui.l3('l3_composer_send', text=FAILED_TEXT)
+
+            def failed_message():
+                return next((m for m in read_history(ui, peer).get('renderMessages', [])
+                             if m.get('text') == FAILED_TEXT and str(m.get('status')) == '3'), None)
+
+            try:
+                failed = driver.wait_for(failed_message, 'actual composer send failure', 8)
+            except RuntimeError:
+                failed = None
+            ui.l3('l3_composer_set_text', text=DRAFT)
+            for text in DRAFT.splitlines():
+                driver.wait_for(lambda: ui.contains_text(text), 'actual draft text', 12)
+            if platform == 'ios':
+                ui.require(key='chat_send_button')
+            else:
+                driver.wait_for(lambda: ui.contains_text('Shift+Enter'), 'desktop keyboard hint', 12)
+
+            def take(theme):
+                if platform == 'macos':
+                    return ui.stable_png()
+                hook = 'ext.ui_atlas.mediaKeyboard'
+                result = ui.call(hook, isolateId=ui.isolate, show='true')
+                if result.get('ok') is not True:
+                    raise RuntimeError('Could not identify one foreground chat editor')
+                inset = driver.wait_for(
+                    lambda: value if (value := ui.call(hook, isolateId=ui.isolate).get('physicalInset', 0)) > 400 else None,
+                    f'iOS {theme} native keyboard inset', 12,
+                )
+                return system_capture().read_bytes(), inset
+
+
+            frame = 'main'
+            if failed is None:
+                raise RuntimeError('Actual composer send did not reach a visible failed state')
+            driver.wait_for(lambda: ui.contains_text('失败 · 重试') or ui.contains_text('失败·重试'),
+                                     'message retry rendering', 12)
+            if ('toxee-chat-states', 'transport-error-toast') in jobs and ui.contains_text('sendTextEx failed'):
+                emit('toxee-chat-states', 'transport-error-toast', take('light'),
+                     checks={'syntheticTransportFailureRendered': True})
+            driver.wait_for(lambda: not ui.contains_text('sendTextEx failed'), 'failure notification time-out', 14)
+            requirements = {'renderSendFailure': bool(failed), 'draftLines': 2}
+            def emit_chat(scene, theme):
+                if platform == 'ios':
+                    emit(scene, 'without-system-keyboard', ui.png(), checks=requirements)
+                if (scene, frame) in jobs:
+                    def settled_chat():
+                        if platform == 'ios':
+                            png, inset = take(theme)
+                            emit(scene, frame, png, checks=requirements | {'systemKeyboardInset': inset})
+                        else:
+                            emit(scene, frame, take(theme), checks=requirements)
+                    attempt(f'{theme} chat frame', settled_chat)
+
+            emit_chat('toxee-chat-states', 'light')
+            ui.setting('themeMode', 'dark')
+            time.sleep(.65)
+            if platform == 'ios':
+                driver.command('xcrun', 'simctl', 'ui', request['device'], 'appearance', 'dark')
+            emit_chat('toxee-chat-failure-dark', 'dark')
+            ui.hide_keyboard()
+            ui.setting('themeMode', 'light')
+            if platform == 'ios':
+                driver.command('xcrun', 'simctl', 'ui', request['device'], 'appearance', 'light')
+
+        if any(scene.startswith('toxee-chat-') for scene, _ in jobs):
+            attempt('chat', chat)
+
+        def attachments():
+            ui.setting('themeMode', 'light')
+            ui.l3('l3_set_connection', connected='false')
+            open_files(driver, ui, platform, fixture, peer)
+            driver.wait_for(lambda: ui.contains_text('这段会话还没有文件。') and ui.contains_text('陈亮'),
+                            'empty file workspace for the existing peer', 12)
+            emit('toxee-media', 'empty', ui.stable_png())
+            if not any((scene, frame) in jobs for scene, frame in (('toxee-media-picker','main'), ('toxee-media-picked','queued'))):
+                return
+            ui.tap(key=PICKER_BUTTON)
+            if platform == 'macos':
+                native.wait_macos_sheet()
+                time.sleep(.55)
+                native.folder(picked)
+                selected_file = pick_label((FILE_NAME,))
+                native.click(selected_file)
+                driver.wait_for(lambda: driver.command(helper, 'sheet-value', native.target, FILE_NAME) == 'present',
+                                'native selected file', 10)
+            else:
+                initial = driver.wait_for(ios_open_picker_labels, 'native iOS Files sheet', 15)
+                item = native.button(initial, (FILE_NAME, 'AtlasRoute'))
+                if item is None:
+                    browse = native.button(initial, ('浏览', 'Browse'))
+                    if browse:
+                        native.click({'x': browse['x'], 'y': browse['y'] - .024})
+                    location = driver.wait_for(lambda: find_iphone(native_controls()), 'local Files location', 12)
+                    native.click(location)
+                    folder = pick_label(('Toxee',))
+                    native.click({'x': folder['x'], 'y': folder['y'] - .042})
+                    catalog = pick_label(('AtlasDocuments',))
+                    native.click({'x': catalog['x'], 'y': catalog['y'] - .042})
+                    item = pick_label((FILE_NAME, 'AtlasRoute'))
+            picker = system_capture()
+            picker_png = picker.read_bytes()
+            if platform == 'macos' and not native.button(native.labels(picker), ('取消', 'Cancel')):
+                raise RuntimeError('Native open panel Cancel control is absent')
+            if platform == 'macos' or item is not None:
+                extent = None
+                if platform == 'macos':
+                    picker_png, extent = macos_picker_region(driver, native, picker, scratch)
+                emit('toxee-media-picker', 'main', picker_png, logical_extent=extent,
+                     checks={'nativeOpenPanel': True, 'fixtureFileVisible': True,
+                             'nativeRegionCapture': platform == 'macos'})
+
+            if platform == 'macos':
+                native.click(pick_label(('打开', 'Open'), right=True))
+            elif item is not None:
+                native.click({'x': item['x'], 'y': item['y'] - .042})
+                time.sleep(.65)
+                confirm = native.button(native_controls(), ('打开', 'Open'), right=True, top=True)
+                if confirm:
+                    native.click(confirm)
+            else:
+                return
+
+            wait_for_queued(ui, peer, FILE_NAME, driver)
+            emit('toxee-media-picked', 'queued', ui.stable_png(),
+                 checks={'submittedBytes': len(CONTENTS), 'sha256': hashlib.sha256(CONTENTS).hexdigest(),
+                         'expectedReceipt': False, 'provider': 'system document picker'})
+
+        pending_attachments = any(key in jobs for key in (('toxee-media', 'empty'),
+                                  ('toxee-media-picker', 'main'), ('toxee-media-picked', 'queued')))
+
+        def transport():
+            def call(action, *, wait=False, **params):
+                def run():
+                    result = ui.call('ext.ui_atlas.mediaTransport', isolateId=ui.isolate,
+                                     action=action, peer=peer[:64], **params)
+                    return result if result.get('ok') is True else None
+
+                result = driver.wait_for(run, f'atlas transport {action}', 12) if wait else run()
+                if result is None:
+                    raise RuntimeError(f'Atlas transport {action} did not match the isolated transfer')
+                return result
+
+            def read(filename, *, wait=False):
+                state = call('read', filename=filename, wait=wait)
+                if not (state.get('outgoing') and state.get('readableBytesMatch')
+                        and not state.get('failed') and not state.get('pending')):
+                    raise RuntimeError('Attachment history did not preserve the exact readable outgoing fixture')
+                return state
+
+            def offer(filename):
+                try:
+                    placed = ui.l3('l3_set_attachment_pick_path', fileName=filename,
+                                   contentB64=base64.b64encode(CONTENTS).decode())
+                    transfer = call('offer', path=placed['path'])['transfer']
+                    ui.tap(key=PICKER_BUTTON)
+                    initial = read(filename, wait=True)
+                    if initial['completed']:
+                        raise RuntimeError('Fixture history unexpectedly started in a terminal state')
+                    return transfer, initial['messageMarker']
+                finally:
+                    ui.l3('l3_set_attachment_pick_path', path='')
+
+            def advance(file, transfer, marker, sent, total=len(CONTENTS)):
+                state = call('replay', transfer=transfer, sent=sent)
+                if (state['messageMarker'] != marker or state['sent'] != sent or state['total'] != total
+                        or state['completed'] != (sent == total)):
+                    raise RuntimeError('Production handler did not update the same attachment at the exact byte count')
+                label = '47%' if sent < total else '打开文件'
+                driver.wait_for(lambda: ui.contains_text(file) and ui.contains_text(label),
+                                f'visible attachment status {label}', 12)
+                return {'messageMarker': marker, 'sentBytes': sent, 'totalBytes': total,
+                        'outgoingComplete': state['completed'], 'remoteReceiptVerified': False}
+
+            ui.setting('themeMode', 'light')
+            ui.l3('l3_set_connection', connected='true')
+            ui.l3('l3_seed_friend', userId=peer, nickname='陈亮', online='true')
+            open_files(driver, ui, platform, fixture, peer)
+            if ('toxee-media', 'controlled-progress') in jobs:
+                meeting = 'AtlasMeeting.txt'
+                advance(meeting, *offer(meeting), len(CONTENTS))
+                trail = 'AtlasTrailGuide.txt'
+                active = offer(trail)
+                progress = advance(trail, *active, 18)
+                if not read(meeting)['completed'] or not ui.contains_text('完成'):
+                    raise RuntimeError('No completed history alongside the 47% attachment')
+                emit('toxee-media', 'controlled-progress', ui.stable_png(), checks=progress | {'secondFileComplete': True})
+                advance(trail, *active, len(CONTENTS))
+            if any(scene == 'toxee-media-picked' and (scene, frame) in TRANSFER_FRAMES for scene, frame in jobs):
+                filename = 'AtlasPickedRoute.txt'
+                transfer, marker = offer(filename)
+                progress = advance(filename, transfer, marker, 18)
+                emit('toxee-media-picked', 'controlled-progress', ui.stable_png(), checks=progress)
+                completed = advance(filename, transfer, marker, len(CONTENTS))
+                open_files(driver, ui, platform, fixture, peer)
+                observed = read(filename, wait=True)
+                if not observed['completed'] or observed['messageMarker'] != marker:
+                    raise RuntimeError('Reopened conversation could not read the same terminal attachment')
+                driver.wait_for(lambda: all(ui.contains_text(label) for label in (filename, '完成', '打开文件')),
+                                'reopened file and enabled local open action', 12)
+                emit('toxee-media-picked', 'completed', ui.stable_png(),
+                     checks=completed | {'reopenedFileWorkspace': True, 'localFileBytesMatch': True})
+            if any(scene.startswith('toxee-media-recovered') for scene, _ in jobs):
+                filename = 'AtlasRecoveredLeaf.png'
+                meeting = 'AtlasMeeting.txt'
+                if ('toxee-media', 'controlled-progress') not in jobs:
+                    advance(meeting, *offer(meeting), len(CONTENTS))
+                recovery = call('recover')
+                for key in ('recovered_capture_send', 'recovered_capture_discard'):
+                    ui.require(key=key)
+                driver.wait_for(lambda: ui.contains_text('发送刚拍的照片？') and ui.contains_text('陈亮'),
+                                'actual product recovery dialog for the recorded peer', 12)
+                driver.wait_for(lambda: call('preview').get('previewDecoded'),
+                                'decoded preview inside the active recovery dialog', 12)
+                if any(m.get('fileName') == filename for m in read_history(ui, peer).get('messages', [])):
+                    raise RuntimeError('Recovered photo reached history before the user confirmed')
+                emit('toxee-media-recovered', 'main', ui.stable_png(),
+                     checks={'stagedPhotoBytes': recovery['bytes'], 'originalRecipient': '陈亮',
+                             'actualOSReclaim': False, 'photoPreviewDecoded': True,
+                             'notSentBeforeConfirmation': True})
+                if not any(scene == 'toxee-media-recovered-sent' for scene, _ in jobs):
+                    ui.tap(key='recovered_capture_discard')
+                    return
+                ui.tap(key='recovered_capture_send')
+                ui.require(key=PICKER_BUTTON, seconds=15)
+                state = read(filename, wait=True)
+                transfer, marker, total = recovery['transfer'], state['messageMarker'], recovery['bytes']
+                progress = advance(filename, transfer, marker, (total * 47 + 50) // 100, total)
+                if not read(meeting)['completed']:
+                    raise RuntimeError('Recovered photo page lost the previously completed fixture')
+                emit('toxee-media-recovered-sent', 'controlled-progress', ui.stable_png(), checks=progress)
+                completed = advance(filename, transfer, marker, total, total)
+                if ui.skill('goBack').get('success') is not True:
+                    raise RuntimeError('Could not close the recovered photo file workspace')
+                driver.wait_for(lambda: not ui.visible(key=PICKER_BUTTON),
+                                'closed file workspace before reopening', 12)
+                open_files_from_chat(ui, platform)
+                observed = read(filename, wait=True)
+                if not observed['completed'] or observed['messageMarker'] != marker:
+                    raise RuntimeError('Could not reopen the same recovered local photo')
+                driver.wait_for(lambda: all(ui.contains_text(label) for label in (filename, '完成', '打开文件')),
+                                'reopened completed recovered photo and local open action', 12)
+                emit('toxee-media-recovered-sent', 'completed', ui.stable_png(),
+                     checks=completed | {'reopenedFileWorkspace': True, 'localFileBytesMatch': True})
+
+        if ('toxee-media-picked', 'local-file-unavailable') in jobs:
+            def local_missing():
+                self_id = ui.state()['currentAccountToxId'][:64]
+                open_files(driver, ui, platform, fixture, self_id, for_self=True)
+                driver.wait_for(lambda: ui.contains_text('所选文件只会添加到本机的这个会话。'),
+                                'self-only file workspace', 12)
+                ui.l3('l3_set_attachment_pick_path', fileName='AtlasLocal.txt',
+                      contentB64=base64.b64encode(CONTENTS).decode())
+                ui.tap(key=PICKER_BUTTON)
+                ui.l3('l3_set_attachment_pick_path', path='')
+                local = driver.wait_for(lambda: next((m for m in read_history(ui, self_id).get('messages', [])
+                                                       if m.get('fileName') == 'AtlasLocal.txt' and m.get('filePath')), None),
+                                        'persisted local file', 18)
+                file = Path(local['filePath'])
+                sandbox = (Path(driver.command('xcrun', 'simctl', 'get_app_container',
+                                               request['device'], bundle, 'data')) if platform == 'ios'
+                           else Path.home() / 'Library' / 'Containers' / bundle)
+                if (not file.resolve().is_relative_to(sandbox.resolve()) or file.name != 'AtlasLocal.txt'
+                        or file.read_bytes() != CONTENTS):
+                    raise RuntimeError('Refusing to move a file outside the exact local fixture')
+                file.rename(file.with_name('AtlasLocal.displaced.txt'))
+                open_files(driver, ui, platform, fixture, self_id, for_self=True)
+                for text in ('本机文件不可用', '重新添加原文件'):
+                    driver.wait_for(lambda: ui.contains_text(text), 'local file recovery text', 12)
+                emit('toxee-media-picked', 'local-file-unavailable', ui.stable_png(),
+                     checks={'localOriginalMissing': True, 'attachmentBytes': len(CONTENTS)})
+            attempt('local attachment lost', local_missing)
+        if pending_attachments:
+            attempt('attachments', attachments)
+        if jobs.keys() & TRANSFER_FRAMES:
+            attempt('controlled attachment transport', transport)
+
+        unreturned = {job['key'] for job in jobs.values()} - accepted
+        if unreturned:
+            failures.append('states without matching assertions: ' + ', '.join(sorted(unreturned)))
+    if failures:
+        raise RuntimeError(' · '.join(failures))
+
+
+def wait_for_queued(ui, peer, filename, driver):
+    driver.wait_for(lambda: any(m.get('fileName') == filename and m.get('isPending') and not m.get('isReceived')
+                               for m in read_history(ui, peer).get('messages', [])), 'real local file queue row', 22)
+    driver.wait_for(lambda: ui.contains_text(filename) and ui.contains_text('等待网络'),
+                    'queued document row on conversation page', 15)
+
+
+def build_media(driver, request, rows):
+    jobs = request['jobs']
+    platform = jobs[0]['platform']
+    source, output = Path(request['source']), Path(request['output'])
+    diagnostics = output / 'diagnostics' / f'toxee-{platform}' / 'media'
+    diagnostics.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix='ui-atlas-toxee-media-') as name:
+        bundle_id = 'com.toxee.app.uiatlas.media' + uuid.uuid4().hex
+        request['macos_test_bundle'] = bundle_id
+        native_keyboard = platform == 'ios' and any(job['scene'].startswith('toxee-chat-')
+                                                   and job['layer'] == 'system-screen' for job in jobs)
+        transfer = any((job['scene'], job['frame']) in TRANSFER_FRAMES for job in jobs)
+        with (media_overlay(source, keyboard=native_keyboard, transport=transfer)
+              if native_keyboard or transfer else nullcontext()) as fixture:
+            app, bundle, version, facts = driver.build(source, platform, bundle_id, diagnostics)
+        if fixture:
+            facts['media_fixture_sha256'] = fixture
+        capture_media(driver, request, app, bundle, version,
+                      facts | {'media_driver_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest()},
+                      rows, Path(name))

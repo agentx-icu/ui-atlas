@@ -1,0 +1,146 @@
+import base64
+import os
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+from pathlib import Path
+
+from test_contract import png
+from ui_atlas.model import read_json, write_json
+from ui_atlas.runner import process_identity
+
+
+class ResumeCheckpointTest(unittest.TestCase):
+    def start_interrupted_run(self, root):
+        repo, adapter = root / "app", root / "adapter"
+        repo.mkdir()
+        adapter.mkdir()
+        (repo / "build-input").write_text("original")
+        for args in (("init", "-b", "main"), ("add", "."), ("commit", "-m", "initial")):
+            subprocess.run(["git", "-C", str(repo), "-c", "user.name=Atlas",
+                            "-c", "user.email=atlas@example.invalid", *args],
+                           check=True, capture_output=True)
+        write_json(root / "ui-atlas.json", {"apps": {"sample": {"path": "app", "adapter": "adapter"}}})
+        write_json(adapter / "scenes.json", [dict(scene="form", title="Form", platform="macos",
+                   frame="main", entry="Open the form", expected=["shown"])])
+        (adapter / "capture.py").write_text(f"""
+import base64
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+request = json.loads(Path(sys.argv[1]).read_text())
+stage, workspace = Path(request['output']), Path(request['workspace'])
+relative = 'images/sample/macos/form/main.png'
+image = stage / relative
+image.parent.mkdir(parents=True)
+image.write_bytes(base64.b64decode({base64.b64encode(png()).decode()!r}))
+receipt = stage / 'evidence/sample-macos.json'
+receipt.parent.mkdir()
+receipt.write_text(json.dumps([dict(key=request['jobs'][0]['key'], image=relative,
+    caption='Form visible', layer='flutter-content', observed=['shown'], conditions=['fixture'],
+    steps=['Open the form'], device='test', runtime='test', logical_size=[2, 3],
+    build=request['source_record']['commit'][:12], captured_at='2026-12-01T01:00:00+00:00')]))
+marker = workspace / 'driver-attempts'
+if marker.exists():
+    marker.write_text('2')
+else:
+    (workspace / 'driver-pid').write_text(str(os.getpid()))
+    marker.write_text('1')
+    time.sleep(45)
+""")
+        command = [sys.executable, "-m", "ui_atlas.cli"]
+        workspace = ["--workspace", str(root)]
+        owner = subprocess.Popen([*command, "run", *workspace, "--source", "worktree"],
+                                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        self.addCleanup(self.stop, owner.pid, owner)
+        marker = root / "driver-attempts"
+        deadline = time.monotonic() + 15
+        while not marker.exists() and owner.poll() is None and time.monotonic() < deadline:
+            time.sleep(0.03)
+        self.assertTrue(marker.is_file(), "driver failed to write staged evidence")
+        self.addCleanup(self.stop, int((root / "driver-pid").read_text()))
+        run = next((root / "ui-atlas-output/runs").iterdir())
+        self.assertTrue((run / ".work/sample/macos/evidence/sample-macos.json").is_file())
+        self.assertEqual(read_json(run / "manifest.json")["frames"], {})
+        owner.kill()
+        owner.wait(timeout=5)
+        return run, repo, [*command, "resume", run.name, *workspace]
+
+    @staticmethod
+    def stop(pid, process=None):
+        if (process and process.poll() is not None) or not process_identity(pid):
+            return
+        try:
+            os.kill(pid, signal.SIGTERM)
+        except ProcessLookupError:
+            pass
+        if process:
+            process.wait(timeout=5)
+
+    def test_recovers_staged_original_after_cli_is_killed(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder).resolve()
+            run, _, command = self.start_interrupted_run(root)
+            result = subprocess.run(command, capture_output=True, text=True, timeout=30, check=False)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual((root / "driver-attempts").read_text(), "1")
+            receipt = next(iter(read_json(run / "manifest.json")["frames"].values()))
+            self.assertEqual(receipt["captured_at"], "2026-12-01T01:00:00+00:00")
+            self.assertFalse((run / ".work").exists())
+
+    def test_rejected_resume_preserves_staged_evidence(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder).resolve()
+            run, repo, command = self.start_interrupted_run(root)
+            (repo / "build-input").write_text("changed")
+            result = subprocess.run(command, capture_output=True, text=True, timeout=30, check=False)
+            self.assertEqual(result.returncode, 2, result.stderr)
+            self.assertTrue((run / ".work/sample/macos/evidence/sample-macos.json").is_file())
+            self.assertEqual(read_json(run / "manifest.json")["frames"], {})
+
+    def test_stale_staged_source_cannot_be_adopted(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder).resolve()
+            run, _, command = self.start_interrupted_run(root)
+            request = run / ".work/sample/macos/request.json"
+            contents = read_json(request)
+            contents["source_record"]["fingerprint"] = "changed"
+            write_json(request, contents)
+            result = subprocess.run(command, capture_output=True, text=True, timeout=30, check=False)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual((root / "driver-attempts").read_text(), "2")
+            attempt = read_json(run / "manifest.json")["attempts"][0]
+            self.assertIn("锁定计划不一致", attempt["recovery_error"])
+
+    def test_malformed_input_map_is_recorded_and_capture_can_retry(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder).resolve()
+            run, _, command = self.start_interrupted_run(root)
+            request = run / ".work/sample/macos/request.json"
+            write_json(request, read_json(request) | {"input_files": []})
+            result = subprocess.run(command, capture_output=True, text=True, timeout=30, check=False)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual((root / "driver-attempts").read_text(), "2")
+            attempt = read_json(run / "manifest.json")["attempts"][0]
+            self.assertIn("外部输入副本", attempt["recovery_error"])
+
+    def test_explicit_cleanup_removes_checkout_and_keeps_resumable_receipt(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder).resolve()
+            run, _, command = self.start_interrupted_run(root)
+            clean = subprocess.run(["cleanup" if arg == "resume" else arg for arg in command],
+                                   capture_output=True, text=True, timeout=30, check=False)
+            self.assertEqual(clean.returncode, 0, clean.stderr)
+            self.assertFalse((run / ".work/sample/source").exists())
+            self.assertTrue((run / ".work/sample/macos/evidence/sample-macos.json").is_file())
+            self.assertTrue((run / ".work/sample/macos/images/sample/macos/form/main.png").is_file())
+            result = subprocess.run(command, capture_output=True, text=True, timeout=30, check=False)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual((root / "driver-attempts").read_text(), "1")
+            self.assertFalse((run / ".work").exists())

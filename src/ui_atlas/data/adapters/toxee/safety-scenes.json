@@ -1,0 +1,112 @@
+[
+  {
+    "scene": "toxee-account-safety",
+    "platform": "ios",
+    "title": "本机注销确认",
+    "theme": "light",
+    "frame": "inline-error",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "设置 → 账号管理 → 注销账号 → 输入错误确认词",
+    "historical_frame": "toxee-account-safety-phone-inline-error",
+    "phase": "seeded",
+    "route": [
+      {
+        "root": "settings"
+      },
+      {
+        "tap": "settings_mobile_account_management_section"
+      },
+      {
+        "tap_at": "settings_delete_account_button"
+      },
+      {
+        "enter": [
+          "settings_delete_account_confirm_input",
+          "ATLAS-INVALID"
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "AlertDialog"
+      },
+      {
+        "text": "注销账号"
+      },
+      {
+        "text": "输入的单词不正确"
+      },
+      {
+        "value_key": "settings_delete_account_confirm_input",
+        "equals": "ATLAS-INVALID"
+      },
+      {
+        "disabled_key": "settings_delete_account_confirm_button"
+      }
+    ],
+    "caption": "确认词无效，注销按钮仍禁用。",
+    "screen_text": [
+      "输入的单词不正确",
+      "ATLAS-INVALID"
+    ]
+  },
+  {
+    "scene": "toxee-account-safety",
+    "platform": "macos",
+    "title": "本机注销确认",
+    "theme": "light",
+    "frame": "inline-error",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "设置 → 账号管理 → 注销账号 → 输入错误确认词",
+    "historical_frame": "toxee-account-safety-desktop-inline-error",
+    "phase": "seeded",
+    "route": [
+      {
+        "root": "settings"
+      },
+      {
+        "tap": "settings_mobile_account_management_section"
+      },
+      {
+        "tap_at": "settings_delete_account_button"
+      },
+      {
+        "enter": [
+          "settings_delete_account_confirm_input",
+          "ATLAS-INVALID"
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "type": "AlertDialog"
+      },
+      {
+        "text": "注销账号"
+      },
+      {
+        "text": "输入的单词不正确"
+      },
+      {
+        "value_key": "settings_delete_account_confirm_input",
+        "equals": "ATLAS-INVALID"
+      },
+      {
+        "disabled_key": "settings_delete_account_confirm_button"
+      }
+    ],
+    "caption": "确认词无效，注销按钮仍禁用。",
+    "screen_text": [
+      "输入的单词不正确",
+      "ATLAS-INVALID"
+    ]
+  }
+]

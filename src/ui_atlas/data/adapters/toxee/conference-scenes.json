@@ -1,0 +1,102 @@
+[
+  {
+    "scene": "toxee-conference",
+    "platform": "ios",
+    "title": "群语音会议",
+    "frame": "main",
+    "theme": "light",
+    "required": true,
+    "layer": "flutter-content",
+    "historical_frame": "main",
+    "phase": "conference",
+    "entry": "本地原生 FFI 种子 → 创建隔离语音会议群 → 聊天 → 会议群顶栏加入 → 实际点击产品会议页蓝色「重试」 → 同一页面显示「已启用会议语音」及「暂未收到远端音频」",
+    "expected": [
+      "conference-enabled-no-remote"
+    ],
+    "caption": "受控桥为已启用，产品会议页提示暂未收到远端音频。实际麦克风和对端投递未验证。"
+  },
+  {
+    "scene": "toxee-conference",
+    "platform": "ios",
+    "title": "群语音会议",
+    "frame": "join-failed",
+    "theme": "light",
+    "required": true,
+    "layer": "flutter-content",
+    "historical_frame": "toxee-conference-phone-join-failed",
+    "phase": "conference",
+    "entry": "本地原生 FFI 种子 → 创建隔离语音会议群 → 聊天 → 会议群顶栏加入",
+    "expected": [
+      "conference-join-refused"
+    ],
+    "next_action": "retry-conference-join",
+    "caption": "受控桥拒绝入会，正式会议界面显示失败和重试。实际重试在同一会议页进入启用状态。",
+    "next_action_evidence": "main"
+  },
+  {
+    "scene": "toxee-conference",
+    "platform": "ios",
+    "title": "群语音会议",
+    "frame": "diagnostics",
+    "theme": "light",
+    "required": true,
+    "layer": "flutter-content",
+    "historical_frame": "toxee-conference-phone-diagnostics",
+    "phase": "conference",
+    "entry": "本地原生 FFI 种子 → 创建隔离语音会议群 → 聊天 → 会议群顶栏加入 → 通话信息 → 展开音频诊断",
+    "expected": [
+      "conference-audio-diagnostics-zero"
+    ],
+    "caption": "展开音频诊断，显示已接收 0 帧。会话用受控桥自成。"
+  },
+  {
+    "scene": "toxee-conference",
+    "platform": "macos",
+    "title": "群语音会议",
+    "frame": "main",
+    "theme": "light",
+    "required": true,
+    "layer": "flutter-content",
+    "historical_frame": "main",
+    "phase": "conference",
+    "entry": "本地原生 FFI 种子 → 创建隔离语音会议群 → 聊天 → 会议群顶栏加入 → 实际点击产品会议页蓝色「重试」 → 同一页面显示「已启用会议语音」及「暂未收到远端音频」",
+    "expected": [
+      "conference-enabled-no-remote"
+    ],
+    "caption": "受控桥为已启用，产品会议页提示暂未收到远端音频。实际麦克风和对端投递未验证。"
+  },
+  {
+    "scene": "toxee-conference",
+    "platform": "macos",
+    "title": "群语音会议",
+    "frame": "join-failed",
+    "theme": "light",
+    "required": true,
+    "layer": "flutter-content",
+    "historical_frame": "toxee-conference-desktop-join-failed",
+    "phase": "conference",
+    "entry": "本地原生 FFI 种子 → 创建隔离语音会议群 → 聊天 → 会议群顶栏加入",
+    "expected": [
+      "conference-join-refused"
+    ],
+    "next_action": "retry-conference-join",
+    "caption": "受控桥拒绝入会，正式会议界面显示失败和重试。实际重试在同一会议页进入启用状态。",
+    "next_action_evidence": "main"
+  },
+  {
+    "scene": "toxee-conference",
+    "platform": "macos",
+    "title": "群语音会议",
+    "frame": "diagnostics",
+    "theme": "light",
+    "required": true,
+    "layer": "flutter-content",
+    "historical_frame": "toxee-conference-desktop-diagnostics",
+    "phase": "conference",
+    "entry": "本地原生 FFI 种子 → 创建隔离语音会议群 → 聊天 → 会议群顶栏加入 → 通话信息 → 展开音频诊断",
+    "expected": [
+      "conference-audio-diagnostics-zero"
+    ],
+    "caption": "展开音频诊断，显示已接收 0 帧。会话用受控桥自成。"
+  }
+]

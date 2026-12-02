@@ -1,0 +1,126 @@
+[
+  {
+    "scene": "morse-guided-three",
+    "platform": "ios",
+    "title": "三字符带练 · 结果",
+    "theme": "light",
+    "frame": "practice-result",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "practice-result-visible",
+      "practice-saved",
+      "lesson-unchanged"
+    ],
+    "entry": "学习 → 辅助带练 → 3 字符短组 → 完成每轮",
+    "next_action": "return-to-learn"
+  },
+  {
+    "scene": "morse-challenge-round",
+    "platform": "ios",
+    "title": "独立挑战 · 一轮对照",
+    "theme": "light",
+    "frame": "answer",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "round-result-visible",
+      "submitted-copy-verified"
+    ],
+    "entry": "学习 → 继续课程 → 听完第一组 → 提交含错误的答案"
+  },
+  {
+    "scene": "morse-challenge-not-passed",
+    "platform": "ios",
+    "title": "独立挑战未达标",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "challenge-result-visible",
+      "challenge-rule-visible",
+      "threshold-verified",
+      "challenge-not-passed",
+      "lesson-unchanged"
+    ],
+    "entry": "学习 → 继续课程 → 完成作答 → 小结"
+  },
+  {
+    "scene": "morse-challenge-not-passed",
+    "platform": "ios",
+    "title": "独立挑战未达标",
+    "theme": "light",
+    "frame": "next-actions",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "retry-visible",
+      "retry-started-new-challenge"
+    ],
+    "entry": "学习 → 继续课程 → 小结 → 向下查看后续操作",
+    "next_action": "retry-challenge"
+  },
+  {
+    "scene": "morse-guided-three",
+    "platform": "macos",
+    "title": "三字符带练 · 结果",
+    "theme": "light",
+    "frame": "practice-result",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "practice-result-visible",
+      "practice-saved",
+      "lesson-unchanged"
+    ],
+    "entry": "学习 → 辅助带练 → 3 字符短组 → 完成每轮",
+    "next_action": "return-to-learn"
+  },
+  {
+    "scene": "morse-challenge-round",
+    "platform": "macos",
+    "title": "独立挑战 · 一轮对照",
+    "theme": "light",
+    "frame": "answer",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "round-result-visible",
+      "submitted-copy-verified"
+    ],
+    "entry": "学习 → 继续课程 → 听完第一组 → 提交含错误的答案"
+  },
+  {
+    "scene": "morse-challenge-not-passed",
+    "platform": "macos",
+    "title": "独立挑战未达标",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "challenge-result-visible",
+      "challenge-rule-visible",
+      "threshold-verified",
+      "challenge-not-passed",
+      "lesson-unchanged"
+    ],
+    "entry": "学习 → 继续课程 → 完成作答 → 小结"
+  },
+  {
+    "scene": "morse-challenge-not-passed",
+    "platform": "macos",
+    "title": "独立挑战未达标",
+    "theme": "light",
+    "frame": "next-actions",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "retry-visible",
+      "retry-started-new-challenge"
+    ],
+    "entry": "学习 → 继续课程 → 小结 → 向下查看后续操作",
+    "next_action": "retry-challenge"
+  }
+]

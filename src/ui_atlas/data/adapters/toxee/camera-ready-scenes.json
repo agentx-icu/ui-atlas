@@ -1,0 +1,17 @@
+[
+  {
+    "scene": "toxee-contact-scan",
+    "platform": "ios",
+    "title": "扫码取景与地址回填",
+    "label": "相机就绪 · 测试摄像帧",
+    "theme": "light",
+    "frame": "camera-ready",
+    "required": true,
+    "layer": "flutter-content",
+    "phase": "camera-ready",
+    "expected": ["scanner-viewfinder-visible", "manual-entry-visible", "synthetic-valid-address-returned"],
+    "next_action": "return-detected-address",
+    "entry": "联系人 → 添加联系人 → 扫描二维码 → 核对取景与手输入口 → 模拟识别并回填表单",
+    "historical_frame": "toxee-contact-scan-phone-camera-ready"
+  }
+]

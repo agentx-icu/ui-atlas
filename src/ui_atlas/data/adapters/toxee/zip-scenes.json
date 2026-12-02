@@ -1,0 +1,258 @@
+[
+  {
+    "app": "toxee",
+    "scene": "toxee-import-identity",
+    "platform": "ios",
+    "title": "解锁 ZIP 备份",
+    "entry": "登录页 → 导入账号 → 选择旧版加密 ZIP → 解锁 ZIP 备份",
+    "frame": "main",
+    "theme": "light",
+    "locale": "zh-Hans",
+    "phase": "zip",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "archive-password-prompt",
+      "empty-password-disabled"
+    ],
+    "historical_frame": "main"
+  },
+  {
+    "app": "toxee",
+    "scene": "toxee-import-identity",
+    "platform": "ios",
+    "title": "ZIP 导出密码错误",
+    "entry": "登录 → 导入账号 → 选择加密 ZIP → 输入错误的导出密码",
+    "frame": "wrong-password",
+    "theme": "light",
+    "locale": "zh-Hans",
+    "phase": "zip",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "wrong-archive-password-rejected",
+      "retry-visible",
+      "no-account-written"
+    ],
+    "historical_frame": "toxee-import-identity-phone-wrong-password"
+  },
+  {
+    "app": "toxee",
+    "scene": "toxee-import-identity",
+    "platform": "ios",
+    "title": "同一 ZIP 的密码重试",
+    "entry": "欢迎 → 导入账号 → 选加密 ZIP → 输入错误导出密码 → 错误提示中点「重试」",
+    "frame": "password-retry",
+    "theme": "light",
+    "locale": "zh-Hans",
+    "phase": "zip",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "archive-password-retried",
+      "empty-password-disabled"
+    ],
+    "historical_frame": "toxee-import-identity-phone-password-retry"
+  },
+  {
+    "app": "toxee",
+    "scene": "toxee-import-legacy-password",
+    "platform": "ios",
+    "title": "旧版 ZIP 的原账号密码",
+    "entry": "登录页 → 导入账号 → 解锁外层 ZIP → 输入旧身份密码",
+    "frame": "main",
+    "theme": "light",
+    "locale": "zh-Hans",
+    "phase": "zip",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "archive-unlocked",
+      "legacy-profile-password-prompt"
+    ],
+    "historical_frame": "main"
+  },
+  {
+    "app": "toxee",
+    "scene": "toxee-import-review",
+    "platform": "ios",
+    "title": "核对待导入的完整备份身份",
+    "entry": "登录 → 导入账号 → 验证 ZIP 密码 → 核对待导入身份",
+    "frame": "main",
+    "theme": "light",
+    "locale": "zh-Hans",
+    "phase": "zip",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "full-backup-decrypted",
+      "import-review-visible",
+      "no-account-written"
+    ],
+    "historical_frame": "main"
+  },
+  {
+    "app": "toxee",
+    "scene": "toxee-import-complete",
+    "platform": "ios",
+    "title": "完整 ZIP 已导入",
+    "entry": "登录 → 导入账号 → 核对 ZIP → 确认导入",
+    "frame": "main",
+    "theme": "light",
+    "locale": "zh-Hans",
+    "phase": "zip",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "zip-import-complete",
+      "matching-account-written"
+    ],
+    "historical_frame": "main"
+  },
+  {
+    "app": "toxee",
+    "scene": "toxee-import-conflict",
+    "platform": "ios",
+    "title": "导入已停止 · 身份已存在",
+    "entry": "登录页 → 重复导入同一 ZIP → 识别已保存账号",
+    "frame": "main",
+    "theme": "light",
+    "locale": "zh-Hans",
+    "phase": "zip",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "duplicate-identity-rejected",
+      "saved-account-list-unchanged"
+    ],
+    "historical_frame": "main"
+  },
+  {
+    "app": "toxee",
+    "scene": "toxee-import-identity",
+    "platform": "macos",
+    "title": "解锁 ZIP 备份",
+    "entry": "登录页 → 导入账号 → 选择旧版加密 ZIP → 解锁 ZIP 备份",
+    "frame": "main",
+    "theme": "light",
+    "locale": "zh-Hans",
+    "phase": "zip",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "archive-password-prompt",
+      "empty-password-disabled"
+    ],
+    "historical_frame": "main"
+  },
+  {
+    "app": "toxee",
+    "scene": "toxee-import-identity",
+    "platform": "macos",
+    "title": "ZIP 导出密码错误",
+    "entry": "登录 → 导入账号 → 选择加密 ZIP → 输入错误的导出密码",
+    "frame": "wrong-password",
+    "theme": "light",
+    "locale": "zh-Hans",
+    "phase": "zip",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "wrong-archive-password-rejected",
+      "retry-visible",
+      "no-account-written"
+    ],
+    "historical_frame": "toxee-import-identity-desktop-wrong-password"
+  },
+  {
+    "app": "toxee",
+    "scene": "toxee-import-identity",
+    "platform": "macos",
+    "title": "同一 ZIP 的密码重试",
+    "entry": "欢迎 → 导入账号 → 选加密 ZIP → 输入错误导出密码 → 错误提示中点「重试」",
+    "frame": "password-retry",
+    "theme": "light",
+    "locale": "zh-Hans",
+    "phase": "zip",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "archive-password-retried",
+      "empty-password-disabled"
+    ],
+    "historical_frame": "toxee-import-identity-desktop-password-retry"
+  },
+  {
+    "app": "toxee",
+    "scene": "toxee-import-legacy-password",
+    "platform": "macos",
+    "title": "旧版 ZIP 的原账号密码",
+    "entry": "登录页 → 导入账号 → 解锁外层 ZIP → 输入旧身份密码",
+    "frame": "main",
+    "theme": "light",
+    "locale": "zh-Hans",
+    "phase": "zip",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "archive-unlocked",
+      "legacy-profile-password-prompt"
+    ],
+    "historical_frame": "main"
+  },
+  {
+    "app": "toxee",
+    "scene": "toxee-import-review",
+    "platform": "macos",
+    "title": "核对待导入的完整备份身份",
+    "entry": "登录 → 导入账号 → 验证 ZIP 密码 → 核对待导入身份",
+    "frame": "main",
+    "theme": "light",
+    "locale": "zh-Hans",
+    "phase": "zip",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "full-backup-decrypted",
+      "import-review-visible",
+      "no-account-written"
+    ],
+    "historical_frame": "main"
+  },
+  {
+    "app": "toxee",
+    "scene": "toxee-import-complete",
+    "platform": "macos",
+    "title": "完整 ZIP 已导入",
+    "entry": "登录 → 导入账号 → 核对 ZIP → 确认导入",
+    "frame": "main",
+    "theme": "light",
+    "locale": "zh-Hans",
+    "phase": "zip",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "zip-import-complete",
+      "matching-account-written"
+    ],
+    "historical_frame": "main"
+  },
+  {
+    "app": "toxee",
+    "scene": "toxee-import-conflict",
+    "platform": "macos",
+    "title": "导入已停止 · 身份已存在",
+    "entry": "登录页 → 重复导入同一 ZIP → 识别已保存账号",
+    "frame": "main",
+    "theme": "light",
+    "locale": "zh-Hans",
+    "phase": "zip",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "duplicate-identity-rejected",
+      "saved-account-list-unchanged"
+    ],
+    "historical_frame": "main"
+  }
+]

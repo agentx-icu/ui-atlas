@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ui-atlas"
+version = "0.1.1"
+description = "Local real-app Flutter screenshot capture and evidence review"
+requires-python = ">=3.11"
+readme = "README.md"
+
+[project.scripts]
+ui-atlas = "ui_atlas.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = false
+
+[tool.setuptools.package-data]
+ui_atlas = ["data/**/*"]
+
+[tool.setuptools.exclude-package-data]
+ui_atlas = ["**/__pycache__/*", "**/*.pyc"]

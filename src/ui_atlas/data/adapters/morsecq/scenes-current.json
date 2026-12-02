@@ -1,0 +1,3332 @@
+[
+  {
+    "scene": "morse-appearance",
+    "title": "外观",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-appearance",
+    "entry": "我 → 外观",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-appearance",
+    "title": "外观",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-appearance",
+    "entry": "我 → 外观",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-appearance-error",
+    "title": "选择深色并应用",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-appearance-error",
+    "entry": "我 → 外观 → 选择深色并应用",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-appearance-error",
+    "title": "选择深色并应用",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-appearance-error",
+    "entry": "我 → 外观 → 选择深色并应用",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-challenge-not-passed",
+    "title": "独立挑战未达标",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "89-5-boundary",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "学习 → 当前课次 → 开始独立挑战 → 听完并完成每轮 → 小结（200 字符）",
+    "expected": [
+      "challenge-result-visible",
+      "threshold-boundary-verified",
+      "challenge-not-passed"
+    ],
+    "capture": "boundary",
+    "historical_frame": "morse-challenge-not-passed-phone-89-5-boundary",
+    "label": "在 90% 通过门槛下的 89.5%"
+  },
+  {
+    "scene": "morse-challenge-not-passed",
+    "platform": "ios",
+    "title": "独立挑战未达标",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "challenge-result-visible",
+      "challenge-rule-visible",
+      "threshold-verified",
+      "challenge-not-passed",
+      "lesson-unchanged"
+    ],
+    "entry": "学习 → 继续课程 → 完成作答 → 小结",
+    "capture": "main",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "morse-challenge-not-passed",
+    "platform": "ios",
+    "title": "独立挑战未达标",
+    "theme": "light",
+    "frame": "next-actions",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "retry-visible",
+      "retry-started-new-challenge"
+    ],
+    "entry": "学习 → 继续课程 → 小结 → 向下查看后续操作",
+    "next_action": "retry-challenge",
+    "historical_frame": "morse-challenge-not-passed-phone-u-confusion",
+    "label": "独立挑战未达标"
+  },
+  {
+    "scene": "morse-challenge-not-passed",
+    "title": "独立挑战未达标",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "89-5-boundary",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "学习 → 当前课次 → 开始独立挑战 → 听完并完成每轮 → 小结（200 字符）",
+    "expected": [
+      "challenge-result-visible",
+      "threshold-boundary-verified",
+      "challenge-not-passed"
+    ],
+    "capture": "boundary",
+    "historical_frame": "morse-challenge-not-passed-desktop-89-5-boundary",
+    "label": "在 90% 通过门槛下的 89.5%"
+  },
+  {
+    "scene": "morse-challenge-not-passed",
+    "platform": "macos",
+    "title": "独立挑战未达标",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "challenge-result-visible",
+      "challenge-rule-visible",
+      "threshold-verified",
+      "challenge-not-passed",
+      "lesson-unchanged"
+    ],
+    "entry": "学习 → 继续课程 → 完成作答 → 小结",
+    "capture": "main",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "morse-challenge-not-passed",
+    "platform": "macos",
+    "title": "独立挑战未达标",
+    "theme": "light",
+    "frame": "next-actions",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "retry-visible",
+      "retry-started-new-challenge"
+    ],
+    "entry": "学习 → 继续课程 → 小结 → 向下查看后续操作",
+    "next_action": "retry-challenge",
+    "historical_frame": "morse-challenge-not-passed-desktop-u-confusion",
+    "label": "独立挑战未达标"
+  },
+  {
+    "scene": "morse-challenge-not-passed-dark",
+    "platform": "ios",
+    "title": "独立挑战未达标 · 深色",
+    "theme": "dark",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "challenge-result-visible",
+      "challenge-rule-visible",
+      "threshold-verified",
+      "challenge-not-passed",
+      "lesson-unchanged"
+    ],
+    "entry": "深色主题 · 学习 → 继续课程 → 完成作答 → 小结",
+    "capture": "main",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "morse-challenge-not-passed-dark",
+    "platform": "macos",
+    "title": "独立挑战未达标 · 深色",
+    "theme": "dark",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "challenge-result-visible",
+      "challenge-rule-visible",
+      "threshold-verified",
+      "challenge-not-passed",
+      "lesson-unchanged"
+    ],
+    "entry": "深色主题 · 学习 → 继续课程 → 完成作答 → 小结",
+    "capture": "main",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "morse-challenge-replay",
+    "title": "等信号播完",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-challenge-replay",
+    "entry": "学习 → 继续课程 → 等信号播完",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-challenge-replay",
+    "title": "等信号播完",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-challenge-replay",
+    "entry": "学习 → 继续课程 → 等信号播完",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-challenge-round",
+    "platform": "ios",
+    "title": "独立挑战 · 单轮对照",
+    "theme": "light",
+    "frame": "answer",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "round-result-visible",
+      "submitted-copy-verified"
+    ],
+    "entry": "学习 → 继续课程 → 听完第一组 → 提交含错误的答案",
+    "capture": "answer",
+    "label": "独立挑战 · 一轮对照"
+  },
+  {
+    "scene": "morse-challenge-round",
+    "title": "独立挑战 · 单轮对照",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "学习 → 继续课程 → 完成播放 → 跳过本轮",
+    "expected": [
+      "round-skip-verified"
+    ],
+    "capture": "morse-challenge-round",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "morse-challenge-round",
+    "platform": "macos",
+    "title": "独立挑战 · 单轮对照",
+    "theme": "light",
+    "frame": "answer",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "round-result-visible",
+      "submitted-copy-verified"
+    ],
+    "entry": "学习 → 继续课程 → 听完第一组 → 提交含错误的答案",
+    "capture": "answer",
+    "label": "独立挑战 · 一轮对照"
+  },
+  {
+    "scene": "morse-challenge-round",
+    "title": "独立挑战 · 单轮对照",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "学习 → 继续课程 → 完成播放 → 跳过本轮",
+    "expected": [
+      "round-skip-verified"
+    ],
+    "capture": "morse-challenge-round",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "morse-clear-data",
+    "title": "清除学习数据",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-clear-data",
+    "entry": "我 → 清除学习数据",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-clear-data",
+    "title": "清除学习数据",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-clear-data",
+    "entry": "我 → 清除学习数据",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-clear-data-error",
+    "title": "确认",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-clear-data-error",
+    "entry": "我 → 清除学习数据 → 确认",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-clear-data-error",
+    "title": "确认",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-clear-data-error",
+    "entry": "我 → 清除学习数据 → 确认",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-comprehension",
+    "title": "通联信息",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-comprehension",
+    "entry": "学习 → 整词整句听懂 → 通联信息",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-comprehension",
+    "title": "通联信息",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-comprehension",
+    "entry": "学习 → 整词整句听懂 → 通联信息",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-comprehension-answer",
+    "title": "完成播放",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-comprehension-answer",
+    "entry": "学习 → 整词整句听懂 → 通联信息 → 完成播放",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-comprehension-answer",
+    "title": "完成播放",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "partial",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "学习 → 整词整句听懂 → 通联信息 → 填写一项后核对",
+    "expected": [
+      "partial-copy-graded",
+      "three-fields-unanswered"
+    ],
+    "capture": "morse-comprehension-answer-partial",
+    "historical_frame": "morse-comprehension-answer-phone-partial",
+    "label": "部分作答的逐项结果"
+  },
+  {
+    "scene": "morse-comprehension-answer",
+    "title": "完成播放",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-comprehension-answer",
+    "entry": "学习 → 整词整句听懂 → 通联信息 → 完成播放",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-comprehension-answer",
+    "title": "完成播放",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "partial",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "学习 → 整词整句听懂 → 通联信息 → 填写一项后核对",
+    "expected": [
+      "partial-copy-graded",
+      "three-fields-unanswered"
+    ],
+    "capture": "morse-comprehension-answer-partial",
+    "historical_frame": "morse-comprehension-answer-desktop-partial",
+    "label": "部分作答的逐项结果"
+  },
+  {
+    "scene": "morse-comprehension-words",
+    "title": "整词，10 WPM",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-comprehension-words",
+    "entry": "学习 → 整词整句听懂 → 整词，10 WPM",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-comprehension-words",
+    "title": "整词，10 WPM",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-comprehension-words",
+    "entry": "学习 → 整词整句听懂 → 整词，10 WPM",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-first-use",
+    "title": "学习；无训练记录",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-first-use",
+    "entry": "应用启动 → 学习；无训练记录",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-first-use",
+    "title": "学习；无训练记录",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-first-use",
+    "entry": "应用启动 → 学习；无训练记录",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-free-keying",
+    "title": "发报练习",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-free-keying",
+    "entry": "学习 → 发报练习",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-free-keying",
+    "title": "发报练习",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-free-keying",
+    "entry": "学习 → 发报练习",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-free-recorded",
+    "title": "小结",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-free-recorded",
+    "entry": "学习 → 听抄练习 → 单字速认 → 完成当前版本的 50 字符练习 → 小结",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "practice-recorded",
+      "lesson-unchanged"
+    ]
+  },
+  {
+    "scene": "morse-free-recorded",
+    "title": "小结",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-free-recorded",
+    "entry": "学习 → 听抄练习 → 单字速认 → 完成当前版本的 50 字符练习 → 小结",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "practice-recorded",
+      "lesson-unchanged"
+    ]
+  },
+  {
+    "scene": "morse-guided-keying",
+    "title": "引导发报",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-guided-keying",
+    "entry": "学习 → 更多练习 → 引导发报",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-guided-keying",
+    "title": "引导发报",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-guided-keying",
+    "entry": "学习 → 更多练习 → 引导发报",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-guided-three",
+    "title": "三字符辅助带练",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-guided-three",
+    "entry": "学习 → 听抄练习 → 3 字符辅助带练",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-guided-three",
+    "platform": "ios",
+    "title": "三字符辅助带练",
+    "theme": "light",
+    "frame": "practice-result",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "practice-result-visible",
+      "practice-saved",
+      "lesson-unchanged"
+    ],
+    "entry": "学习 → 辅助带练 → 3 字符短组 → 完成每轮",
+    "next_action": "return-to-learn",
+    "label": "三字符带练 · 结果"
+  },
+  {
+    "scene": "morse-guided-three",
+    "title": "三字符辅助带练",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-guided-three",
+    "entry": "学习 → 听抄练习 → 3 字符辅助带练",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-guided-three",
+    "platform": "macos",
+    "title": "三字符辅助带练",
+    "theme": "light",
+    "frame": "practice-result",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "practice-result-visible",
+      "practice-saved",
+      "lesson-unchanged"
+    ],
+    "entry": "学习 → 辅助带练 → 3 字符短组 → 完成每轮",
+    "next_action": "return-to-learn",
+    "label": "三字符带练 · 结果"
+  },
+  {
+    "scene": "morse-input-challenge",
+    "title": "正在播放第 4 课信号",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-input-challenge",
+    "entry": "学习 → 继续课程 → 正在播放第 4 课信号",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-input-challenge",
+    "title": "正在播放第 4 课信号",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-input-challenge",
+    "entry": "学习 → 继续课程 → 正在播放第 4 课信号",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-key-edit",
+    "title": "新建方案",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-key-edit",
+    "entry": "我 → 按键与转接器 → 新建方案",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-key-edit",
+    "title": "新建方案",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-key-edit",
+    "entry": "我 → 按键与转接器 → 新建方案",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-key-setup",
+    "title": "按键与转接器",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-key-setup",
+    "entry": "我 → 按键与转接器",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-key-setup",
+    "title": "按键与转接器",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-key-setup",
+    "entry": "我 → 按键与转接器",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-key-test-active",
+    "title": "测试当前按键方案",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-key-test-active",
+    "entry": "我 → 按键与转接器 → 测试当前按键方案",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-key-test-active",
+    "title": "测试当前按键方案",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-key-test-active",
+    "entry": "我 → 按键与转接器 → 测试当前按键方案",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-key-test-stuck",
+    "title": "按下空格",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-key-test-stuck",
+    "entry": "我 → 按键与转接器 → 测试区 → 按下空格",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-key-test-stuck",
+    "title": "按下空格",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-key-test-stuck",
+    "entry": "我 → 按键与转接器 → 测试区 → 按下空格",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-keying-feedback",
+    "title": "听示范、拍发 K 并完成",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-keying-feedback",
+    "entry": "学习 → 更多练习 → 引导发报 → 听示范、拍发 K 并完成",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-keying-feedback",
+    "title": "听示范、拍发 K 并完成",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-keying-feedback",
+    "entry": "学习 → 更多练习 → 引导发报 → 听示范、拍发 K 并完成",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-language",
+    "title": "语言",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-language",
+    "entry": "我 → 语言",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-language",
+    "title": "语言",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-language",
+    "entry": "我 → 语言",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-learn-core",
+    "title": "学习",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-learn-core",
+    "entry": "启动 → 学习",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-learn-core",
+    "title": "学习",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-learn-core",
+    "entry": "启动 → 学习",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-learning-goals",
+    "title": "学习目标",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-learning-goals",
+    "entry": "学习 → 更多练习 → 学习目标",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-learning-goals",
+    "title": "学习目标",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-learning-goals",
+    "entry": "学习 → 更多练习 → 学习目标",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-legal",
+    "title": "隐私政策",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-legal",
+    "entry": "我 → 隐私与条款 → 隐私政策",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-legal",
+    "title": "隐私政策",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-legal",
+    "entry": "我 → 隐私与条款 → 隐私政策",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-listen",
+    "title": "收听",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-listen",
+    "entry": "参考 → 收听",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-listen",
+    "title": "收听",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-listen",
+    "entry": "参考 → 收听",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-listen-active",
+    "title": "接收测试音频",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-listen-active",
+    "entry": "参考 → 收听 → 开始 → 确认说明 → 接收测试音频",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-listen-active",
+    "title": "接收测试音频",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-listen-active",
+    "entry": "参考 → 收听 → 开始 → 确认说明 → 接收测试音频",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-material-edit",
+    "title": "新建与输入有效原文",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-material-edit",
+    "entry": "学习 → 训练材料 → 新建与输入有效原文",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-material-edit",
+    "title": "新建与输入有效原文",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-material-edit",
+    "entry": "学习 → 训练材料 → 新建与输入有效原文",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-material-export",
+    "title": "导出 WAV",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-material-export",
+    "entry": "学习 → 训练材料 → 已保存材料 → 导出 WAV",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-material-export",
+    "title": "导出 WAV",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-material-export",
+    "entry": "学习 → 训练材料 → 已保存材料 → 导出 WAV",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-material-import",
+    "title": "导入同一素材 ID 的 JSON 素材库",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-material-import",
+    "entry": "学习 → 更多练习 → 训练材料 → 导入同一素材 ID 的 JSON 素材库",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-material-import",
+    "title": "导入同一素材 ID 的 JSON 素材库",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-material-import",
+    "entry": "学习 → 更多练习 → 训练材料 → 导入同一素材 ID 的 JSON 素材库",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-material-invalid",
+    "title": "输入纯汉字",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-material-invalid",
+    "entry": "学习 → 更多练习 → 训练材料 → 新建素材 → 输入纯汉字",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-material-invalid",
+    "title": "输入纯汉字",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-material-invalid",
+    "entry": "学习 → 更多练习 → 训练材料 → 新建素材 → 输入纯汉字",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-materials",
+    "title": "训练材料",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-materials",
+    "entry": "学习 → 更多练习 → 训练材料",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-materials",
+    "title": "训练材料",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-materials",
+    "entry": "学习 → 更多练习 → 训练材料",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-me",
+    "title": "我",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-me",
+    "entry": "我",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-me",
+    "title": "我",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-me",
+    "entry": "我",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-mic-request",
+    "title": "开始",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-mic-request",
+    "entry": "参考 → 收听 → 开始",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-mic-request",
+    "title": "开始",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-mic-request",
+    "entry": "参考 → 收听 → 开始",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-mistakes",
+    "title": "待复习",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-mistakes",
+    "entry": "学习 → 错题本 → 待复习",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-mistakes",
+    "title": "待复习",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-mistakes",
+    "entry": "学习 → 错题本 → 待复习",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-mistakes-empty",
+    "title": "待复习空态",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-mistakes-empty",
+    "entry": "学习 → 错题本 → 待复习空态",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-mistakes-empty",
+    "title": "待复习空态",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-mistakes-empty",
+    "entry": "学习 → 错题本 → 待复习空态",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-onboard-audio",
+    "title": "音频初检",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-onboard-audio",
+    "entry": "首次学习 → 从这里开始 → 音频初检",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-onboard-audio",
+    "title": "音频初检",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-onboard-audio",
+    "entry": "首次学习 → 从这里开始 → 音频初检",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-onboard-challenge",
+    "title": "跳过引导，开始本课挑战",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-onboard-challenge",
+    "entry": "学习首次使用 → 跳过引导，开始本课挑战",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-onboard-challenge",
+    "title": "跳过引导，开始本课挑战",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-onboard-challenge",
+    "entry": "学习首次使用 → 跳过引导，开始本课挑战",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-onboard-demo",
+    "title": "收听示范",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-onboard-demo",
+    "entry": "首次学习 → 第一课 → 点划 → 收听示范",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-onboard-demo",
+    "title": "收听示范",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-onboard-demo",
+    "entry": "首次学习 → 第一课 → 点划 → 收听示范",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-onboard-demo-revealed",
+    "title": "播完 K 和 M",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-onboard-demo-revealed",
+    "entry": "首次学习 → 第一课 → 播完 K 和 M",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-onboard-demo-revealed",
+    "title": "播完 K 和 M",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-onboard-demo-revealed",
+    "entry": "首次学习 → 第一课 → 播完 K 和 M",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-onboard-next",
+    "title": "接下来",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-onboard-next",
+    "entry": "学习首次使用 → 第一课 → 确认反馈并完成六轮听辨 → 接下来",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-onboard-next",
+    "title": "接下来",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-onboard-next",
+    "entry": "学习首次使用 → 第一课 → 确认反馈并完成六轮听辨 → 接下来",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-onboard-no-audio",
+    "title": "没听到",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-onboard-no-audio",
+    "entry": "学习首次使用 → 开始 → 没听到",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-onboard-no-audio",
+    "title": "没听到",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-onboard-no-audio",
+    "entry": "学习首次使用 → 开始 → 没听到",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-onboard-short",
+    "title": "短练习",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-onboard-short",
+    "entry": "学习首次使用 → 第一课 → 接下来 → 短练习",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-onboard-short",
+    "title": "短练习",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-onboard-short",
+    "entry": "学习首次使用 → 第一课 → 接下来 → 短练习",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-onboard-sounds",
+    "title": "听到了",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-onboard-sounds",
+    "entry": "首次学习 → 第一课 → 听到了",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-onboard-sounds",
+    "title": "听到了",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-onboard-sounds",
+    "entry": "首次学习 → 第一课 → 听到了",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-onboard-trial",
+    "title": "第一课第 4 步",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-onboard-trial",
+    "entry": "学习 → 从这里开始 → 第一课第 4 步",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-onboard-trial",
+    "title": "第一课第 4 步",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-onboard-trial",
+    "entry": "学习 → 从这里开始 → 第一课第 4 步",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-onboard-trial-answered",
+    "title": "提交首题",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-onboard-trial-answered",
+    "entry": "学习 → 第一课 → K/M 听辨 → 提交首题",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-onboard-trial-answered",
+    "title": "提交首题",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-onboard-trial-answered",
+    "entry": "学习 → 第一课 → K/M 听辨 → 提交首题",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-placement",
+    "title": "检查水平",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-placement",
+    "entry": "学习首次使用 → 检查水平",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-placement",
+    "title": "检查水平",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-placement",
+    "entry": "学习首次使用 → 检查水平",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-placement-result",
+    "title": "建议起点",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-placement-result",
+    "entry": "学习 → 测试我现在的水平 → 完成首阶段四轮字组 → 停止 → 建议起点",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "tier-one-answers-graded",
+      "placement-not-yet-adopted"
+    ]
+  },
+  {
+    "scene": "morse-placement-result",
+    "title": "建议起点",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-placement-result",
+    "entry": "学习 → 测试我现在的水平 → 完成首阶段四轮字组 → 停止 → 建议起点",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "tier-one-answers-graded",
+      "placement-not-yet-adopted"
+    ]
+  },
+  {
+    "scene": "morse-plan-focus-su",
+    "title": "开始 S/U 专项",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-plan-focus-su",
+    "entry": "学习 → 今日方案 → 开始 S/U 专项",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-plan-focus-su",
+    "title": "开始 S/U 专项",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-plan-focus-su",
+    "entry": "学习 → 今日方案 → 开始 S/U 专项",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-progress-unsaved",
+    "title": "小结",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-progress-unsaved",
+    "entry": "学习 → 当前课次 → 开始独立挑战 → 听完并完成每轮 → 小结",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "real-progress-write-failed",
+      "progress-save-retry-visible"
+    ],
+    "next_action": "retry-progress-save"
+  },
+  {
+    "scene": "morse-progress-unsaved",
+    "title": "小结",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-progress-unsaved",
+    "entry": "学习 → 当前课次 → 开始独立挑战 → 听完并完成每轮 → 小结",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "real-progress-write-failed",
+      "progress-save-retry-visible"
+    ],
+    "next_action": "retry-progress-save"
+  },
+  {
+    "scene": "morse-qso-closing",
+    "title": "告别（文字作答）",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-qso-closing",
+    "entry": "学习 → 模拟通联 → 练习短通联 → 完成信号报告 → 告别（文字作答）",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-qso-closing",
+    "title": "告别（文字作答）",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-qso-closing",
+    "entry": "学习 → 模拟通联 → 练习短通联 → 完成信号报告 → 告别（文字作答）",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-qso-exchange",
+    "title": "选择文字作答",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-qso-exchange",
+    "entry": "学习 → 模拟通联 → 练习短通联 → 确认呼号 → 信号报告 → 选择文字作答",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-qso-exchange",
+    "title": "选择文字作答",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-qso-exchange",
+    "entry": "学习 → 模拟通联 → 练习短通联 → 确认呼号 → 信号报告 → 选择文字作答",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-qso-exchange-missing-ending",
+    "title": "发送未带结束符的信号报告",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-qso-exchange-missing-ending",
+    "entry": "学习 → 模拟通联 → 练习短通联 → 文字作答 → 发送未带结束符的信号报告",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-qso-exchange-missing-ending",
+    "title": "发送未带结束符的信号报告",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-qso-exchange-missing-ending",
+    "entry": "学习 → 模拟通联 → 练习短通联 → 文字作答 → 发送未带结束符的信号报告",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-qso-opening",
+    "title": "短通联 · 确认呼号",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-qso-opening",
+    "entry": "学习 → 模拟通联 → 练习短通联 → 开始 → 完成第一次收听",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "initial-transmission-heard",
+      "qso-transcript-hidden"
+    ]
+  },
+  {
+    "scene": "morse-qso-opening",
+    "title": "短通联 · 确认呼号",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "replayed",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "学习 → 模拟通联 → 练习短通联 → 听完首播 → 重听（辅助）",
+    "expected": [
+      "qso-replay-assistance-verified",
+      "qso-transcript-hidden"
+    ],
+    "capture": "morse-qso-opening-replayed",
+    "historical_frame": "morse-qso-opening-phone-replayed",
+    "label": "重听后本阶段标为辅助"
+  },
+  {
+    "scene": "morse-qso-opening",
+    "title": "短通联 · 确认呼号",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "revealed",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "学习 → 模拟通联 → 练习短通联 → 确认呼号 → 显示文本（辅助）",
+    "expected": [
+      "qso-transcript-revealed",
+      "qso-replay-assistance-verified"
+    ],
+    "capture": "morse-qso-opening-revealed",
+    "historical_frame": "morse-qso-opening-phone-revealed",
+    "label": "主动查看通联报文"
+  },
+  {
+    "scene": "morse-qso-opening",
+    "title": "短通联 · 确认呼号",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-qso-opening",
+    "entry": "学习 → 模拟通联 → 练习短通联 → 开始 → 完成第一次收听",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "initial-transmission-heard",
+      "qso-transcript-hidden"
+    ]
+  },
+  {
+    "scene": "morse-qso-opening",
+    "title": "短通联 · 确认呼号",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "replayed",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "学习 → 模拟通联 → 练习短通联 → 听完首播 → 重听（辅助）",
+    "expected": [
+      "qso-replay-assistance-verified",
+      "qso-transcript-hidden"
+    ],
+    "capture": "morse-qso-opening-replayed",
+    "historical_frame": "morse-qso-opening-desktop-replayed",
+    "label": "重听后本阶段标为辅助"
+  },
+  {
+    "scene": "morse-qso-opening",
+    "title": "短通联 · 确认呼号",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "revealed",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "学习 → 模拟通联 → 练习短通联 → 确认呼号 → 显示文本（辅助）",
+    "expected": [
+      "qso-transcript-revealed",
+      "qso-replay-assistance-verified"
+    ],
+    "capture": "morse-qso-opening-revealed",
+    "historical_frame": "morse-qso-opening-desktop-revealed",
+    "label": "主动查看通联报文"
+  },
+  {
+    "scene": "morse-qso-protocol",
+    "title": "通联规程",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-qso-protocol",
+    "entry": "学习 → 模拟通联 → 练习短通联 → 通联规程",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-qso-protocol",
+    "title": "通联规程",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-qso-protocol",
+    "entry": "学习 → 模拟通联 → 练习短通联 → 通联规程",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-qso-setup",
+    "title": "练习短通联",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-qso-setup",
+    "entry": "学习 → 模拟通联 → 练习短通联",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-qso-setup",
+    "title": "练习短通联",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "protocol-notes",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "学习 → 模拟通联 → 练习短通联 → 向下查看说明",
+    "expected": [
+      "qso-setup-notes-visible"
+    ],
+    "capture": "morse-qso-setup-protocol-notes",
+    "historical_frame": "morse-qso-setup-phone-protocol-notes",
+    "label": "配置页的报文规程说明"
+  },
+  {
+    "scene": "morse-qso-setup",
+    "title": "练习短通联",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-qso-setup",
+    "entry": "学习 → 模拟通联 → 练习短通联",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-qso-setup",
+    "title": "练习短通联",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "protocol-notes",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "学习 → 模拟通联 → 练习短通联 → 向下查看说明",
+    "expected": [
+      "qso-setup-notes-visible"
+    ],
+    "capture": "morse-qso-setup-protocol-notes",
+    "historical_frame": "morse-qso-setup-desktop-protocol-notes",
+    "label": "配置页的报文规程说明"
+  },
+  {
+    "scene": "morse-qso-summary",
+    "title": "小结",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-qso-summary",
+    "entry": "学习 → 模拟通联 → 练习短通联 → 首轮重听 → 文字完成短通联 → 小结",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-qso-summary",
+    "title": "小结",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-qso-summary",
+    "entry": "学习 → 模拟通联 → 练习短通联 → 首轮重听 → 文字完成短通联 → 小结",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-radio-tools",
+    "title": "无线电工具",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-radio-tools",
+    "entry": "参考 → 无线电工具",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-radio-tools",
+    "title": "无线电工具",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-radio-tools",
+    "entry": "参考 → 无线电工具",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-receive-picker",
+    "title": "听抄练习",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-receive-picker",
+    "entry": "学习 → 听抄练习",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-receive-picker",
+    "title": "听抄练习",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-receive-picker",
+    "entry": "学习 → 听抄练习",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-recording-library",
+    "title": "已保存的片段",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "delete",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "参考 → 收听 → 录音工作台 → 已保存的片段 → 删除",
+    "expected": [
+      "delete-copy-scope-visible"
+    ],
+    "capture": "morse-recording-library-delete",
+    "historical_frame": "morse-recording-library-phone-delete",
+    "label": "确认删除唯一片段"
+  },
+  {
+    "scene": "morse-recording-library",
+    "title": "已保存的片段",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-recording-library",
+    "entry": "参考 → 收听 → 录音工作台 → 已保存的片段",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-recording-library",
+    "title": "已保存的片段",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "delete",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "参考 → 收听 → 录音工作台 → 已保存的片段 → 删除",
+    "expected": [
+      "delete-copy-scope-visible"
+    ],
+    "capture": "morse-recording-library-delete",
+    "historical_frame": "morse-recording-library-desktop-delete",
+    "label": "确认删除唯一片段"
+  },
+  {
+    "scene": "morse-recording-library",
+    "title": "已保存的片段",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-recording-library",
+    "entry": "参考 → 收听 → 录音工作台 → 已保存的片段",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-recording-library-bad-relink",
+    "title": "选择无效 WAV",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-recording-library-bad-relink",
+    "entry": "参考 → 收听 → 录音工作台 → 已保存的片段 → 早间练习 → 重新关联 → 选择无效 WAV",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-recording-library-bad-relink",
+    "title": "选择无效 WAV",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-recording-library-bad-relink",
+    "entry": "参考 → 收听 → 录音工作台 → 已保存的片段 → 早间练习 → 重新关联 → 选择无效 WAV",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-recording-library-empty",
+    "title": "片段库",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-recording-library-empty",
+    "entry": "参考 → 收听 → 录音工作台 → 片段库",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-recording-library-empty",
+    "title": "片段库",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-recording-library-empty",
+    "entry": "参考 → 收听 → 录音工作台 → 片段库",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-recording-library-missing",
+    "title": "已保存片段 · WAV 缺失",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-recording-library-missing",
+    "entry": "参考 → 收听 → 录音工作台 → 已保存的片段",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "two-linked-clips-missing"
+    ]
+  },
+  {
+    "scene": "morse-recording-library-missing",
+    "title": "已保存片段 · WAV 缺失",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "resaved",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "参考 → 收听 → 录音工作台 → 已保存的片段 → 打开片段 → 保存为复听笔记 → 回片段库",
+    "expected": [
+      "saved-copy-shares-original-wav",
+      "shared-original-filename-visible"
+    ],
+    "capture": "morse-recording-library-missing-resaved",
+    "historical_frame": "morse-recording-library-missing-phone-resaved",
+    "label": "另存片段后保留原 WAV 名称"
+  },
+  {
+    "scene": "morse-recording-library-missing",
+    "title": "已保存片段 · WAV 缺失",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "shared-restored",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "参考 → 收听 → 录音工作台 → 已保存的片段 → 早间练习 → 重新关联 → 选择 32 秒 WAV",
+    "expected": [
+      "shared-wav-restored",
+      "two-linked-clips-openable"
+    ],
+    "capture": "morse-recording-library-missing-shared-restored",
+    "historical_frame": "morse-recording-library-missing-phone-shared-restored",
+    "label": "足够长度的 WAV 恢复两个片段",
+    "next_action": "open-both-restored-clips"
+  },
+  {
+    "scene": "morse-recording-library-missing",
+    "title": "已保存片段 · WAV 缺失",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "short-wav",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "参考 → 收听 → 录音工作台 → 已保存的片段 → 早间练习 → 重新关联 → 选择 20 秒 WAV",
+    "expected": [
+      "short-wav-rejected",
+      "two-linked-clips-missing"
+    ],
+    "capture": "morse-recording-library-missing-short-wav",
+    "historical_frame": "morse-recording-library-missing-phone-short-wav",
+    "label": "20 秒 WAV 无法恢复共用录音"
+  },
+  {
+    "scene": "morse-recording-library-missing",
+    "title": "已保存片段 · WAV 缺失",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-recording-library-missing",
+    "entry": "参考 → 收听 → 录音工作台 → 已保存的片段",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "two-linked-clips-missing"
+    ]
+  },
+  {
+    "scene": "morse-recording-library-missing",
+    "title": "已保存片段 · WAV 缺失",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "resaved",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "参考 → 收听 → 录音工作台 → 已保存的片段 → 打开片段 → 保存为复听笔记 → 回片段库",
+    "expected": [
+      "saved-copy-shares-original-wav",
+      "shared-original-filename-visible"
+    ],
+    "capture": "morse-recording-library-missing-resaved",
+    "historical_frame": "morse-recording-library-missing-desktop-resaved",
+    "label": "另存片段后保留原 WAV 名称"
+  },
+  {
+    "scene": "morse-recording-library-missing",
+    "title": "已保存片段 · WAV 缺失",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "shared-restored",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "参考 → 收听 → 录音工作台 → 已保存的片段 → 早间练习 → 重新关联 → 选择 32 秒 WAV",
+    "expected": [
+      "shared-wav-restored",
+      "two-linked-clips-openable"
+    ],
+    "capture": "morse-recording-library-missing-shared-restored",
+    "historical_frame": "morse-recording-library-missing-desktop-shared-restored",
+    "label": "足够长度的 WAV 恢复两个片段",
+    "next_action": "open-both-restored-clips"
+  },
+  {
+    "scene": "morse-recording-library-missing",
+    "title": "已保存片段 · WAV 缺失",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "short-wav",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "参考 → 收听 → 录音工作台 → 已保存的片段 → 早间练习 → 重新关联 → 选择 20 秒 WAV",
+    "expected": [
+      "short-wav-rejected",
+      "two-linked-clips-missing"
+    ],
+    "capture": "morse-recording-library-missing-short-wav",
+    "historical_frame": "morse-recording-library-missing-desktop-short-wav",
+    "label": "20 秒 WAV 无法恢复共用录音"
+  },
+  {
+    "scene": "morse-reference",
+    "title": "莫尔斯电码手册",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-reference",
+    "entry": "参考 → 莫尔斯电码手册",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-reference",
+    "title": "莫尔斯电码手册",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-reference",
+    "entry": "参考 → 莫尔斯电码手册",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-reference-playback",
+    "title": "启用 Farnsworth",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-reference-playback",
+    "entry": "参考 → 播放设置 → 启用 Farnsworth",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-reference-playback",
+    "title": "启用 Farnsworth",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-reference-playback",
+    "entry": "参考 → 播放设置 → 启用 Farnsworth",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-review-due",
+    "title": "查看真实到期字符",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-review-due",
+    "entry": "学习 → 复习到期字符 → 查看真实到期字符",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-review-due",
+    "title": "查看真实到期字符",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-review-due",
+    "entry": "学习 → 复习到期字符 → 查看真实到期字符",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-review-empty",
+    "title": "无预约复习",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-review-empty",
+    "entry": "学习 → 复习到期字符 → 无预约复习",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-review-empty",
+    "title": "无预约复习",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-review-empty",
+    "entry": "学习 → 复习到期字符 → 无预约复习",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-statistics",
+    "title": "统计",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-statistics",
+    "entry": "学习 → 统计",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-statistics",
+    "title": "统计",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-statistics",
+    "entry": "学习 → 统计",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-statistics-character",
+    "title": "U",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-statistics-character",
+    "entry": "学习 → 统计 → 完整字符表 → U",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-statistics-character",
+    "title": "U",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-statistics-character",
+    "entry": "学习 → 统计 → 完整字符表 → U",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-statistics-empty",
+    "title": "暂无记录",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-statistics-empty",
+    "entry": "学习 → 统计 → 暂无记录",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-statistics-empty",
+    "title": "暂无记录",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-statistics-empty",
+    "entry": "学习 → 统计 → 暂无记录",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-telegraph",
+    "title": "中文电码",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-telegraph",
+    "entry": "学习 → 更多练习 → 中文电码",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-telegraph",
+    "title": "中文电码",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-telegraph",
+    "entry": "学习 → 更多练习 → 中文电码",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-telegraph-digits",
+    "title": "数字抄收",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-telegraph-digits",
+    "entry": "学习 → 更多练习 → 中文电码 → 数字抄收",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-telegraph-digits",
+    "title": "数字抄收",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-telegraph-digits",
+    "entry": "学习 → 更多练习 → 中文电码 → 数字抄收",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-telegraph-recall",
+    "title": "记忆码本",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-telegraph-recall",
+    "entry": "学习 → 中文电码 → 记忆码本",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-telegraph-recall",
+    "title": "记忆码本",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-telegraph-recall",
+    "entry": "学习 → 中文电码 → 记忆码本",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-telegraph-recall-character",
+    "title": "下一张",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-telegraph-recall-character",
+    "entry": "学习 → 中文电码 → 记忆码本 → 下一张",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-telegraph-recall-character",
+    "title": "下一张",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-telegraph-recall-character",
+    "entry": "学习 → 中文电码 → 记忆码本 → 下一张",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-telegraph-recall-revealed",
+    "title": "查看答案",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-telegraph-recall-revealed",
+    "entry": "学习 → 中文电码 → 记忆码本 → 查看答案",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-telegraph-recall-revealed",
+    "title": "查看答案",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-telegraph-recall-revealed",
+    "entry": "学习 → 中文电码 → 记忆码本 → 查看答案",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-today-done",
+    "title": "已完成的真实今日计划",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-today-done",
+    "entry": "启动 → 学习 → 已完成的真实今日计划",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-today-done",
+    "title": "已完成的真实今日计划",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-today-done",
+    "entry": "启动 → 学习 → 已完成的真实今日计划",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-tool-band",
+    "title": "输入 7.030 MHz",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-tool-band",
+    "entry": "参考 → 无线电工具 → 频段与天线 → 3 区 → 输入 7.030 MHz",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-tool-band",
+    "title": "输入 7.030 MHz",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-tool-band",
+    "entry": "参考 → 无线电工具 → 频段与天线 → 3 区 → 输入 7.030 MHz",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-tool-grid",
+    "title": "经纬度和格网双向换算",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-tool-grid",
+    "entry": "参考 → 无线电工具 → 格网定位 → 经纬度和格网双向换算",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-tool-grid",
+    "title": "经纬度和格网双向换算",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-tool-grid",
+    "entry": "参考 → 无线电工具 → 格网定位 → 经纬度和格网双向换算",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-tool-rst",
+    "title": "RST 信号报告",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-tool-rst",
+    "entry": "参考 → 无线电工具 → RST 信号报告",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-tool-rst",
+    "title": "RST 信号报告",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-tool-rst",
+    "entry": "参考 → 无线电工具 → RST 信号报告",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-tool-speed",
+    "title": "报速换算",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-tool-speed",
+    "entry": "参考 → 无线电工具 → 报速换算",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-tool-speed",
+    "title": "报速换算",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-tool-speed",
+    "entry": "参考 → 无线电工具 → 报速换算",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-tool-utc",
+    "title": "UTC 时钟",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-tool-utc",
+    "entry": "参考 → 无线电工具 → UTC 时钟",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-tool-utc",
+    "title": "UTC 时钟",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-tool-utc",
+    "entry": "参考 → 无线电工具 → UTC 时钟",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-training-settings",
+    "title": "训练设置",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-training-settings",
+    "entry": "学习 → 训练设置",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-training-settings",
+    "title": "训练设置",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-training-settings",
+    "entry": "学习 → 训练设置",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-translator",
+    "title": "文本转摩斯",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-translator",
+    "entry": "参考 → 翻译器 → 文本转摩斯",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-translator",
+    "title": "文本转摩斯",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-translator",
+    "entry": "参考 → 翻译器 → 文本转摩斯",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-translator-inverse",
+    "title": "摩斯转文本",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-translator-inverse",
+    "entry": "参考 → 翻译器 → 摩斯转文本",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-translator-inverse",
+    "title": "摩斯转文本",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-translator-inverse",
+    "entry": "参考 → 翻译器 → 摩斯转文本",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-translator-key",
+    "title": "输入划点划",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-translator-key",
+    "entry": "参考 → 翻译器 → 拍发 → 输入划点划",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-translator-key",
+    "title": "输入划点划",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-translator-key",
+    "entry": "参考 → 翻译器 → 拍发 → 输入划点划",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-workbench",
+    "title": "解码器",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-workbench",
+    "entry": "参考 → 收听 → 录音工作台 → 片段库 → 解码器",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-workbench",
+    "title": "解码器",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-workbench",
+    "entry": "参考 → 收听 → 录音工作台 → 片段库 → 解码器",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-workbench-copy",
+    "title": "录音工作台 · 我自己抄收",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "blank-copy",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "参考 → 收听 → 录音工作台 → 打开已保存片段 → 解码所选片段 → 我自己抄收 → 留空抄收",
+    "expected": [
+      "blank-copy-submit-disabled",
+      "decoder-text-hidden"
+    ],
+    "capture": "morse-workbench-copy-blank",
+    "historical_frame": "morse-workbench-copy-phone-blank-copy",
+    "label": "未作答时核对不可用"
+  },
+  {
+    "scene": "morse-workbench-copy",
+    "title": "录音工作台 · 我自己抄收",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-workbench-copy",
+    "entry": "参考 → 收听 → 录音工作台 → 打开已保存片段 → 解码所选片段 → 我自己抄收",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-workbench-copy",
+    "title": "录音工作台 · 我自己抄收",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "blank-copy",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "参考 → 收听 → 录音工作台 → 打开已保存片段 → 解码所选片段 → 我自己抄收 → 留空抄收",
+    "expected": [
+      "blank-copy-submit-disabled",
+      "decoder-text-hidden"
+    ],
+    "capture": "morse-workbench-copy-blank",
+    "historical_frame": "morse-workbench-copy-desktop-blank-copy",
+    "label": "未作答时核对不可用"
+  },
+  {
+    "scene": "morse-workbench-copy",
+    "title": "录音工作台 · 我自己抄收",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-workbench-copy",
+    "entry": "参考 → 收听 → 录音工作台 → 打开已保存片段 → 解码所选片段 → 我自己抄收",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-workbench-copy-assisted",
+    "title": "显示解码文本（辅助）",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-workbench-copy-assisted",
+    "entry": "参考 → 收听 → 录音工作台 → 打开已保存片段 → 解码所选片段 → 我自己抄收 → 显示解码文本（辅助）",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-workbench-copy-assisted",
+    "title": "显示解码文本（辅助）",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-workbench-copy-assisted",
+    "entry": "参考 → 收听 → 录音工作台 → 打开已保存片段 → 解码所选片段 → 我自己抄收 → 显示解码文本（辅助）",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-workbench-copy-estimate",
+    "title": "核对",
+    "platform": "ios",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-workbench-copy-estimate",
+    "entry": "参考 → 收听 → 录音工作台 → 打开已保存片段 → 解码所选片段 → 我自己抄收 → 输入 CQ DE，参考答案留空 → 核对",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  },
+  {
+    "scene": "morse-workbench-copy-estimate",
+    "title": "核对",
+    "platform": "macos",
+    "theme": "light",
+    "frame": "main",
+    "capture": "morse-workbench-copy-estimate",
+    "entry": "参考 → 收听 → 录音工作台 → 打开已保存片段 → 解码所选片段 → 我自己抄收 → 输入 CQ DE，参考答案留空 → 核对",
+    "layer": "flutter-content",
+    "required": true,
+    "historical_frame": "main",
+    "expected": [
+      "catalog-route-tested",
+      "localized-ui-visible"
+    ]
+  }
+]

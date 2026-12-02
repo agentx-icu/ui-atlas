@@ -1,0 +1,80 @@
+[
+  {
+    "scene": "toxee-nearby-share-id",
+    "platform": "ios",
+    "title": "附近分享 · 地址确认",
+    "frame": "main",
+    "phase": "nearby-share",
+    "theme": "light",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "nearby-peer-visible",
+      "address-disclosure-confirmation",
+      "no-send-before-consent"
+    ],
+    "entry": "设置 → 通用 → 开启位置和附近可见 → 联系人 → 附近的人 → 打招呼 → 继续 → 核对合成收件人和地址说明",
+    "historical_frame": "main",
+    "label": "附近分享 · 地址确认",
+    "caption": "收件人为合成对象陈亮，确认页说明将分享本机 Tox 地址。拍摄此图时尚未传送。",
+    "next_action": "queue-nearby-greeting"
+  },
+  {
+    "scene": "toxee-nearby-share-id",
+    "platform": "ios",
+    "title": "附近分享 · 招呼已排队",
+    "frame": "greeting-queued",
+    "phase": "nearby-share",
+    "theme": "light",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "one-encrypted-intent",
+      "synthetic-account-address-matched",
+      "queue-feedback-visible"
+    ],
+    "entry": "设置 → 通用 → 开启位置和附近可见 → 联系人 → 附近的人 → 打招呼 → 确认分享地址 → 验证受控队列中只有一个发给合成对象的实际加密意图",
+    "historical_frame": "toxee-nearby-share-id-phone-greeting-queued",
+    "label": "附近分享 · 招呼已排队",
+    "caption": "正式页面提示招呼与地址已排队。隔离内存夹具核对了意图的签名、解密和对应地址。"
+  },
+  {
+    "scene": "toxee-nearby-share-id",
+    "platform": "macos",
+    "title": "附近分享 · 地址确认",
+    "frame": "main",
+    "phase": "nearby-share",
+    "theme": "light",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "nearby-peer-visible",
+      "address-disclosure-confirmation",
+      "no-send-before-consent"
+    ],
+    "entry": "设置 → 通用 → 开启位置和附近可见 → 联系人 → 附近的人 → 打招呼 → 继续 → 核对合成收件人和地址说明",
+    "historical_frame": "main",
+    "label": "附近分享 · 地址确认",
+    "caption": "收件人为合成对象陈亮，确认页说明将分享本机 Tox 地址。拍摄此图时尚未传送。",
+    "next_action": "queue-nearby-greeting"
+  },
+  {
+    "scene": "toxee-nearby-share-id",
+    "platform": "macos",
+    "title": "附近分享 · 招呼已排队",
+    "frame": "greeting-queued",
+    "phase": "nearby-share",
+    "theme": "light",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "one-encrypted-intent",
+      "synthetic-account-address-matched",
+      "queue-feedback-visible"
+    ],
+    "entry": "设置 → 通用 → 开启位置和附近可见 → 联系人 → 附近的人 → 打招呼 → 确认分享地址 → 验证受控队列中只有一个发给合成对象的实际加密意图",
+    "historical_frame": "toxee-nearby-share-id-desktop-greeting-queued",
+    "label": "附近分享 · 招呼已排队",
+    "caption": "正式页面提示招呼与地址已排队。隔离内存夹具核对了意图的签名、解密和对应地址。"
+  }
+]

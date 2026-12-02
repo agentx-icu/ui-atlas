@@ -1,0 +1,2257 @@
+[
+  {
+    "scene": "dit-core",
+    "platform": "ios",
+    "title": "会话回放",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 聊天 → 陈亮 → 播放一条电码并查看高亮",
+    "expected": [
+      "visible-state-dit-core"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-core",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-core",
+    "platform": "macos",
+    "title": "会话回放",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 聊天 → 陈亮 → 播放一条电码并查看高亮",
+    "expected": [
+      "visible-state-dit-core"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-core",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-chat-index",
+    "platform": "ios",
+    "title": "聊天列表",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 聊天",
+    "expected": [
+      "visible-state-dit-chat-index"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-chat-index",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-chat-index",
+    "platform": "macos",
+    "title": "聊天列表",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 聊天",
+    "expected": [
+      "visible-state-dit-chat-index"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-chat-index",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-welcome",
+    "platform": "ios",
+    "title": "身份欢迎页",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "冷启动 → 欢迎（无身份）",
+    "expected": [
+      "visible-state-dit-welcome"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-welcome",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-welcome",
+    "platform": "macos",
+    "title": "身份欢迎页",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "冷启动 → 欢迎（无身份）",
+    "expected": [
+      "visible-state-dit-welcome"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-welcome",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-create",
+    "platform": "ios",
+    "title": "创建身份",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "冷启动 → 欢迎 → 创建身份 → 输入昵称与可选密码",
+    "expected": [
+      "visible-state-dit-create"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-create",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-create",
+    "platform": "macos",
+    "title": "创建身份",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "冷启动 → 欢迎 → 创建身份 → 输入昵称与可选密码",
+    "expected": [
+      "visible-state-dit-create"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-create",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-unlock",
+    "platform": "ios",
+    "title": "解锁失败",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "冷启动 → 有密码的本机身份 → 输错密码 → 解锁",
+    "expected": [
+      "visible-state-dit-unlock"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-unlock",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-unlock",
+    "platform": "macos",
+    "title": "解锁失败",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "冷启动 → 有密码的本机身份 → 输错密码 → 解锁",
+    "expected": [
+      "visible-state-dit-unlock"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-unlock",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-terms",
+    "platform": "ios",
+    "title": "社区准则",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "冷启动 → 已有身份 → 首次社区准则确认",
+    "expected": [
+      "visible-state-dit-terms"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-terms",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-terms",
+    "platform": "macos",
+    "title": "社区准则",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "冷启动 → 已有身份 → 首次社区准则确认",
+    "expected": [
+      "visible-state-dit-terms"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-terms",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-backup",
+    "platform": "ios",
+    "title": "首次备份提示",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "冷启动 → 创建身份 → 首次备份，风险说明未勾选",
+    "expected": [
+      "visible-state-dit-backup"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-backup",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-backup",
+    "platform": "macos",
+    "title": "首次备份提示",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "冷启动 → 创建身份 → 首次备份，风险说明未勾选",
+    "expected": [
+      "visible-state-dit-backup"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-backup",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-backup-cancelled",
+    "platform": "ios",
+    "title": "取消首次备份",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "欢迎 → 创建身份 → 首次备份 → 配置口令 → 系统分享已关闭 → 回到首次备份",
+    "expected": [
+      "visible-state-dit-backup-cancelled"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-backup-cancelled",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-backup-cancelled",
+    "platform": "macos",
+    "title": "取消首次备份",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "欢迎 → 创建身份 → 首次备份 → 配置口令 → 取消系统保存 → 回到首次备份",
+    "expected": [
+      "visible-state-dit-backup-cancelled"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-backup-cancelled",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-backup-exported",
+    "platform": "ios",
+    "title": "首次备份交接",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "欢迎 → 创建身份 → 首次备份 → 配置口令 → 交给系统分享",
+    "expected": [
+      "visible-state-dit-backup-exported"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-backup-exported",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-backup-exported",
+    "platform": "macos",
+    "title": "首次备份交接",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "欢迎 → 创建身份 → 首次备份 → 配置口令 → 确认保存",
+    "expected": [
+      "visible-state-dit-backup-exported"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-backup-exported",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-backup-confirm-dark",
+    "platform": "ios",
+    "title": "深色首次备份确认",
+    "theme": "dark",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "深色外观启动 → 创建身份 → 首次备份 → 导出备份 → 勾选已理解风险",
+    "expected": [
+      "visible-state-dit-backup-confirm-dark"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-backup-confirm-dark",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-backup-confirm-dark",
+    "platform": "macos",
+    "title": "深色首次备份确认",
+    "theme": "dark",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "深色外观启动 → 创建身份 → 首次备份 → 导出备份 → 勾选已理解风险",
+    "expected": [
+      "visible-state-dit-backup-confirm-dark"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-backup-confirm-dark",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-backup-export",
+    "platform": "ios",
+    "title": "加密备份选项",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 我 → 导出备份 → 选择备份类别与加密口令",
+    "expected": [
+      "visible-state-dit-backup-export"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-backup-export",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-backup-export",
+    "platform": "ios",
+    "title": "加密备份选项",
+    "theme": "light",
+    "frame": "migration-order",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "我 → 导出备份 → 设置备份口令 → 换设备提醒",
+    "expected": [
+      "visible-state-dit-backup-export--migration-order"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-backup-export--migration-order",
+    "historical_frame": "dit-backup-export-phone-migration-order"
+  },
+  {
+    "scene": "dit-backup-export",
+    "platform": "macos",
+    "title": "加密备份选项",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 我 → 导出备份 → 选择备份类别与加密口令",
+    "expected": [
+      "visible-state-dit-backup-export"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-backup-export",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-restore-open",
+    "platform": "ios",
+    "title": "从解锁转向恢复",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "冷启动 → 解锁 → 改从备份恢复 → 选择加密文件",
+    "expected": [
+      "visible-state-dit-restore-open"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-restore-open",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-restore-open",
+    "platform": "macos",
+    "title": "从解锁转向恢复",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "冷启动 → 解锁 → 改从备份恢复 → 选择加密文件",
+    "expected": [
+      "visible-state-dit-restore-open"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-restore-open",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-restore",
+    "platform": "ios",
+    "title": "核对旧设备备份",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "冷启动 → 从解锁改为恢复 → 选择备份 → 输入口令 → 从顶部核对备份内容",
+    "expected": [
+      "visible-state-dit-restore"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-restore",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-restore",
+    "platform": "ios",
+    "title": "核对旧设备备份",
+    "theme": "light",
+    "frame": "identity-password",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "冷启动 → 从解锁改为恢复 → 选择备份 → 输入口令 → 向下查看待发与独立身份密码",
+    "expected": [
+      "visible-state-dit-restore--identity-password"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-restore--identity-password",
+    "historical_frame": "dit-restore-phone-identity-password"
+  },
+  {
+    "scene": "dit-restore",
+    "platform": "macos",
+    "title": "核对旧设备备份",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "冷启动 → 从解锁改为恢复 → 选择备份 → 输入口令 → 从顶部核对备份内容",
+    "expected": [
+      "visible-state-dit-restore"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-restore",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-restore-excluded",
+    "platform": "ios",
+    "title": "核对不含待发的备份",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "冷启动 → 欢迎页从备份恢复 → 选择备份 → 输入口令 → 从顶部核对备份内容",
+    "expected": [
+      "visible-state-dit-restore-excluded"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-restore-excluded",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-restore-excluded",
+    "platform": "macos",
+    "title": "核对不含待发的备份",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "冷启动 → 欢迎页从备份恢复 → 选择备份 → 输入口令 → 从顶部核对备份内容",
+    "expected": [
+      "visible-state-dit-restore-excluded"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-restore-excluded",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-restore-confirm",
+    "platform": "ios",
+    "title": "确认替换已有身份",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "冷启动 → 从解锁改为恢复 → 选择备份 → 输入口令 → 核对备份 → 替换确认",
+    "expected": [
+      "visible-state-dit-restore-confirm"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-restore-confirm",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-restore-confirm",
+    "platform": "macos",
+    "title": "确认替换已有身份",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "冷启动 → 从解锁改为恢复 → 选择备份 → 输入口令 → 核对备份 → 替换确认",
+    "expected": [
+      "visible-state-dit-restore-confirm"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-restore-confirm",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-restore-confirm-excluded",
+    "platform": "ios",
+    "title": "在新设备确认恢复",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "冷启动 → 欢迎页从备份恢复 → 选择备份 → 输入口令 → 核对备份 → 在无身份设备上确认恢复",
+    "expected": [
+      "visible-state-dit-restore-confirm-excluded"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-restore-confirm-excluded",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-restore-confirm-excluded",
+    "platform": "macos",
+    "title": "在新设备确认恢复",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "冷启动 → 欢迎页从备份恢复 → 选择备份 → 输入口令 → 核对备份 → 在无身份设备上确认恢复",
+    "expected": [
+      "visible-state-dit-restore-confirm-excluded"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-restore-confirm-excluded",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-restore-report",
+    "platform": "ios",
+    "title": "含待发复核的恢复报告",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "解锁 → 改从备份恢复 → 输入备份口令及备份内身份密码 → 替换并恢复",
+    "expected": [
+      "visible-state-dit-restore-report"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-restore-report",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-restore-report",
+    "platform": "macos",
+    "title": "含待发复核的恢复报告",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "解锁 → 改从备份恢复 → 输入备份口令及备份内身份密码 → 替换并恢复",
+    "expected": [
+      "visible-state-dit-restore-report"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-restore-report",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-restore-report-excluded",
+    "platform": "ios",
+    "title": "未包含待发的恢复报告",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "欢迎 → 从备份恢复 → 核对备份 → 确认恢复",
+    "expected": [
+      "visible-state-dit-restore-report-excluded"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-restore-report-excluded",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-restore-report-excluded",
+    "platform": "macos",
+    "title": "未包含待发的恢复报告",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "欢迎 → 从备份恢复 → 核对备份 → 确认恢复",
+    "expected": [
+      "visible-state-dit-restore-report-excluded"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-restore-report-excluded",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-restored-review",
+    "platform": "ios",
+    "title": "复核旧设备的待发副本",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 聊天 → 旧设备未发送的消息 → 复核",
+    "expected": [
+      "visible-state-dit-restored-review"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-restored-review",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-restored-review",
+    "platform": "ios",
+    "title": "复核旧设备的待发副本",
+    "theme": "light",
+    "frame": "confirm-dismiss-all",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "聊天 → 恢复待发复核 → 全部忽略",
+    "expected": [
+      "visible-state-dit-restored-review--confirm-dismiss-all"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-restored-review--confirm-dismiss-all",
+    "historical_frame": "dit-restored-review-phone-confirm-dismiss-all"
+  },
+  {
+    "scene": "dit-restored-review",
+    "platform": "ios",
+    "title": "复核旧设备的待发副本",
+    "theme": "light",
+    "frame": "single-ignored",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "聊天 → 待复核消息 → 忽略此副本",
+    "expected": [
+      "visible-state-dit-restored-review--single-ignored"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-restored-review--single-ignored",
+    "historical_frame": "dit-restored-review-phone-single-ignored"
+  },
+  {
+    "scene": "dit-restored-review",
+    "platform": "macos",
+    "title": "复核旧设备的待发副本",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 聊天 → 旧设备未发送的消息 → 复核",
+    "expected": [
+      "visible-state-dit-restored-review"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-restored-review",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-restored-review",
+    "platform": "macos",
+    "title": "复核旧设备的待发副本",
+    "theme": "light",
+    "frame": "confirm-dismiss-all",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "聊天 → 恢复待发复核 → 全部忽略",
+    "expected": [
+      "visible-state-dit-restored-review--confirm-dismiss-all"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-restored-review--confirm-dismiss-all",
+    "historical_frame": "dit-restored-review-desktop-confirm-dismiss-all"
+  },
+  {
+    "scene": "dit-restored-review",
+    "platform": "macos",
+    "title": "复核旧设备的待发副本",
+    "theme": "light",
+    "frame": "single-ignored",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "聊天 → 待复核消息 → 忽略此副本",
+    "expected": [
+      "visible-state-dit-restored-review--single-ignored"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-restored-review--single-ignored",
+    "historical_frame": "dit-restored-review-desktop-single-ignored"
+  },
+  {
+    "scene": "dit-first-contact",
+    "platform": "ios",
+    "title": "首次联络的本机练习",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 聊天 → 第一次联络 → 自发 CQ → 打开本机练习小结",
+    "expected": [
+      "visible-state-dit-first-contact"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-first-contact",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-first-contact",
+    "platform": "macos",
+    "title": "首次联络的本机练习",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 聊天 → 第一次联络 → 自发 CQ → 打开本机练习小结",
+    "expected": [
+      "visible-state-dit-first-contact"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-first-contact",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-contacts",
+    "platform": "ios",
+    "title": "好友申请管理",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 聊天 → 联系人 → 好友请求",
+    "expected": [
+      "visible-state-dit-contacts"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-contacts",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-contacts",
+    "platform": "ios",
+    "title": "好友申请管理",
+    "theme": "light",
+    "frame": "block-request",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "联系人 → 好友请求 → 屏蔽",
+    "expected": [
+      "visible-state-dit-contacts--block-request"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-contacts--block-request",
+    "historical_frame": "dit-contacts-phone-block-request"
+  },
+  {
+    "scene": "dit-contacts",
+    "platform": "ios",
+    "title": "好友申请管理",
+    "theme": "light",
+    "frame": "manage-rejections",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "联系人 → 已拒绝的申请",
+    "expected": [
+      "visible-state-dit-contacts--manage-rejections"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-contacts--manage-rejections",
+    "historical_frame": "dit-contacts-phone-manage-rejections"
+  },
+  {
+    "scene": "dit-contacts",
+    "platform": "ios",
+    "title": "好友申请管理",
+    "theme": "light",
+    "frame": "reject-request",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "联系人 → 好友请求 → 拒绝",
+    "expected": [
+      "visible-state-dit-contacts--reject-request"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-contacts--reject-request",
+    "historical_frame": "dit-contacts-phone-reject-request"
+  },
+  {
+    "scene": "dit-contacts",
+    "platform": "macos",
+    "title": "好友申请管理",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 聊天 → 联系人 → 好友请求",
+    "expected": [
+      "visible-state-dit-contacts"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-contacts",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-contacts",
+    "platform": "macos",
+    "title": "好友申请管理",
+    "theme": "light",
+    "frame": "block-request",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "联系人 → 好友请求 → 屏蔽",
+    "expected": [
+      "visible-state-dit-contacts--block-request"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-contacts--block-request",
+    "historical_frame": "dit-contacts-desktop-block-request"
+  },
+  {
+    "scene": "dit-contacts",
+    "platform": "macos",
+    "title": "好友申请管理",
+    "theme": "light",
+    "frame": "manage-rejections",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "联系人 → 已拒绝的申请",
+    "expected": [
+      "visible-state-dit-contacts--manage-rejections"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-contacts--manage-rejections",
+    "historical_frame": "dit-contacts-desktop-manage-rejections"
+  },
+  {
+    "scene": "dit-contacts",
+    "platform": "macos",
+    "title": "好友申请管理",
+    "theme": "light",
+    "frame": "reject-request",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "联系人 → 好友请求 → 拒绝",
+    "expected": [
+      "visible-state-dit-contacts--reject-request"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-contacts--reject-request",
+    "historical_frame": "dit-contacts-desktop-reject-request"
+  },
+  {
+    "scene": "dit-add-contact",
+    "platform": "ios",
+    "title": "手动输入好友 ID",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 聊天 → 联系人 → 添加好友 → 输入有效对方 Tox ID",
+    "expected": [
+      "visible-state-dit-add-contact"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-add-contact",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-add-contact",
+    "platform": "macos",
+    "title": "手动输入好友 ID",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 聊天 → 联系人 → 添加好友 → 输入有效对方 Tox ID",
+    "expected": [
+      "visible-state-dit-add-contact"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-add-contact",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-add-contact-manual",
+    "platform": "ios",
+    "title": "相机权限拒绝后手动输入",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 聊天 → 联系人 → 扫描二维码 → 相机授权拒绝 → 返回添加好友",
+    "expected": [
+      "visible-state-dit-add-contact-manual"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-add-contact-manual",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-add-contact-manual",
+    "platform": "macos",
+    "title": "相机权限拒绝后手动输入",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 聊天 → 联系人 → 扫描二维码 → 相机授权拒绝 → 返回添加好友",
+    "expected": [
+      "visible-state-dit-add-contact-manual"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-add-contact-manual",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-compose",
+    "platform": "ios",
+    "title": "双桨输入与草稿",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 聊天 → 陈亮 → 双桨 → 按住点桨（已有草稿）",
+    "expected": [
+      "visible-state-dit-compose"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-compose",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-compose",
+    "platform": "macos",
+    "title": "双桨输入与草稿",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 聊天 → 陈亮 → 双桨 → 按住点桨（已有草稿）",
+    "expected": [
+      "visible-state-dit-compose"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-compose",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-search",
+    "platform": "ios",
+    "title": "在会话中搜索消息",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 聊天 → 陈亮 → 更多 → 搜索消息 → 输入 CQ",
+    "expected": [
+      "visible-state-dit-search"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-search",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-search",
+    "platform": "macos",
+    "title": "在会话中搜索消息",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 聊天 → 陈亮 → 更多 → 搜索消息 → 输入 CQ",
+    "expected": [
+      "visible-state-dit-search"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-search",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-groups",
+    "platform": "ios",
+    "title": "填写群聊 ID",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 群组 → 加入群组 → 填写完整群聊 ID",
+    "expected": [
+      "visible-state-dit-groups"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-groups",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-groups",
+    "platform": "macos",
+    "title": "填写群聊 ID",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 群组 → 在右栏填写完整群聊 ID",
+    "expected": [
+      "visible-state-dit-groups"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-groups",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-invites",
+    "platform": "ios",
+    "title": "群邀请失败后重试",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 群组 → 邀请 → 接受时失去连接，原邀请保留可重试",
+    "expected": [
+      "visible-state-dit-invites"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-invites",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-invites",
+    "platform": "macos",
+    "title": "群邀请失败后重试",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 群组 → 邀请 → 接受时失去连接，原邀请保留可重试",
+    "expected": [
+      "visible-state-dit-invites"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-invites",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-group-chat",
+    "platform": "ios",
+    "title": "群聊草稿",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 群组 → 周末通联网 → 双桨 · 有草稿",
+    "expected": [
+      "visible-state-dit-group-chat"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-group-chat",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-group-chat",
+    "platform": "macos",
+    "title": "群聊草稿",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 群组 → 周末通联网 → 双桨 · 有草稿",
+    "expected": [
+      "visible-state-dit-group-chat"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-group-chat",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-group-members",
+    "platform": "ios",
+    "title": "群成员状态",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 群组 → 周末通联网 → 更多 → 成员 → 保持页面打开并更新成员状态",
+    "expected": [
+      "visible-state-dit-group-members"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-group-members",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-group-members",
+    "platform": "ios",
+    "title": "群成员状态",
+    "theme": "light",
+    "frame": "presence-before",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 群组 → 周末通联网 → 更多 → 成员",
+    "expected": [
+      "visible-state-dit-group-members--presence-before"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-group-members--presence-before",
+    "historical_frame": "dit-group-members-phone-presence-before"
+  },
+  {
+    "scene": "dit-group-members",
+    "platform": "macos",
+    "title": "群成员状态",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 群组 → 周末通联网 → 更多 → 成员 → 保持页面打开并更新成员状态",
+    "expected": [
+      "visible-state-dit-group-members"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-group-members",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-group-members",
+    "platform": "macos",
+    "title": "群成员状态",
+    "theme": "light",
+    "frame": "presence-before",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 群组 → 周末通联网 → 更多 → 成员",
+    "expected": [
+      "visible-state-dit-group-members--presence-before"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-group-members--presence-before",
+    "historical_frame": "dit-group-members-desktop-presence-before"
+  },
+  {
+    "scene": "dit-group-practice",
+    "platform": "ios",
+    "title": "群组带练轮次",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 群组 → 周末通联网 → 更多 → 群组带练 → 周末抄收练习",
+    "expected": [
+      "visible-state-dit-group-practice"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-group-practice",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-group-practice",
+    "platform": "ios",
+    "title": "群组带练轮次",
+    "theme": "light",
+    "frame": "end-confirmation",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "群聊 → 群组带练 → 结束练习",
+    "expected": [
+      "visible-state-dit-group-practice--end-confirmation"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-group-practice--end-confirmation",
+    "historical_frame": "dit-group-practice-phone-end-confirmation"
+  },
+  {
+    "scene": "dit-group-practice",
+    "platform": "ios",
+    "title": "群组带练轮次",
+    "theme": "light",
+    "frame": "ended",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "群聊 → 群组带练 → 确认结束 → 本机小结",
+    "expected": [
+      "visible-state-dit-group-practice--ended"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-group-practice--ended",
+    "historical_frame": "dit-group-practice-phone-ended"
+  },
+  {
+    "scene": "dit-group-practice",
+    "platform": "macos",
+    "title": "群组带练轮次",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 群组 → 周末通联网 → 更多 → 群组带练 → 周末抄收练习",
+    "expected": [
+      "visible-state-dit-group-practice"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-group-practice",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-group-practice",
+    "platform": "macos",
+    "title": "群组带练轮次",
+    "theme": "light",
+    "frame": "end-confirmation",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "群聊 → 群组带练 → 结束练习",
+    "expected": [
+      "visible-state-dit-group-practice--end-confirmation"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-group-practice--end-confirmation",
+    "historical_frame": "dit-group-practice-desktop-end-confirmation"
+  },
+  {
+    "scene": "dit-group-practice",
+    "platform": "macos",
+    "title": "群组带练轮次",
+    "theme": "light",
+    "frame": "ended",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "群聊 → 群组带练 → 确认结束 → 本机小结",
+    "expected": [
+      "visible-state-dit-group-practice--ended"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-group-practice--ended",
+    "historical_frame": "dit-group-practice-desktop-ended"
+  },
+  {
+    "scene": "dit-chat-practice",
+    "platform": "ios",
+    "title": "从消息进入抄收",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 群组 → 周末通联网 → 聊天气泡的学习操作 → 从此消息练习 → 输入 CQ",
+    "expected": [
+      "visible-state-dit-chat-practice"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-chat-practice",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-chat-practice",
+    "platform": "macos",
+    "title": "从消息进入抄收",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 群组 → 周末通联网 → 聊天气泡的学习操作 → 从此消息练习 → 输入 CQ",
+    "expected": [
+      "visible-state-dit-chat-practice"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-chat-practice",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-network",
+    "platform": "ios",
+    "title": "网络与引导节点",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 我 → 网络与引导节点 → 测试当前节点",
+    "expected": [
+      "visible-state-dit-network"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-network",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-network",
+    "platform": "macos",
+    "title": "网络与引导节点",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 我 → 网络与引导节点 → 测试当前节点",
+    "expected": [
+      "visible-state-dit-network"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-network",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-outbox",
+    "platform": "ios",
+    "title": "待发与失败消息",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 聊天 → 待发消息 → 查看待发送、发送中、发送失败及已恢复的复核项",
+    "expected": [
+      "visible-state-dit-outbox"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-outbox",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-outbox",
+    "platform": "macos",
+    "title": "待发与失败消息",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 聊天 → 待发消息 → 查看待发送、发送中、发送失败及已恢复的复核项",
+    "expected": [
+      "visible-state-dit-outbox"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-outbox",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-diagnostics",
+    "platform": "ios",
+    "title": "本机连接诊断",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 我 → 连接诊断",
+    "expected": [
+      "visible-state-dit-diagnostics"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-diagnostics",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-diagnostics",
+    "platform": "macos",
+    "title": "本机连接诊断",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 我 → 连接诊断",
+    "expected": [
+      "visible-state-dit-diagnostics"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-diagnostics",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-diagnostics-peer",
+    "platform": "ios",
+    "title": "会话连接诊断",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 聊天 → 陈亮 → 更多 → 当前会话连接诊断",
+    "expected": [
+      "visible-state-dit-diagnostics-peer"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-diagnostics-peer",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-diagnostics-peer",
+    "platform": "macos",
+    "title": "会话连接诊断",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 聊天 → 陈亮 → 更多 → 当前会话连接诊断",
+    "expected": [
+      "visible-state-dit-diagnostics-peer"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-diagnostics-peer",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-reference",
+    "platform": "ios",
+    "title": "电码字符参考",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 参考 → 选择 C → 查看与重放同一字符",
+    "expected": [
+      "visible-state-dit-reference"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-reference",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-reference",
+    "platform": "macos",
+    "title": "电码字符参考",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 参考 → 选择 C → 查看与重放同一字符",
+    "expected": [
+      "visible-state-dit-reference"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-reference",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-translator",
+    "platform": "ios",
+    "title": "文字与电码翻译",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 参考 → 翻译器 → 输入 CQ CQ DE BG2AN",
+    "expected": [
+      "visible-state-dit-translator"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-translator",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-translator",
+    "platform": "macos",
+    "title": "文字与电码翻译",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 参考 → 翻译器 → 输入 CQ CQ DE BG2AN",
+    "expected": [
+      "visible-state-dit-translator"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-translator",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-listen",
+    "platform": "ios",
+    "title": "实时侦听解码",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 参考 → 侦听 → 启动录音 → 解码 CQ CQ DE BG2AN",
+    "expected": [
+      "visible-state-dit-listen"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-listen",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-listen",
+    "platform": "macos",
+    "title": "实时侦听解码",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 参考 → 侦听 → 启动录音 → 解码 CQ CQ DE BG2AN",
+    "expected": [
+      "visible-state-dit-listen"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-listen",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-workbench",
+    "platform": "ios",
+    "title": "录音工作台和片段",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 参考 → 收听 → 录音工作台 → 导入 WAV → 保存片段 → 保存反馈",
+    "expected": [
+      "visible-state-dit-workbench"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-workbench",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-workbench",
+    "platform": "ios",
+    "title": "录音工作台和片段",
+    "theme": "light",
+    "frame": "delete-confirm",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "录音工作台 → 已保存片段 → 删除周末通联",
+    "expected": [
+      "visible-state-dit-workbench--delete-confirm"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-workbench--delete-confirm",
+    "historical_frame": "dit-workbench-phone-delete-confirm"
+  },
+  {
+    "scene": "dit-workbench",
+    "platform": "ios",
+    "title": "录音工作台和片段",
+    "theme": "light",
+    "frame": "deleted",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "录音工作台 → 确认删除片段与本机录音",
+    "expected": [
+      "visible-state-dit-workbench--deleted"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-workbench--deleted",
+    "historical_frame": "dit-workbench-phone-deleted"
+  },
+  {
+    "scene": "dit-workbench",
+    "platform": "ios",
+    "title": "录音工作台和片段",
+    "theme": "light",
+    "frame": "relink-too-short",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "已保存片段 → 为缺失长片段重新选择 4.20 秒 WAV",
+    "expected": [
+      "visible-state-dit-workbench--relink-too-short"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-workbench--relink-too-short",
+    "historical_frame": "dit-workbench-phone-relink-too-short"
+  },
+  {
+    "scene": "dit-workbench",
+    "platform": "ios",
+    "title": "录音工作台和片段",
+    "theme": "light",
+    "frame": "saved-library",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "录音工作台 → 已保存片段",
+    "expected": [
+      "visible-state-dit-workbench--saved-library"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-workbench--saved-library",
+    "historical_frame": "dit-workbench-phone-saved-library"
+  },
+  {
+    "scene": "dit-workbench",
+    "platform": "macos",
+    "title": "录音工作台和片段",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 参考 → 收听 → 录音工作台 → 导入 WAV → 保存片段 → 保存反馈",
+    "expected": [
+      "visible-state-dit-workbench"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-workbench",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-workbench",
+    "platform": "macos",
+    "title": "录音工作台和片段",
+    "theme": "light",
+    "frame": "delete-confirm",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "录音工作台 → 已保存片段 → 删除周末通联",
+    "expected": [
+      "visible-state-dit-workbench--delete-confirm"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-workbench--delete-confirm",
+    "historical_frame": "dit-workbench-desktop-delete-confirm"
+  },
+  {
+    "scene": "dit-workbench",
+    "platform": "macos",
+    "title": "录音工作台和片段",
+    "theme": "light",
+    "frame": "deleted",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "录音工作台 → 确认删除片段与本机录音",
+    "expected": [
+      "visible-state-dit-workbench--deleted"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-workbench--deleted",
+    "historical_frame": "dit-workbench-desktop-deleted"
+  },
+  {
+    "scene": "dit-workbench",
+    "platform": "macos",
+    "title": "录音工作台和片段",
+    "theme": "light",
+    "frame": "relink-too-short",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "已保存片段 → 为缺失长片段重新选择 4.20 秒 WAV",
+    "expected": [
+      "visible-state-dit-workbench--relink-too-short"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-workbench--relink-too-short",
+    "historical_frame": "dit-workbench-desktop-relink-too-short"
+  },
+  {
+    "scene": "dit-workbench",
+    "platform": "macos",
+    "title": "录音工作台和片段",
+    "theme": "light",
+    "frame": "saved-library",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "录音工作台 → 已保存片段",
+    "expected": [
+      "visible-state-dit-workbench--saved-library"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-workbench--saved-library",
+    "historical_frame": "dit-workbench-desktop-saved-library"
+  },
+  {
+    "scene": "dit-radio-tools",
+    "platform": "ios",
+    "title": "快速功率换算",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 参考 → 电台工具 → 快速功率换算输入 5 W → 查看换算",
+    "expected": [
+      "visible-state-dit-radio-tools"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-radio-tools",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-radio-tools",
+    "platform": "macos",
+    "title": "快速功率换算",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 参考 → 电台工具 → 快速功率换算输入 5 W → 查看换算",
+    "expected": [
+      "visible-state-dit-radio-tools"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-radio-tools",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-me",
+    "platform": "ios",
+    "title": "身份与备份入口",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 我 → 导出备份入口",
+    "expected": [
+      "visible-state-dit-me"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-me",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-me",
+    "platform": "macos",
+    "title": "身份与备份入口",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 我 → 导出备份入口",
+    "expected": [
+      "visible-state-dit-me"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-me",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-profile",
+    "platform": "ios",
+    "title": "编辑本机资料",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 我 → 编辑资料",
+    "expected": [
+      "visible-state-dit-profile"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-profile",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-profile",
+    "platform": "macos",
+    "title": "编辑本机资料",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 我 → 编辑资料",
+    "expected": [
+      "visible-state-dit-profile"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-profile",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-identity-password",
+    "platform": "ios",
+    "title": "身份密码设置",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 我 → 设置密码并保存 → 修改密码",
+    "expected": [
+      "visible-state-dit-identity-password"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-identity-password",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-identity-password",
+    "platform": "macos",
+    "title": "身份密码设置",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 我 → 设置密码并保存 → 修改密码",
+    "expected": [
+      "visible-state-dit-identity-password"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-identity-password",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-appearance",
+    "platform": "ios",
+    "title": "外观与深色预览",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 我 → 外观",
+    "expected": [
+      "visible-state-dit-appearance"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-appearance",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-appearance",
+    "platform": "ios",
+    "title": "外观与深色预览",
+    "theme": "light",
+    "frame": "dark-controls",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 我 → 外观 → 明暗模式 → 选择深色",
+    "expected": [
+      "visible-state-dit-appearance--dark-controls"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-appearance--dark-controls",
+    "historical_frame": "dit-appearance-phone-dark-controls"
+  },
+  {
+    "scene": "dit-appearance",
+    "platform": "ios",
+    "title": "外观与深色预览",
+    "theme": "dark",
+    "frame": "dark-preview",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 我 → 外观 → 明暗模式 → 选择并应用深色 → 查看聊天预览",
+    "expected": [
+      "visible-state-dit-appearance--dark-preview"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-appearance--dark-preview",
+    "historical_frame": "dit-appearance-phone-dark-preview"
+  },
+  {
+    "scene": "dit-appearance",
+    "platform": "macos",
+    "title": "外观与深色预览",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 我 → 外观",
+    "expected": [
+      "visible-state-dit-appearance"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-appearance",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-appearance",
+    "platform": "macos",
+    "title": "外观与深色预览",
+    "theme": "light",
+    "frame": "dark-controls",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 我 → 外观 → 明暗模式 → 选择深色",
+    "expected": [
+      "visible-state-dit-appearance--dark-controls"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-appearance--dark-controls",
+    "historical_frame": "dit-appearance-desktop-dark-controls"
+  },
+  {
+    "scene": "dit-appearance",
+    "platform": "macos",
+    "title": "外观与深色预览",
+    "theme": "dark",
+    "frame": "dark-preview",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 我 → 外观 → 明暗模式 → 选择并应用深色 → 查看聊天预览",
+    "expected": [
+      "visible-state-dit-appearance--dark-preview"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-appearance--dark-preview",
+    "historical_frame": "dit-appearance-desktop-dark-preview"
+  },
+  {
+    "scene": "dit-key-settings",
+    "platform": "ios",
+    "title": "电键测试",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 我 → 电键设置 → 按住测试双桨的点",
+    "expected": [
+      "visible-state-dit-key-settings"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-key-settings",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-key-settings",
+    "platform": "macos",
+    "title": "电键测试",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 我 → 电键设置 → 按住测试双桨的点",
+    "expected": [
+      "visible-state-dit-key-settings"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-key-settings",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-key-custom",
+    "platform": "ios",
+    "title": "自定义 Z/X 键位",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 我 → 电键设置 → 新建配置 → 拍发键 Z/X 与 Iambic A",
+    "expected": [
+      "visible-state-dit-key-custom"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-key-custom",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-key-custom",
+    "platform": "macos",
+    "title": "自定义 Z/X 键位",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 我 → 电键设置 → 新建配置 → 拍发键 Z/X 与 Iambic A",
+    "expected": [
+      "visible-state-dit-key-custom"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-key-custom",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-key-conflict",
+    "platform": "ios",
+    "title": "键位冲突提示",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 我 → 电键设置 → 自定义方案 → 将划尝试设为已用于点的 Z",
+    "expected": [
+      "visible-state-dit-key-conflict"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-key-conflict",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-key-conflict",
+    "platform": "macos",
+    "title": "键位冲突提示",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 我 → 电键设置 → 自定义方案 → 将划尝试设为已用于点的 Z",
+    "expected": [
+      "visible-state-dit-key-conflict"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-key-conflict",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-playback-settings",
+    "platform": "ios",
+    "title": "回放和训练默认值",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 我 → 回放与训练默认设置",
+    "expected": [
+      "visible-state-dit-playback-settings"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-playback-settings",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-playback-settings",
+    "platform": "macos",
+    "title": "回放和训练默认值",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 我 → 回放与训练默认设置",
+    "expected": [
+      "visible-state-dit-playback-settings"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-playback-settings",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-notifications",
+    "platform": "ios",
+    "title": "iOS / macOS 通知权限和内容",
+    "theme": "light",
+    "frame": "ios-permission-not-determined",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 我 → 通知 → 检查系统授权入口",
+    "expected": [
+      "visible-state-dit-notifications"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-notifications"
+  },
+  {
+    "scene": "dit-notifications",
+    "platform": "ios",
+    "title": "iOS / macOS 通知权限和内容",
+    "theme": "light",
+    "frame": "content-private",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 我 → 通知 → 关闭显示消息内容",
+    "expected": [
+      "visible-state-dit-notifications--content-private"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-notifications--content-private",
+    "historical_frame": "dit-notifications-phone-content-private"
+  },
+  {
+    "scene": "dit-notifications",
+    "platform": "macos",
+    "title": "iOS / macOS 通知权限和内容",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 我 → 通知 → 检查系统授权入口",
+    "expected": [
+      "visible-state-dit-notifications"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-notifications",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-notifications",
+    "platform": "macos",
+    "title": "iOS / macOS 通知权限和内容",
+    "theme": "light",
+    "frame": "content-private",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 我 → 通知 → 关闭显示消息内容",
+    "expected": [
+      "visible-state-dit-notifications--content-private"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-notifications--content-private",
+    "historical_frame": "dit-notifications-desktop-content-private"
+  },
+  {
+    "scene": "dit-notifications",
+    "platform": "macos",
+    "title": "iOS / macOS 通知权限和内容",
+    "theme": "light",
+    "frame": "permission-granted",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "通知 → 允许通知 → 系统接口返回确认",
+    "expected": [
+      "visible-state-dit-notifications--permission-granted"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-notifications--permission-granted",
+    "historical_frame": "dit-notifications-desktop-permission-granted"
+  },
+  {
+    "scene": "dit-privacy",
+    "platform": "ios",
+    "title": "隐私与屏蔽",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 我 → 隐私 → 已有一位屏蔽对象",
+    "expected": [
+      "visible-state-dit-privacy"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-privacy",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-privacy",
+    "platform": "macos",
+    "title": "隐私与屏蔽",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 我 → 隐私 → 已有一位屏蔽对象",
+    "expected": [
+      "visible-state-dit-privacy"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-privacy",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-location",
+    "platform": "ios",
+    "title": "定位服务设置",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 我 → 定位服务",
+    "expected": [
+      "visible-state-dit-location"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-location",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-location",
+    "platform": "macos",
+    "title": "定位服务设置",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 我 → 定位服务",
+    "expected": [
+      "visible-state-dit-location"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-location",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-nearby-consent",
+    "platform": "ios",
+    "title": "附近可见授权提示",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 我 → 定位服务 → 开启定位 → 对附近的人可见 → 同意前告知",
+    "expected": [
+      "visible-state-dit-nearby-consent"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-nearby-consent",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-nearby-consent",
+    "platform": "macos",
+    "title": "附近可见授权提示",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 我 → 定位服务 → 开启定位 → 对附近的人可见 → 同意前告知",
+    "expected": [
+      "visible-state-dit-nearby-consent"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-nearby-consent",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-nearby",
+    "platform": "ios",
+    "title": "附近的人与会话隐藏",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 我 → 定位服务 → 同意附近可见 → 附近的人 → 已发现两个参与者",
+    "expected": [
+      "visible-state-dit-nearby"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-nearby",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-nearby",
+    "platform": "ios",
+    "title": "附近的人与会话隐藏",
+    "theme": "light",
+    "frame": "session-hidden",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "附近的人 → 王宁 → 隐藏此次附近会话",
+    "expected": [
+      "visible-state-dit-nearby--session-hidden"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-nearby--session-hidden",
+    "historical_frame": "dit-nearby-phone-session-hidden"
+  },
+  {
+    "scene": "dit-nearby",
+    "platform": "macos",
+    "title": "附近的人与会话隐藏",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "启动 → 我 → 定位服务 → 同意附近可见 → 附近的人 → 已发现两个参与者",
+    "expected": [
+      "visible-state-dit-nearby"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-nearby",
+    "historical_frame": "main"
+  },
+  {
+    "scene": "dit-nearby",
+    "platform": "macos",
+    "title": "附近的人与会话隐藏",
+    "theme": "light",
+    "frame": "session-hidden",
+    "required": true,
+    "layer": "flutter-content",
+    "entry": "附近的人 → 王宁 → 隐藏此次附近会话",
+    "expected": [
+      "visible-state-dit-nearby--session-hidden"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-nearby--session-hidden",
+    "historical_frame": "dit-nearby-desktop-session-hidden"
+  }
+]

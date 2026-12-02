@@ -1,0 +1,604 @@
+[
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "scene": "toxee-incoming-video",
+    "platform": "ios",
+    "title": "视频来电",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "聊天 → 陈亮 → 受控视频来电 → 核对受控无相机时的接听说明",
+    "historical_frame": "main",
+    "phase": "seeded",
+    "overlay": "video",
+    "motion": true,
+    "conditions": [
+      "调试夹具经正式聊天入口触发原生应用的通话界面。来电、音频路由和本地及远端视频帧均为合成，没有启动麦克风、相机或真实对端通话。"
+    ],
+    "route": [
+      {
+        "video_fixture": "reset"
+      },
+      {
+        "root": "chats"
+      },
+      {
+        "open": "peer"
+      },
+      {
+        "video_fixture": "receive-only"
+      }
+    ],
+    "caption": "应用按受控相机能力显示来电提示。",
+    "checks": [
+      {
+        "type": "IncomingCallView"
+      },
+      {
+        "text": "视频来电"
+      },
+      {
+        "text": "接听需要麦克风权限。此设备没有可用相机，仍可观看对方画面。"
+      },
+      {
+        "key": "call_accept_button"
+      },
+      {
+        "key": "call_decline_button"
+      }
+    ]
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "scene": "toxee-incoming-video",
+    "platform": "ios",
+    "title": "视频来电",
+    "frame": "camera-supported",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "聊天 → 陈亮 → 受控视频来电 → 核对合成相机就绪",
+    "historical_frame": "toxee-incoming-video-phone-camera-supported",
+    "phase": "seeded",
+    "overlay": "video",
+    "motion": true,
+    "conditions": [
+      "调试夹具经正式聊天入口触发原生应用的通话界面。来电、音频路由和本地及远端视频帧均为合成，没有启动麦克风、相机或真实对端通话。"
+    ],
+    "route": [
+      {
+        "video_fixture": "reset"
+      },
+      {
+        "root": "chats"
+      },
+      {
+        "open": "peer"
+      },
+      {
+        "video_fixture": "camera-supported"
+      }
+    ],
+    "caption": "应用按受控相机能力显示来电提示。",
+    "checks": [
+      {
+        "type": "IncomingCallView"
+      },
+      {
+        "text": "视频来电"
+      },
+      {
+        "text": "继续通话需要麦克风和相机权限。"
+      },
+      {
+        "key": "call_accept_button"
+      },
+      {
+        "key": "call_decline_button"
+      }
+    ]
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "scene": "toxee-incoming-video",
+    "platform": "macos",
+    "title": "视频来电",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "聊天 → 陈亮 → 受控视频来电 → 核对受控无相机时的接听说明",
+    "historical_frame": "main",
+    "phase": "seeded",
+    "overlay": "video",
+    "motion": true,
+    "conditions": [
+      "调试夹具经正式聊天入口触发原生应用的通话界面。来电、音频路由和本地及远端视频帧均为合成，没有启动麦克风、相机或真实对端通话。"
+    ],
+    "route": [
+      {
+        "video_fixture": "reset"
+      },
+      {
+        "root": "chats"
+      },
+      {
+        "open": "peer"
+      },
+      {
+        "video_fixture": "receive-only"
+      }
+    ],
+    "caption": "应用按受控相机能力显示来电提示。",
+    "checks": [
+      {
+        "type": "IncomingCallView"
+      },
+      {
+        "text": "视频来电"
+      },
+      {
+        "text": "接听需要麦克风权限。此设备没有可用相机，仍可观看对方画面。"
+      },
+      {
+        "key": "call_accept_button"
+      },
+      {
+        "key": "call_decline_button"
+      }
+    ]
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "scene": "toxee-incoming-video",
+    "platform": "macos",
+    "title": "视频来电",
+    "frame": "camera-supported",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "聊天 → 陈亮 → 受控视频来电 → 核对合成相机就绪",
+    "historical_frame": "toxee-incoming-video-desktop-camera-supported",
+    "phase": "seeded",
+    "overlay": "video",
+    "motion": true,
+    "conditions": [
+      "调试夹具经正式聊天入口触发原生应用的通话界面。来电、音频路由和本地及远端视频帧均为合成，没有启动麦克风、相机或真实对端通话。"
+    ],
+    "route": [
+      {
+        "video_fixture": "reset"
+      },
+      {
+        "root": "chats"
+      },
+      {
+        "open": "peer"
+      },
+      {
+        "video_fixture": "camera-supported"
+      }
+    ],
+    "caption": "应用按受控相机能力显示来电提示。",
+    "checks": [
+      {
+        "type": "IncomingCallView"
+      },
+      {
+        "text": "视频来电"
+      },
+      {
+        "text": "继续通话需要麦克风和相机权限。"
+      },
+      {
+        "key": "call_accept_button"
+      },
+      {
+        "key": "call_decline_button"
+      }
+    ]
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "scene": "toxee-video-call",
+    "platform": "ios",
+    "title": "视频通话与本地预览",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "聊天 → 陈亮 → 受控视频来电 → 接听",
+    "historical_frame": "main",
+    "phase": "seeded",
+    "overlay": "video",
+    "motion": true,
+    "conditions": [
+      "调试夹具经正式聊天入口触发原生应用的通话界面。来电、音频路由和本地及远端视频帧均为合成，没有启动麦克风、相机或真实对端通话。"
+    ],
+    "route": [
+      {
+        "video_fixture": "reset"
+      },
+      {
+        "root": "chats"
+      },
+      {
+        "open": "peer"
+      },
+      {
+        "video_fixture": "camera-supported"
+      },
+      {
+        "tap": "call_accept_button"
+      }
+    ],
+    "checks": [
+      {
+        "type": "InCallView"
+      },
+      {
+        "type": "RawImage"
+      },
+      {
+        "key": "call_hangup_button"
+      },
+      {
+        "key": "call_mic_mute_button"
+      },
+      {
+        "key": "call-local-preview-card"
+      },
+      {
+        "key": "call_camera_toggle_button"
+      },
+      {
+        "key": "atlas-video-local-frame"
+      }
+    ],
+    "caption": "接听受控样例后，通话界面显示合成远端画面和合成本地画中画。"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "scene": "toxee-video-call",
+    "platform": "macos",
+    "title": "视频通话与本地预览",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "聊天 → 陈亮 → 受控视频来电 → 接听",
+    "historical_frame": "main",
+    "phase": "seeded",
+    "overlay": "video",
+    "motion": true,
+    "conditions": [
+      "调试夹具经正式聊天入口触发原生应用的通话界面。来电、音频路由和本地及远端视频帧均为合成，没有启动麦克风、相机或真实对端通话。"
+    ],
+    "route": [
+      {
+        "video_fixture": "reset"
+      },
+      {
+        "root": "chats"
+      },
+      {
+        "open": "peer"
+      },
+      {
+        "video_fixture": "camera-supported"
+      },
+      {
+        "tap": "call_accept_button"
+      }
+    ],
+    "checks": [
+      {
+        "type": "InCallView"
+      },
+      {
+        "type": "RawImage"
+      },
+      {
+        "key": "call_hangup_button"
+      },
+      {
+        "key": "call_mic_mute_button"
+      },
+      {
+        "key": "call-local-preview-card"
+      },
+      {
+        "key": "call_camera_toggle_button"
+      },
+      {
+        "key": "atlas-video-local-frame"
+      }
+    ],
+    "caption": "接听受控样例后，通话界面显示合成远端画面和合成本地画中画。"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "scene": "toxee-video-camera-paused",
+    "platform": "ios",
+    "title": "视频通话中的相机暂停",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "聊天 → 陈亮 → 受控视频来电 → 接听 → 向应用相机状态入口注入多任务暂停",
+    "historical_frame": "main",
+    "phase": "seeded",
+    "overlay": "video",
+    "motion": true,
+    "conditions": [
+      "调试夹具经正式聊天入口触发原生应用的通话界面。来电、音频路由和本地及远端视频帧均为合成，没有启动麦克风、相机或真实对端通话。",
+      "通过 CameraAvailability.apply 注入应用状态。两端都未触发真实的操作系统相机中断。"
+    ],
+    "route": [
+      {
+        "video_fixture": "reset"
+      },
+      {
+        "root": "chats"
+      },
+      {
+        "open": "peer"
+      },
+      {
+        "video_fixture": "camera-supported"
+      },
+      {
+        "tap": "call_accept_button"
+      },
+      {
+        "video_fixture": "paused"
+      }
+    ],
+    "checks": [
+      {
+        "type": "InCallView"
+      },
+      {
+        "type": "RawImage"
+      },
+      {
+        "key": "call_hangup_button"
+      },
+      {
+        "key": "call_mic_mute_button"
+      },
+      {
+        "key": "call-local-preview-card"
+      },
+      {
+        "key": "call_camera_toggle_button"
+      },
+      {
+        "key": "call-local-camera-paused"
+      },
+      {
+        "text": "多任务模式下，本机摄像头已暂停"
+      }
+    ],
+    "caption": "接听受控样例后，相机提示覆盖本机画中画，远端合成图和通话控制仍可见。"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "scene": "toxee-video-camera-paused",
+    "platform": "macos",
+    "title": "视频通话中的相机暂停",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "聊天 → 陈亮 → 受控视频来电 → 接听 → 向应用相机状态入口注入多任务暂停",
+    "historical_frame": "main",
+    "phase": "seeded",
+    "overlay": "video",
+    "motion": true,
+    "conditions": [
+      "调试夹具经正式聊天入口触发原生应用的通话界面。来电、音频路由和本地及远端视频帧均为合成，没有启动麦克风、相机或真实对端通话。",
+      "通过 CameraAvailability.apply 注入应用状态。两端都未触发真实的操作系统相机中断。"
+    ],
+    "route": [
+      {
+        "video_fixture": "reset"
+      },
+      {
+        "root": "chats"
+      },
+      {
+        "open": "peer"
+      },
+      {
+        "video_fixture": "camera-supported"
+      },
+      {
+        "tap": "call_accept_button"
+      },
+      {
+        "video_fixture": "paused"
+      }
+    ],
+    "checks": [
+      {
+        "type": "InCallView"
+      },
+      {
+        "type": "RawImage"
+      },
+      {
+        "key": "call_hangup_button"
+      },
+      {
+        "key": "call_mic_mute_button"
+      },
+      {
+        "key": "call-local-preview-card"
+      },
+      {
+        "key": "call_camera_toggle_button"
+      },
+      {
+        "key": "call-local-camera-paused"
+      },
+      {
+        "text": "多任务模式下，本机摄像头已暂停"
+      }
+    ],
+    "caption": "接听受控样例后，相机提示覆盖本机画中画，远端合成图和通话控制仍可见。"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "scene": "toxee-video-camera-unavailable",
+    "platform": "ios",
+    "title": "视频通话中的相机不可用",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "聊天 → 陈亮 → 受控视频来电 → 接听 → 向应用相机状态入口注入相机不可用",
+    "historical_frame": "main",
+    "phase": "seeded",
+    "overlay": "video",
+    "motion": true,
+    "conditions": [
+      "调试夹具经正式聊天入口触发原生应用的通话界面。来电、音频路由和本地及远端视频帧均为合成，没有启动麦克风、相机或真实对端通话。",
+      "通过 CameraAvailability.apply 注入应用状态。两端都未触发真实的操作系统相机中断。"
+    ],
+    "route": [
+      {
+        "video_fixture": "reset"
+      },
+      {
+        "root": "chats"
+      },
+      {
+        "open": "peer"
+      },
+      {
+        "video_fixture": "camera-supported"
+      },
+      {
+        "tap": "call_accept_button"
+      },
+      {
+        "video_fixture": "unavailable"
+      }
+    ],
+    "checks": [
+      {
+        "type": "InCallView"
+      },
+      {
+        "type": "RawImage"
+      },
+      {
+        "key": "call_hangup_button"
+      },
+      {
+        "key": "call_mic_mute_button"
+      },
+      {
+        "key": "call-local-preview-card"
+      },
+      {
+        "key": "call_camera_toggle_button"
+      },
+      {
+        "key": "call-local-camera-paused"
+      },
+      {
+        "text": "本机相机不可用，语音可继续。轻点下方相机键两次重启视频。"
+      }
+    ],
+    "caption": "接听受控样例后，相机提示覆盖本机画中画，远端合成图和通话控制仍可见。"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "scene": "toxee-video-camera-unavailable",
+    "platform": "macos",
+    "title": "视频通话中的相机不可用",
+    "frame": "main",
+    "expected": [
+      "route-state-verified"
+    ],
+    "entry": "聊天 → 陈亮 → 受控视频来电 → 接听 → 向应用相机状态入口注入相机不可用",
+    "historical_frame": "main",
+    "phase": "seeded",
+    "overlay": "video",
+    "motion": true,
+    "conditions": [
+      "调试夹具经正式聊天入口触发原生应用的通话界面。来电、音频路由和本地及远端视频帧均为合成，没有启动麦克风、相机或真实对端通话。",
+      "通过 CameraAvailability.apply 注入应用状态。两端都未触发真实的操作系统相机中断。"
+    ],
+    "route": [
+      {
+        "video_fixture": "reset"
+      },
+      {
+        "root": "chats"
+      },
+      {
+        "open": "peer"
+      },
+      {
+        "video_fixture": "camera-supported"
+      },
+      {
+        "tap": "call_accept_button"
+      },
+      {
+        "video_fixture": "unavailable"
+      }
+    ],
+    "checks": [
+      {
+        "type": "InCallView"
+      },
+      {
+        "type": "RawImage"
+      },
+      {
+        "key": "call_hangup_button"
+      },
+      {
+        "key": "call_mic_mute_button"
+      },
+      {
+        "key": "call-local-preview-card"
+      },
+      {
+        "key": "call_camera_toggle_button"
+      },
+      {
+        "key": "call-local-camera-paused"
+      },
+      {
+        "text": "本机相机不可用，语音可继续。轻点下方相机键两次重启视频。"
+      }
+    ],
+    "caption": "接听受控样例后，相机提示覆盖本机画中画，远端合成图和通话控制仍可见。"
+  }
+]

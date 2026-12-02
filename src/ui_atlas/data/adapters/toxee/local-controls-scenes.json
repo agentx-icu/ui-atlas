@@ -1,0 +1,67 @@
+[
+  {
+    "app": "toxee",
+    "platform": "macos",
+    "phase": "local-controls",
+    "theme": "light",
+    "required": true,
+    "layer": "flutter-content",
+    "scene": "toxee-account-safety",
+    "frame": "password-empty",
+    "title": "本机注销确认",
+    "historical_frame": "toxee-account-safety-desktop-password-empty",
+    "entry": "设置 → 账号管理 → 设置独立账号密码 → 进入注销确认",
+    "caption": "要求当前账号密码。空密码时注销按钮处于禁用状态。",
+    "expected": [
+      "password-gate-visible",
+      "empty-delete-disabled"
+    ],
+    "conditions": [
+      "隔离测试身份与本地表单；未删除账号或加入远端群。"
+    ]
+  },
+  {
+    "app": "toxee",
+    "platform": "macos",
+    "phase": "local-controls",
+    "theme": "light",
+    "required": true,
+    "layer": "flutter-content",
+    "scene": "toxee-account-safety",
+    "frame": "password-error",
+    "title": "本机注销确认",
+    "historical_frame": "toxee-account-safety-desktop-password-error",
+    "entry": "设置 → 账号管理 → 注销账号 → 输入错误密码",
+    "caption": "注销确认保留错误提示，危险按钮已禁用，原账号保持活动。",
+    "expected": [
+      "wrong-password-rejected",
+      "delete-disabled-after-rejection",
+      "original-account-active"
+    ],
+    "conditions": [
+      "隔离测试身份与本地表单；未删除账号或加入远端群。"
+    ]
+  },
+  {
+    "app": "toxee",
+    "platform": "macos",
+    "phase": "local-controls",
+    "theme": "light",
+    "required": true,
+    "layer": "flutter-content",
+    "scene": "toxee-group-entry",
+    "frame": "password-limit",
+    "title": "通过 ID 加入群组",
+    "historical_frame": "toxee-group-entry-desktop-password-limit",
+    "entry": "联系人 → 创建或加入群组 → 提交超过 32 字节的群密码",
+    "caption": "群密码保持遮蔽，表单以内联方式提示最多 32 字节。",
+    "expected": [
+      "group-password-masked",
+      "utf8-password-too-long",
+      "join-form-remains"
+    ],
+    "conditions": [
+      "隔离测试身份与本地表单；未删除账号或加入远端群。"
+    ]
+  }
+]

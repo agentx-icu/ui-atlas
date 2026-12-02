@@ -1,0 +1,116 @@
+[
+  {
+    "app": "toxee",
+    "scene": "toxee-recovery-blocked",
+    "platform": "ios",
+    "title": "账号恢复未完成",
+    "entry": "冷启动 → 隔离的账号删除记录不可读取 → 恢复保护",
+    "frame": "main",
+    "theme": "light",
+    "locale": "zh-Hans",
+    "phase": "startup",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "startup-recovery-blocked",
+      "no-account-ui",
+      "malformed-record-preserved"
+    ],
+    "historical_frame": "main"
+  },
+  {
+    "app": "toxee",
+    "scene": "toxee-update-required",
+    "platform": "ios",
+    "title": "请升级应用",
+    "entry": "冷启动 → 本机数据的架构版本超出当前应用支持范围",
+    "frame": "main",
+    "theme": "light",
+    "locale": "zh-Hans",
+    "phase": "startup",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "startup-upgrade-required",
+      "no-account-ui",
+      "future-prefs-preserved"
+    ],
+    "historical_frame": "main"
+  },
+  {
+    "app": "toxee",
+    "scene": "toxee-update-required",
+    "platform": "ios",
+    "title": "无法打开版本下载页",
+    "entry": "启动门禁 → 打开下载页 → 受控平台返回失败",
+    "frame": "browser-unavailable",
+    "theme": "light",
+    "locale": "zh-Hans",
+    "phase": "startup",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "release-launch-failure-shown",
+      "future-prefs-preserved",
+      "no-account-ui"
+    ],
+    "historical_frame": "toxee-update-required-phone-browser-unavailable"
+  },
+  {
+    "app": "toxee",
+    "scene": "toxee-recovery-blocked",
+    "platform": "macos",
+    "title": "账号恢复未完成",
+    "entry": "冷启动 → 隔离的账号删除记录不可读取 → 恢复保护",
+    "frame": "main",
+    "theme": "light",
+    "locale": "zh-Hans",
+    "phase": "startup",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "startup-recovery-blocked",
+      "no-account-ui",
+      "malformed-record-preserved"
+    ],
+    "historical_frame": "main"
+  },
+  {
+    "app": "toxee",
+    "scene": "toxee-update-required",
+    "platform": "macos",
+    "title": "请升级应用",
+    "entry": "冷启动 → 本机数据的架构版本超出当前应用支持范围",
+    "frame": "main",
+    "theme": "light",
+    "locale": "zh-Hans",
+    "phase": "startup",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "startup-upgrade-required",
+      "no-account-ui",
+      "future-prefs-preserved"
+    ],
+    "historical_frame": "main"
+  },
+  {
+    "app": "toxee",
+    "scene": "toxee-update-required",
+    "platform": "macos",
+    "title": "无法打开版本下载页",
+    "entry": "启动门禁 → 打开下载页 → 受控平台返回失败",
+    "frame": "browser-unavailable",
+    "theme": "light",
+    "locale": "zh-Hans",
+    "phase": "startup",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "release-launch-failure-shown",
+      "future-prefs-preserved",
+      "no-account-ui"
+    ],
+    "historical_frame": "toxee-update-required-desktop-browser-unavailable"
+  }
+]

@@ -1,0 +1,298 @@
+[
+  {
+    "app": "toxee",
+    "phase": "account-recheck",
+    "scene": "toxee-identity",
+    "title": "欢迎与选择身份",
+    "platform": "ios",
+    "locale": "zh-Hans",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "historical_frame": "main",
+    "layer": "flutter-content",
+    "entry": "启动 → 在已保存的账号中核对演示身份",
+    "caption": "已保存的演示账号可以重新打开，恢复卡提示配置缺失时应先选择上方账号。",
+    "expected": [
+      "saved-account-visible",
+      "missing-profile-guidance"
+    ],
+    "conditions": [
+      "在正式启动与退出界面中操作独立的调试演示账户。"
+    ]
+  },
+  {
+    "app": "toxee",
+    "phase": "account-recheck",
+    "scene": "toxee-identity",
+    "title": "欢迎与选择身份",
+    "platform": "ios",
+    "locale": "zh-Hans",
+    "theme": "dark",
+    "frame": "dark-recovery",
+    "required": true,
+    "historical_frame": "toxee-identity-phone-dark-recovery",
+    "layer": "flutter-content",
+    "entry": "已保存的演示身份 → 用应用测试设置将主题预设为深色 → 正常退出登录",
+    "caption": "深色登录页保留已保存的账号和 .tox 恢复指引。",
+    "expected": [
+      "saved-account-visible",
+      "missing-profile-guidance",
+      "login-theme-selected-dark"
+    ],
+    "conditions": [
+      "在独立演示账号中使用应用的外观设置适配器写入深色，正常退出后核对真实登录页。"
+    ],
+    "historical_theme": "dark"
+  },
+  {
+    "app": "toxee",
+    "phase": "account-recheck",
+    "scene": "toxee-recovery",
+    "title": "身份仍登记 · 配置文件缺失",
+    "platform": "ios",
+    "locale": "zh-Hans",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "historical_frame": "main",
+    "layer": "flutter-content",
+    "entry": "欢迎页 → 选择已保存的账号 → 重新检查本机配置",
+    "caption": "应用仍保留已登记身份。重查后确认本机配置缺失，可另选原 .tox 文件。",
+    "expected": [
+      "profile-missing-visible",
+      "local-recheck-still-missing"
+    ],
+    "conditions": [
+      "隔离账户的真正配置先移入同目录保护位置；文件提交使用应用已有的调试入口，后续比较、写入和登录经过生产逻辑。"
+    ]
+  },
+  {
+    "app": "toxee",
+    "phase": "account-recheck",
+    "scene": "toxee-recovery",
+    "title": "身份仍登记 · 配置文件缺失",
+    "platform": "ios",
+    "locale": "zh-Hans",
+    "theme": "light",
+    "frame": "different",
+    "required": true,
+    "historical_frame": "toxee-recovery-phone-different",
+    "layer": "flutter-content",
+    "entry": "选择缺少配置的账号 → 选择不同身份的原生 .tox",
+    "caption": "不同身份的文件被拒绝。已登记账号的配置仍缺失，相邻独立文件保持原样。",
+    "expected": [
+      "different-identity-rejected",
+      "missing-profile-preserved"
+    ],
+    "conditions": [
+      "隔离账户的真正配置先移入同目录保护位置；文件提交使用应用已有的调试入口，后续比较、写入和登录经过生产逻辑。"
+    ]
+  },
+  {
+    "app": "toxee",
+    "phase": "account-recheck",
+    "scene": "toxee-recovery-found",
+    "title": "原配置已找回 · 重新打开",
+    "platform": "ios",
+    "locale": "zh-Hans",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "historical_frame": "main",
+    "layer": "flutter-content",
+    "entry": "选择缺少配置的账号 → 选择匹配的实际 .tox → 登录",
+    "caption": "匹配的文件已恢复原配置。另行点击登录后，打开同一身份。",
+    "expected": [
+      "same-profile-restored",
+      "same-identity-reopened"
+    ],
+    "conditions": [
+      "隔离账户的真正配置先移入同目录保护位置；文件提交使用应用已有的调试入口，后续比较、写入和登录经过生产逻辑。"
+    ],
+    "next_action": "reopen-matching-account"
+  },
+  {
+    "app": "toxee",
+    "phase": "account-recheck",
+    "scene": "toxee-import-file",
+    "title": "选择身份文件",
+    "platform": "ios",
+    "locale": "zh-Hans",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "historical_frame": "main",
+    "layer": "system-screen",
+    "entry": "欢迎页 → 导入账号 → 在真实系统选择器查看 .tox 和 ZIP → 点 .tox 进入预览",
+    "caption": "系统选择器列出两个隔离文件。选中加密 .tox、输入口令后看到身份预览，未确认导入。",
+    "expected": [
+      "native-pick-visible",
+      "isolated-tox-and-zip-visible",
+      "selected-tox-opens-preview"
+    ],
+    "conditions": [
+      "真实系统文件选择器打开应用准备的独立目录；两个文件均是隔离合成字节。仅打开预览。"
+    ],
+    "next_action": "open-selected-tox-preview"
+  },
+  {
+    "app": "toxee",
+    "phase": "account-recheck",
+    "scene": "toxee-identity",
+    "title": "欢迎与选择身份",
+    "platform": "macos",
+    "locale": "zh-Hans",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "historical_frame": "main",
+    "layer": "flutter-content",
+    "entry": "启动 → 在已保存的账号中核对演示身份",
+    "caption": "已保存的演示账号可以重新打开，恢复卡提示配置缺失时应先选择上方账号。",
+    "expected": [
+      "saved-account-visible",
+      "missing-profile-guidance"
+    ],
+    "conditions": [
+      "在正式启动与退出界面中操作独立的调试演示账户。"
+    ]
+  },
+  {
+    "app": "toxee",
+    "phase": "account-recheck",
+    "scene": "toxee-identity",
+    "title": "欢迎与选择身份",
+    "platform": "macos",
+    "locale": "zh-Hans",
+    "theme": "light",
+    "frame": "no-identity",
+    "required": true,
+    "historical_frame": "toxee-identity-desktop-no-identity",
+    "layer": "flutter-content",
+    "entry": "冷启动 → 确认暂无已保存的账号",
+    "caption": "冷启动时没有已保存的账号。欢迎页提供 .tox 恢复、账号导入和注册。",
+    "expected": [
+      "welcome-actions",
+      "empty-saved-accounts"
+    ],
+    "conditions": [
+      "在正式启动与退出界面中操作独立的调试演示账户。"
+    ]
+  },
+  {
+    "app": "toxee",
+    "phase": "account-recheck",
+    "scene": "toxee-identity",
+    "title": "欢迎与选择身份",
+    "platform": "macos",
+    "locale": "zh-Hans",
+    "theme": "dark",
+    "frame": "dark-recovery",
+    "required": true,
+    "historical_frame": "toxee-identity-desktop-dark-recovery",
+    "layer": "flutter-content",
+    "entry": "已保存的演示身份 → 用应用测试设置将主题预设为深色 → 正常退出登录",
+    "caption": "深色登录页保留已保存的账号和 .tox 恢复指引。",
+    "expected": [
+      "saved-account-visible",
+      "missing-profile-guidance",
+      "login-theme-selected-dark"
+    ],
+    "conditions": [
+      "在独立演示账号中使用应用的外观设置适配器写入深色，正常退出后核对真实登录页。"
+    ],
+    "historical_theme": "dark"
+  },
+  {
+    "app": "toxee",
+    "phase": "account-recheck",
+    "scene": "toxee-recovery",
+    "title": "身份仍登记 · 配置文件缺失",
+    "platform": "macos",
+    "locale": "zh-Hans",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "historical_frame": "main",
+    "layer": "flutter-content",
+    "entry": "欢迎页 → 选择已保存的账号 → 重新检查本机配置",
+    "caption": "应用仍保留已登记身份。重查后确认本机配置缺失，可另选原 .tox 文件。",
+    "expected": [
+      "profile-missing-visible",
+      "local-recheck-still-missing"
+    ],
+    "conditions": [
+      "隔离账户的真正配置先移入同目录保护位置；文件提交使用应用已有的调试入口，后续比较、写入和登录经过生产逻辑。"
+    ]
+  },
+  {
+    "app": "toxee",
+    "phase": "account-recheck",
+    "scene": "toxee-recovery",
+    "title": "身份仍登记 · 配置文件缺失",
+    "platform": "macos",
+    "locale": "zh-Hans",
+    "theme": "light",
+    "frame": "different",
+    "required": true,
+    "historical_frame": "toxee-recovery-desktop-different",
+    "layer": "flutter-content",
+    "entry": "选择缺少配置的账号 → 选择不同身份的原生 .tox",
+    "caption": "不同身份的文件被拒绝。已登记账号的配置仍缺失，相邻独立文件保持原样。",
+    "expected": [
+      "different-identity-rejected",
+      "missing-profile-preserved"
+    ],
+    "conditions": [
+      "隔离账户的真正配置先移入同目录保护位置；文件提交使用应用已有的调试入口，后续比较、写入和登录经过生产逻辑。"
+    ]
+  },
+  {
+    "app": "toxee",
+    "phase": "account-recheck",
+    "scene": "toxee-recovery-found",
+    "title": "原配置已找回 · 重新打开",
+    "platform": "macos",
+    "locale": "zh-Hans",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "historical_frame": "main",
+    "layer": "flutter-content",
+    "entry": "选择缺少配置的账号 → 选择匹配的实际 .tox → 登录",
+    "caption": "匹配的文件已恢复原配置。另行点击登录后，打开同一身份。",
+    "expected": [
+      "same-profile-restored",
+      "same-identity-reopened"
+    ],
+    "conditions": [
+      "隔离账户的真正配置先移入同目录保护位置；文件提交使用应用已有的调试入口，后续比较、写入和登录经过生产逻辑。"
+    ],
+    "next_action": "reopen-matching-account"
+  },
+  {
+    "app": "toxee",
+    "phase": "account-recheck",
+    "scene": "toxee-import-file",
+    "title": "选择身份文件",
+    "platform": "macos",
+    "locale": "zh-Hans",
+    "theme": "light",
+    "frame": "main",
+    "required": true,
+    "historical_frame": "main",
+    "layer": "native-window",
+    "entry": "欢迎页 → 导入账号 → 在真实系统选择器查看 .tox 和 ZIP → 点 .tox 进入预览",
+    "caption": "系统选择器列出两个隔离文件。选中加密 .tox、输入口令后看到身份预览，未确认导入。",
+    "expected": [
+      "native-pick-visible",
+      "isolated-tox-and-zip-visible",
+      "selected-tox-opens-preview"
+    ],
+    "conditions": [
+      "真实系统文件选择器打开应用准备的独立目录；两个文件均是隔离合成字节。仅打开预览。"
+    ],
+    "next_action": "open-selected-tox-preview"
+  }
+]
