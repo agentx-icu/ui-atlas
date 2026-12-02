@@ -6,7 +6,7 @@ import zlib
 from pathlib import Path
 
 from ui_atlas.catalog import archive
-from ui_atlas.evidence import inspect_png, review_trace_candidate, validate, validate_review
+from ui_atlas.evidence import inspect_png, review_trace_candidate, validate, validate_review, validate_saved_review
 from ui_atlas.model import detail_id, detail_path, frame_key, image_path, publishable
 
 
@@ -79,6 +79,14 @@ class ContractTest(unittest.TestCase):
                   "next_action": "verified", "trace": trace}
         receipt = {"run_id": "one", "review_schema": 2, "frames": [before]}
         self.assertEqual(validate_review(self.manifest, checked, receipt)["frames"][0]["trace"], trace)
+        legacy = {"run_id": "one", "frames": [before | {"trace": steps}, {
+            "key": result["key"], "status": "seen", "sha256": "b" * 64, "notes": "补拍前看过",
+        }]}
+        recovered, stale = validate_saved_review(self.manifest, checked, legacy)
+        self.assertIsNotNone(stale)
+        self.assertEqual(recovered["frames"][0]["next_action"], "unverified")
+        self.assertEqual(recovered["frames"][0]["legacy_trace"], steps)
+        self.assertIn(result["key"], recovered["missing_frames"])
         row["capture_attempt"] = 1
         frames[result["key"]]["capture_attempt"] = 2
         self.assertIsNone(review_trace_candidate(self.job, row, frames))

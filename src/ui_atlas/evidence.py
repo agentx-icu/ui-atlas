@@ -248,7 +248,7 @@ def normalize_trace(item, job, row, frames, legacy):
         return item | {"trace": {}} if "trace" in item else item
     candidate = review_trace_candidate(job, row, frames)
     if state == "verified" and candidate is not None:
-        if trace == candidate or (legacy and trace == candidate["steps"]):
+        if trace == candidate or (legacy and candidate["frame"] == key and trace == candidate["steps"]):
             return item | {"trace": candidate}
     if (state == "unverified" and isinstance(trace, dict)
             and nonempty_text(trace.get("reason"))):
