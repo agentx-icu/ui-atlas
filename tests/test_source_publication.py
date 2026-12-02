@@ -72,6 +72,28 @@ class SourceSnapshotTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, '输出目录.*跟踪'):
             source.lock_source(self.repo, 'worktree', self.adapter, output=output)
 
+    def test_worktree_output_cannot_supply_a_linked_build_input(self):
+        output = self.repo / 'ui-atlas-output'
+        output.mkdir()
+        asset = output / 'asset.txt'
+        asset.write_text('changes independently during a run')
+        (self.repo / 'linked-input').symlink_to(asset.relative_to(self.repo))
+        with self.assertRaisesRegex(ValueError, '链接指向图册输出目录'):
+            source.lock_source(self.repo, 'worktree', self.adapter, output=output)
+
+    def test_worktree_freezes_a_file_explicitly_referenced_by_a_link(self):
+        (self.repo / '.gitignore').write_text('local-input\nintermediate\n')
+        asset = self.repo / 'local-input'
+        asset.write_text('working input')
+        (self.repo / 'intermediate').symlink_to(asset.name)
+        (self.repo / 'linked-input').symlink_to('intermediate')
+        record, inputs = self.lock()
+        checkout = self.root / 'checkout'
+        source.isolated_checkout(self.repo, checkout, record, inputs)
+        self.assertEqual((checkout / 'linked-input').read_text(), 'working input')
+        asset.write_text('changed after capture')
+        self.assertNotEqual(self.lock()[0]['fingerprint'], record['fingerprint'])
+
     def test_directory_replaced_by_untracked_file_is_frozen(self):
         package = self.repo / 'root-module'
         package.mkdir()

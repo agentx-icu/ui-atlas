@@ -53,6 +53,13 @@ def contained_path(root, path):
     return target
 
 
+def worktree_link_target(repo, path, output):
+    target = contained_path(repo, path)
+    if output is not None and target.is_relative_to(output):
+        raise ValueError(f"工作树链接指向图册输出目录：{path.relative_to(repo)}")
+    return target
+
+
 def pubspec_files(repo, names):
     for name in names:
         path = repo / name
@@ -133,9 +140,7 @@ def working_inputs(repo, visited=None, *, versioned=True, output=None):
             if (repo / path).is_symlink():
                 # The link replaces the old directory, even when Git ignores it.
                 visible.add(parent)
-                target = contained_path(repo, repo / path)
-                if output is not None and target.is_relative_to(output):
-                    raise ValueError(f"工作树链接指向图册输出目录：{name}")
+                target = worktree_link_target(repo, repo / path, output)
                 if target.is_dir() and target != repo and target not in replacement_dirs:
                     replacement_dirs.add(target)
                     visible.add(target.relative_to(repo).as_posix())
@@ -151,6 +156,12 @@ def working_inputs(repo, visited=None, *, versioned=True, output=None):
                 break
         else:
             visible.add(name)
+    for name in tuple(visible):
+        path = repo / name
+        if path.is_symlink():
+            target = worktree_link_target(repo, path, output)
+            if target.is_file():
+                visible.add(target.relative_to(repo).as_posix())
     names = sorted(visible)
     for name in names:
         path = repo / name
@@ -306,7 +317,7 @@ def copy_worktree(repo, destination, inputs):
             elif target.is_dir():
                 shutil.rmtree(target)
             link = Path(identity[1])
-            if link.is_absolute() or not Path(os.path.normpath(source.parent / link)).is_relative_to(repo):
+            if link.is_absolute() or Path(os.path.normpath(source.parent / link)) != resolved:
                 link = Path(os.path.relpath(destination / resolved.relative_to(repo), target.parent))
             target.symlink_to(link)
         else:
