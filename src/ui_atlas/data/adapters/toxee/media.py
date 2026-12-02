@@ -476,23 +476,30 @@ def capture_media(driver, request, app, bundle, version, facts, rows, scratch):
                                                                          'foregroundChatVerified': True,
                                                                          'foregroundChatOCR': region})
                         else:
-                            desktop_checks = requirements
-                            if theme == 'dark':
-                                ui.hide_keyboard()
+                            ui.hide_keyboard()
 
-                                def dark_chat_visible():
-                                    composer = ui.call(CHAT_COMPOSER_PROBE, isolateId=ui.isolate, reportTheme='true')
-                                    return (composer.get('ok') is True and composer.get('brightness') == 'dark'
-                                            and all(ui.contains_text(line) for line in DRAFT.splitlines())
-                                            and ui.contains_text(FAILED_TEXT) and retry_visible()
-                                            and ui.contains_text('Shift+Enter'))
+                            def desktop_chat_visible():
+                                composer = ui.call(CHAT_COMPOSER_PROBE, isolateId=ui.isolate, reportTheme='true')
+                                return (composer.get('ok') is True and composer.get('brightness') == theme
+                                        and all(ui.contains_text(line) for line in DRAFT.splitlines())
+                                        and ui.contains_text(FAILED_TEXT) and retry_visible()
+                                        and ui.contains_text('Shift+Enter'))
 
-                                driver.wait_for(dark_chat_visible, 'macOS dark composer, draft and retry', 12)
-                                desktop_checks = requirements | {'foregroundChatTheme': 'dark'}
-                            emit(scene, frame, take(theme), checks=desktop_checks)
+                            driver.wait_for(desktop_chat_visible, f'macOS {theme} composer, draft and retry', 12)
+                            emit(scene, frame, take(theme), checks=requirements | {'foregroundChatTheme': theme})
                     attempt(f'{theme} chat frame', settled_chat)
 
             emit_chat('toxee-chat-states', 'light')
+            if (platform == 'ios' and ('toxee-chat-states', 'main') in jobs
+                    and jobs.keys() & {('toxee-chat-failure-dark', 'main'),
+                                       ('toxee-chat-failure-dark', 'without-system-keyboard')}):
+                def keyboard_closed():
+                    composer = ui.call(CHAT_COMPOSER_PROBE, isolateId=ui.isolate)
+                    return composer.get('ok') is True and composer.get('physicalInset') == 0
+
+                if not keyboard_closed():
+                    ui.hide_keyboard()
+                    driver.wait_for(keyboard_closed, 'iOS light keyboard dismissal before dark appearance', 12)
             ui.setting('themeMode', 'dark')
             time.sleep(.65)
             if platform == 'ios':
@@ -751,7 +758,7 @@ def build_media(driver, request, rows):
         native_keyboard = platform == 'ios' and any(job['scene'].startswith('toxee-chat-')
                                                    and job['layer'] == 'system-screen' for job in jobs)
         desktop_theme_probe = platform == 'macos' and any(
-            job['scene'] == 'toxee-chat-failure-dark' and job['frame'] == 'main' for job in jobs)
+            job['scene'] in {'toxee-chat-states', 'toxee-chat-failure-dark'} and job['frame'] == 'main' for job in jobs)
         composer_probe = native_keyboard or desktop_theme_probe
         transfer = any((job['scene'], job['frame']) in TRANSFER_FRAMES for job in jobs)
         # Canonical bootstrap verifies the pinned native overlay before the

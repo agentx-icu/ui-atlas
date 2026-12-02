@@ -21,7 +21,7 @@ class ToxeeNativePickerTest(unittest.TestCase):
                 labelled_navigation_cancel=False, chat_lines=None, events=None, slow_open=False,
                 fail_chat_after_files=False, no_panel=False, browse_direct_to_app=False,
                 slow_folder_items=False, native_cover_without_ocr=False, content_ocr_only=False,
-                permission_prompt=None):
+                permission_prompt=None, trace_keyboard=False):
         jobs = [job | {'key': f"{job['scene']}/{job['frame']}"}
                 for job in media.definitions() if job['platform'] == 'ios'
                 and (job['scene'], job['frame']) in requested]
@@ -42,6 +42,25 @@ class ToxeeNativePickerTest(unittest.TestCase):
         covered = False
         now = 0
         events = [] if events is None else events
+        theme = 'light'
+        physical_inset = 0
+        closing_polls = 0
+
+        def setting(key, value):
+            nonlocal theme
+            if key == 'themeMode':
+                theme = value
+                events.append(f'theme:{theme}')
+
+        def hide_keyboard():
+            nonlocal closing_polls
+            if physical_inset:
+                events.append(f'unfocus:{theme}')
+                closing_polls = 2
+
+        def app_content():
+            events.append(f'content:{theme}:{physical_inset}')
+            return b'validated Flutter content'
 
         def screenshot(*args):
             if 'screenshot' in args:
@@ -49,6 +68,8 @@ class ToxeeNativePickerTest(unittest.TestCase):
             elif args[0] == 'sips':
                 self.assertEqual(args[1:7], ('-c', '1688', '1206', '--cropOffset', '210', '0'))
                 args[-1].write_text('chat-crop')
+            elif args[:3] == ('xcrun', 'simctl', 'ui'):
+                events.append(f'system:{args[-1]}')
             return '/Applications/Xcode.app/Contents/Developer'
 
         def labels(path):
@@ -111,7 +132,18 @@ class ToxeeNativePickerTest(unittest.TestCase):
             screen = ('system-permission' if permission_prompt else 'phone' if no_panel else 'presenting' if slow_open else
                       'files-search' if active_search else 'recents' if browse_direct_to_app else 'my-files')
 
-        def probe_tool(tool, **_):
+        def probe_tool(tool, **arguments):
+            nonlocal closing_polls, physical_inset
+            if trace_keyboard and tool == 'ext.ui_atlas.mediaKeyboard':
+                if arguments.get('show') == 'true':
+                    physical_inset = 724
+                    events.append(f'show:{theme}')
+                if closing_polls:
+                    closing_polls -= 1
+                    if not closing_polls:
+                        physical_inset = 0
+                    events.append(f'closing-inset:{physical_inset}')
+                return {'ok': True, 'physicalInset': physical_inset}
             if permission_prompt and tool == 'ext.mcp.toolkit.l3_native_cover_probe':
                 return {'ok': True, 'supported': True, 'presented': screen not in ('phone', 'system-permission')}
             if (native_cover_without_ocr or content_ocr_only) and tool == 'ext.mcp.toolkit.l3_native_cover_probe':
@@ -141,6 +173,9 @@ class ToxeeNativePickerTest(unittest.TestCase):
                     return capture.wait_for(probe, name, seconds)
             if value := probe():
                 return value
+            if trace_keyboard:
+                if value := probe():
+                    return value
             if permission_prompt and name == 'native iOS Files sheet' and screen == 'my-files':
                 if value := probe():
                     return value
@@ -154,6 +189,10 @@ class ToxeeNativePickerTest(unittest.TestCase):
         ui.call.side_effect = probe_tool
         ui.l3.side_effect = run_tool
         ui.tap_at_key.side_effect = open_picker
+        if trace_keyboard:
+            ui.setting.side_effect = setting
+            ui.hide_keyboard.side_effect = hide_keyboard
+            ui.png.side_effect = app_content
         facts = {'commit': 'a' * 40, 'ui_kernel_sha256': 'b' * 64}
         history = {'renderMessages': [{'text': media.FAILED_TEXT, 'status': 3}],
                    'messages': [{'fileName': media.FILE_NAME, 'isPending': True, 'isReceived': False}]}
@@ -320,15 +359,38 @@ class ToxeeNativePickerTest(unittest.TestCase):
         self.assertIn('native iOS Files sheet', error)
         self.assertNotIn('deny-system-permission', events)
 
-    def macos_dark_chat(self, *, brightness='dark', missing_text=()):
+    def test_ios_waits_for_the_light_keyboard_to_close_before_switching_dark(self):
+        events = []
+        light, dark = 'toxee-chat-states', 'toxee-chat-failure-dark'
+        rows, _, error = self.capture({(light, 'main'), (dark, 'without-system-keyboard'), (dark, 'main')},
+                                      events=events, trace_keyboard=True)
+        self.assertEqual(error, '')
+        self.assertEqual([row['key'] for row in rows], [f'{light}/main', f'{dark}/without-system-keyboard', f'{dark}/main'])
+        lifecycle = [event for event in events if event not in {'chat', 'content:light:0', 'ocr:phone'}]
+        self.assertEqual(lifecycle[:8],
+                         ['show:light', 'unfocus:light', 'closing-inset:724', 'closing-inset:0',
+                          'theme:dark', 'system:dark', 'content:dark:0', 'show:dark'])
+
+    def test_ios_dark_only_keeps_its_first_keyboard_session_for_the_dark_theme(self):
+        events = []
+        dark = 'toxee-chat-failure-dark'
+        rows, _, error = self.capture({(dark, 'without-system-keyboard'), (dark, 'main')},
+                                      events=events, trace_keyboard=True)
+        self.assertEqual(error, '')
+        self.assertEqual([row['key'] for row in rows], [f'{dark}/without-system-keyboard', f'{dark}/main'])
+        self.assertEqual([event for event in events if event not in {'chat', 'content:light:0'}][:4],
+                         ['theme:dark', 'system:dark', 'content:dark:0', 'show:dark'])
+
+    def macos_chat(self, *, theme='dark', brightness=None, missing_text=()):
         driver, ui = Mock(), Mock()
         driver.macos_app.return_value = nullcontext((ui, 'owned-mac-app', 'macOS', None))
         driver.native_focus.return_value = nullcontext()
         driver.provision_seed.return_value = {'peer': 'isolated-contact'}
         driver.size_of.return_value = [1280, 800]
+        scene = 'toxee-chat-failure-dark' if theme == 'dark' else 'toxee-chat-states'
         job = next(job for job in media.definitions() if job['platform'] == 'macos'
-                   and job['scene'] == 'toxee-chat-failure-dark' and job['frame'] == 'main')
-        job = job | {'key': 'toxee-chat-failure-dark/main'}
+                   and job['scene'] == scene and job['frame'] == 'main')
+        job = job | {'key': f'{scene}/main'}
         events, rows = [], []
         ui.visible.return_value = False
         ui.setting.side_effect = lambda key, value: events.append((key, value))
@@ -339,7 +401,7 @@ class ToxeeNativePickerTest(unittest.TestCase):
             self.assertEqual(arguments['reportTheme'], 'true')
             self.assertNotIn('show', arguments)
             events.append('live-composer-theme')
-            return {'ok': True, 'brightness': brightness}
+            return {'ok': True, 'brightness': brightness or theme}
 
         def visible_text(text):
             if 'unfocus' in events:
@@ -377,7 +439,7 @@ class ToxeeNativePickerTest(unittest.TestCase):
         return rows, events, ''
 
     def test_macos_dark_unfocuses_then_verifies_the_live_draft_and_failure_before_capture(self):
-        rows, events, error = self.macos_dark_chat()
+        rows, events, error = self.macos_chat()
         self.assertEqual(error, '')
         self.assertEqual([row['key'] for row in rows], ['toxee-chat-failure-dark/main'])
         self.assertEqual(rows[0]['checks']['foregroundChatTheme'], 'dark')
@@ -386,11 +448,20 @@ class ToxeeNativePickerTest(unittest.TestCase):
             self.assertLess(events.index('unfocus'), events.index(marker))
             self.assertLess(events.index(marker), events.index('stable-png'))
 
+    def test_macos_light_also_unfocuses_and_checks_the_live_light_theme_before_capture(self):
+        rows, events, error = self.macos_chat(theme='light')
+        self.assertEqual(error, '')
+        self.assertEqual([row['key'] for row in rows], ['toxee-chat-states/main'])
+        self.assertEqual(rows[0]['checks']['foregroundChatTheme'], 'light')
+        self.assertLess(events.index('unfocus'), events.index('live-composer-theme'))
+        self.assertLess(events.index('live-composer-theme'), events.index('stable-png'))
+        self.assertLess(events.index('stable-png'), events.index(('themeMode', 'dark')))
+
     def test_macos_dark_rejects_the_wrong_live_theme_or_missing_draft_and_retry(self):
         retries = ('失败 · 重试', '失败·重试')
         for brightness, missing_text in (('light', ()), ('dark', media.DRAFT.splitlines()[1:]), ('dark', retries)):
             with self.subTest(brightness=brightness, missing_text=missing_text):
-                rows, events, error = self.macos_dark_chat(brightness=brightness, missing_text=missing_text)
+                rows, events, error = self.macos_chat(brightness=brightness, missing_text=missing_text)
                 self.assertEqual(rows, [])
                 self.assertIn('macOS dark', error)
                 self.assertNotIn('stable-png', events)
