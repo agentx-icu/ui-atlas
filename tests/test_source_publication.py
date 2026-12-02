@@ -88,6 +88,24 @@ class SourceSnapshotTest(unittest.TestCase):
         source.isolated_checkout(self.repo, checkout, record, inputs)
         self.assertEqual((checkout / package.name).read_text(), 'replacement')
 
+    def test_directory_replaced_by_internal_symlink_preserves_the_link(self):
+        original = self.repo / 'lib'
+        original.mkdir()
+        (original / 'widget.dart').write_text('original')
+        identity = ('-c', 'user.name=Sample', '-c', 'user.email=test@example.invalid')
+        source.git(self.repo, 'add', '.')
+        source.git(self.repo, *identity, 'commit', '-m', 'Track the original directory')
+        source.git(self.repo, 'mv', 'lib', 'src')
+        (self.repo / 'src/widget.dart').write_text('worktree change')
+        original.symlink_to('src', target_is_directory=True)
+
+        record, inputs = self.lock()
+        checkout = self.root / 'checkout'
+        source.isolated_checkout(self.repo, checkout, record, inputs)
+        self.assertTrue((checkout / 'lib').is_symlink())
+        self.assertEqual((checkout / 'lib/widget.dart').read_text(), 'worktree change')
+        self.assertEqual((checkout / 'lib').resolve(), checkout / 'src')
+
     def test_offline_checkout_uses_locally_cached_submodule_commit(self):
         from shutil import rmtree
 

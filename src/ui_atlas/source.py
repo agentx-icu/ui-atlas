@@ -114,7 +114,8 @@ def working_inputs(repo, visited=None, *, versioned=True, output=None):
                  and (repo / name).with_name("pubspec_overrides.yaml").is_file())
     names = sorted(name for name in names
                    if (output is None or not (repo / name).is_relative_to(output))
-                   and not any(parent.as_posix() in pins for parent in Path(name).parents))
+                   and not any(parent.as_posix() in pins or (repo / parent).is_symlink()
+                               for parent in Path(name).parents))
     for name in names:
         path = repo / name
         contained_path(repo, path)
