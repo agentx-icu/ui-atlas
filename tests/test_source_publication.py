@@ -135,7 +135,7 @@ class SourceSnapshotTest(unittest.TestCase):
                    'commit', '-m', 'Track directory')
         generated = self.repo / '.generated'
         generated.mkdir()
-        target = generated / 'ios'
+        target = generated / 'renamed-native'
         directory.rename(target)
         (target / 'widget.dart').write_text('current source')
         (target / 'helper.dart').write_text('new source')
@@ -149,7 +149,7 @@ class SourceSnapshotTest(unittest.TestCase):
             generated_plugins.mkdir(parents=True)
             (generated_plugins / 'plugin').symlink_to(cache, target_is_directory=True)
         (self.repo / '.gitignore').write_text('lib\n.generated\n')
-        directory.symlink_to('.generated/ios', target_is_directory=True)
+        directory.symlink_to('.generated/renamed-native', target_is_directory=True)
 
         record, inputs = self.lock()
         checkout = self.root / 'checkout'
@@ -160,6 +160,27 @@ class SourceSnapshotTest(unittest.TestCase):
         self.assertFalse((checkout / 'lib/build').exists())
         self.assertFalse((checkout / 'lib/.symlinks').exists())
         self.assertFalse((checkout / 'lib/Flutter/ephemeral').exists())
+
+    def test_replacement_link_respects_git_ignore_in_an_already_listed_target(self):
+        original = self.repo / 'original'
+        target = self.repo / 'native'
+        for path in (original, target):
+            path.mkdir()
+            (path / 'source.txt').write_text(path.name)
+        (self.repo / '.gitignore').write_text('native/local-cache\n')
+        source.git(self.repo, 'add', '.')
+        source.git(self.repo, '-c', 'user.name=Sample', '-c', 'user.email=test@example.invalid',
+                   'commit', '-m', 'Track both directories')
+        (original / 'source.txt').unlink()
+        original.rmdir()
+        original.symlink_to('native', target_is_directory=True)
+        (target / 'local-cache').symlink_to(self.root, target_is_directory=True)
+
+        record, inputs = self.lock()
+        checkout = self.root / 'checkout'
+        source.isolated_checkout(self.repo, checkout, record, inputs)
+        self.assertEqual((checkout / 'original/source.txt').read_text(), 'native')
+        self.assertFalse((checkout / 'native/local-cache').is_symlink())
 
     def test_offline_checkout_uses_locally_cached_submodule_commit(self):
         from shutil import rmtree

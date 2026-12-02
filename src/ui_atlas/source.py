@@ -12,6 +12,7 @@ from .pubspec import dependency_paths
 GIT_ENV = {**os.environ, "GIT_TERMINAL_PROMPT": "0",
            "GIT_SSH_COMMAND": os.environ.get("GIT_SSH_COMMAND", "ssh -o BatchMode=yes -o ConnectTimeout=10")}
 OFFLINE_GIT = ("-c", "protocol.allow=never", "-c", "protocol.file.allow=always")
+APPLE_PLATFORM_DIRS = {"ios", "macos"}
 
 
 def git(repo, *args, timeout=180, binary=False):
@@ -71,18 +72,20 @@ def local_dependencies(repo, names):
                 yield dependency
 
 
-def directory_files(dependency):
+def directory_files(dependency, *, apple_root=False):
     inputs = []
+    apple_dirs = set()
     for directory, dirs, files in os.walk(dependency):
         root = Path(directory)
         ignored = {".git"}
         if root == dependency or "pubspec.yaml" in files:
             ignored.update({".dart_tool", "build"})
-        if "Podfile" in files or root.name in {"ios", "macos"}:
+        if "Podfile" in files or root.name in APPLE_PLATFORM_DIRS or (apple_root and root == dependency):
+            apple_dirs.add(root)
             ignored.update({"Pods", ".symlinks"})
         elif root == dependency:
             ignored.add("Pods")
-        if root.name == "Flutter" and root.parent.name in {"ios", "macos"}:
+        if root.name == "Flutter" and root.parent in apple_dirs:
             ignored.add("ephemeral")
         dirs[:] = [name for name in dirs if name not in ignored]
         for name in files + dirs:
@@ -102,7 +105,8 @@ def working_inputs(repo, visited=None, *, versioned=True, output=None):
     pins = {}
     if versioned:
         committed = tracked_paths(repo, "ls-tree", "-r", "-z", "--name-only", "HEAD")
-        names = set(git_files(repo)) | committed
+        declared = set(git_files(repo))
+        names = declared | committed
         index = git(repo, "ls-files", "--stage", "-z", binary=True)
         pins = gitlinks(index)
         if output is not None:
@@ -112,6 +116,7 @@ def working_inputs(repo, visited=None, *, versioned=True, output=None):
                 raise ValueError(f"输出目录与 Git 跟踪的输入重叠：{output}")
     else:
         names = set(directory_files(repo))
+        declared = names.copy()
     # Git-ignored pub overrides can still alter Flutter resolution.
     names.update(str((repo / name).with_name("pubspec_overrides.yaml").relative_to(repo))
                  for name in list(names) if Path(name).name == "pubspec.yaml"
@@ -134,9 +139,10 @@ def working_inputs(repo, visited=None, *, versioned=True, output=None):
                 if target.is_dir() and target != repo and target not in replacement_dirs:
                     replacement_dirs.add(target)
                     visible.add(target.relative_to(repo).as_posix())
-                    if not (target / ".git").exists():
+                    # Keep Git's exclusions for a target already listed in the worktree.
+                    if not (target / ".git").exists() and not any((repo / entry).is_relative_to(target) for entry in declared):
                         visible.update((target / child).relative_to(repo).as_posix()
-                                       for child in directory_files(target)
+                                       for child in directory_files(target, apple_root=path.name in APPLE_PLATFORM_DIRS)
                                        if output is None or not (target / child).is_relative_to(output))
                 # Previously tracked descendants can live in a generated directory.
                 referent = contained_path(repo, repo / name)
