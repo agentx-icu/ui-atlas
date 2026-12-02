@@ -36,6 +36,6 @@ details{margin:.7em 0}
 summary{cursor:pointer}
 table{width:100%;border-collapse:collapse;background:var(--card)}
 th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
-ul{padding-left:1.4em}
+ul{padding-left:1.4em;overflow-wrap:anywhere}
 [hidden]{display:none!important}
 @media(max-width:460px){article,.metric,.panel{padding:10px 12px}}
