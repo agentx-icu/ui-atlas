@@ -5,7 +5,7 @@ import sys
 import zlib
 from collections import defaultdict
 
-from .model import APPS, capture_path, detail_id, detail_path, frame_key, image_path, sha_file
+from .model import APPS, anchor, capture_path, detail_id, detail_path, frame_key, image_path, sha_file
 
 SIGNATURE = b"\x89PNG\r\n\x1a\n"
 CHANNELS = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}
@@ -224,7 +224,7 @@ def normalize_trace(item, job, row, frames, legacy):
     if not job.get("next_action"):
         if state or trace:
             raise ValueError(f"帧未登记需要复验的下一步 {key!r}")
-        return item
+        return item | {"trace": {}} if "trace" in item else item
     candidate = review_trace_candidate(job, row, frames)
     if state == "verified" and candidate is not None:
         if trace == candidate or (legacy and trace == candidate["steps"]):
@@ -272,7 +272,11 @@ def validate_review(manifest, checked, review):
                 or item.get("sha256") != checked["frames"][key]["sha256"]
                 or item.get("status") not in ("seen", "issue", "unclear")):
             raise ValueError(f"无效、重复或指纹不符的帧审核 {key!r}")
-        frames[key] = normalize_trace(item, frame_targets[key], checked["frames"][key], checked["frames"], legacy)
+        job, row = frame_targets[key], checked["frames"][key]
+        path = detail_path(job) + "#" + anchor(job)
+        if not legacy and (item.get("path", path) != path or item.get("image", row["image"]) != row["image"]):
+            raise ValueError(f"帧审核路径未指向本轮对应原图或详情 {key!r}")
+        frames[key] = normalize_trace(item, job, row, checked["frames"], legacy)
     for item in review_entries(review, "findings"):
         key = item.get("id")
         refs = item.get("evidence")
@@ -309,3 +313,41 @@ def validate_review(manifest, checked, review):
                 frames=list(frames.values()), findings=list(findings.values()), cross_app=cross_app,
                 missing_details=missing_details, missing_frames=missing_frames, missing_cross_app=missing_cross_app,
                 unresolved=unresolved, legacy_details_pending=legacy_details_pending)
+
+
+def validate_saved_review(manifest, checked, review):
+    """Retain unaffected decisions if a reshoot invalidated some saved evidence."""
+    try:
+        return validate_review(manifest, checked, review), None
+    except ValueError as stale:
+        if not isinstance(review, dict) or review.get("run_id") != manifest["run_id"]:
+            raise
+        details, targets = review_targets(manifest, checked)
+        current = checked["frames"]
+        kept = []
+        replaced = set()
+        adjusted = False
+        for item in review_entries(review, "frames"):
+            key = item.get("key")
+            if isinstance(key, str) and (key not in current or item.get("sha256") != current[key]["sha256"]):
+                replaced.add(key)
+                continue
+            if isinstance(key, str) and item.get("next_action") == "verified" and isinstance(item.get("trace"), dict):
+                trace = item["trace"]
+                job = targets[key]
+                role = job.get("next_action_evidence", job["frame"])
+                if (job.get("next_action") and trace.get("action") == job["next_action"]
+                        and trace.get("frame") == frame_key(job | {"frame": role})
+                        and trace != review_trace_candidate(job, current[key], current)):
+                    item = item | {"next_action": "unverified", "trace": {"reason": "原复验结果有变化，需核对当前证据。"}}
+                    adjusted = True
+            kept.append(item)
+        saved_details = review_entries(review, "details")
+        kept_details = [item for item in saved_details if not isinstance(item.get("id"), str) or item["id"] in details]
+        if not replaced and not adjusted and len(kept_details) == len(saved_details):
+            raise
+        recovered = review | {"frames": kept, "details": kept_details}
+        for field in ("findings", "cross_app"):
+            recovered[field] = [item for item in review_entries(review, field)
+                                if not text_list(item.get("evidence")) or replaced.isdisjoint(item["evidence"])]
+        return validate_review(manifest, checked, recovered), str(stale)

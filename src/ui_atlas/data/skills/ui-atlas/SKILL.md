@@ -9,7 +9,7 @@ description: Use when the user asks to generate the latest real screenshot atlas
 
 在应用工作区运行 `ui-atlas doctor` 和 `ui-atlas inventory`，两条命令均传 `--workspace "$workspace" --output "$output"`。使用同一组绝对路径执行后续命令。默认输出目录是工作区下的 `ui-atlas-output`，项目配置或 `--output` 可覆盖。
 
-- 全量刷新用 `ui-atlas run --workspace "$workspace" --output "$output"`。默认锁定远端默认分支。用户选择本地改版时加 `--source worktree`，使用缓存版本时加 `--source offline`，交付时说明来源。
+- 全量刷新用 `ui-atlas run --workspace "$workspace" --output "$output"`。默认锁定远端默认分支。用户选择本地改版时加 `--source worktree`，使用缓存版本时加 `--source offline`。离线模式要求本机已缓存相应主仓和子模块提交。交付时说明来源。
 - 代表流程加 `--pilot`。专项加 `--app`、`--scene` 或 `--platform`，可重复指定。复查历史问题时，从旧轮 `review/findings.json` 按稳定问题 ID 读 `evidence`，将关联帧还原为应用、场景和平台，同时核对本轮 `inventory`。采集仍适用的场景，可用 `--baseline "$prior_run"` 对照同一输出目录里的旧轮。找不到现版对应入口时写明缺口。
 - 采集过程中，从 CLI 打印的运行目录读取 `manifest.json`，汇报必拍分母、当前有证据的帧、失败与缺口。完成后以 `summary.json` 中的通过校验数为准。中断后执行 `ui-atlas resume "$run_id" --workspace "$workspace" --output "$output"`，输入已变更时新开一轮。已登记的驱动缺口保留在清单和报告中。
 
@@ -30,6 +30,8 @@ ui-atlas review export "$run_id" --workspace "$workspace" --output "$output" > "
 ## 提交部分审核和核验交付
 
 部分审核只提交已实际访问的详情、原图和相应发现。删除尚未审阅的导出占位项。再次导入会替换本轮提交，续审时带上同一运行、图像哈希仍匹配的已核实记录。旧自由文本轨迹缺少当前帧的结构化绑定时保留为待核实。每次导入后重新打开报告。
+
+同一轮补拍后，从 `review/coverage.json` 和 `review/findings.json` 读取仍通过校验的记录。重新查看被替换的原图，复验结果有变的操作，再与保留的记录一起提交。
 
 ```sh
 ui-atlas review import "$run_id" "$result" --workspace "$workspace" --output "$output"

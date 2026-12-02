@@ -10,6 +10,7 @@ from .model import digest, now, sha_file
 
 GIT_ENV = {**os.environ, "GIT_TERMINAL_PROMPT": "0",
            "GIT_SSH_COMMAND": os.environ.get("GIT_SSH_COMMAND", "ssh -o BatchMode=yes -o ConnectTimeout=10")}
+OFFLINE_GIT = ("-c", "protocol.allow=never", "-c", "protocol.file.allow=always")
 
 
 def git(repo, *args, timeout=180, binary=False):
@@ -24,6 +25,11 @@ def git(repo, *args, timeout=180, binary=False):
 def git_files(repo):
     paths = git(repo, "ls-files", "-z", "--cached", "--others", "--exclude-standard", binary=True)
     return sorted({os.fsdecode(path) for path in paths.split(b"\0") if path})
+
+
+def tracked_paths(repo, *command):
+    paths = git(repo, *command, binary=True)
+    return {os.fsdecode(path) for path in paths.split(b"\0") if path}
 
 
 def contained_path(root, path):
@@ -72,18 +78,28 @@ def directory_files(dependency):
                   and (path.is_symlink() or path.is_file()))
 
 
-def working_inputs(repo, visited=None, *, versioned=True):
+def working_inputs(repo, visited=None, *, versioned=True, output=None):
     repo = repo.resolve()
     visited = set() if visited is None else visited
     if repo in visited:
         return {}
     visited.add(repo)
     files = {}
-    names = git_files(repo) if versioned else directory_files(repo)
+    if versioned:
+        committed = tracked_paths(repo, "ls-tree", "-r", "-z", "--name-only", "HEAD")
+        names = set(git_files(repo)) | committed
+        if output is not None:
+            staged = tracked_paths(repo, "ls-files", "-z", "--cached")
+            if any((repo / name).is_relative_to(output) or output.is_relative_to(repo / name)
+                   for name in committed | staged):
+                raise ValueError(f"输出目录与 Git 跟踪的输入重叠：{output}")
+    else:
+        names = set(directory_files(repo))
     # Git-ignored pub overrides can still alter Flutter resolution.
-    names = sorted(set(names) | {str((repo / name).with_name("pubspec_overrides.yaml").relative_to(repo))
-                                for name in names if Path(name).name == "pubspec.yaml"
-                                and (repo / name).with_name("pubspec_overrides.yaml").is_file()})
+    names.update(str((repo / name).with_name("pubspec_overrides.yaml").relative_to(repo))
+                 for name in list(names) if Path(name).name == "pubspec.yaml"
+                 and (repo / name).with_name("pubspec_overrides.yaml").is_file())
+    names = sorted(name for name in names if output is None or not (repo / name).is_relative_to(output))
     for name in names:
         path = repo / name
         contained_path(repo, path)
@@ -111,14 +127,19 @@ def adapter_hash(adapter):
                    if path.is_file() and "__pycache__" not in path.parts and not path.name.startswith(".")})
 
 
-def lock_source(repo, mode, adapter, input_paths=()):
+def lock_source(repo, mode, adapter, input_paths=(), *, output=None):
     if not repo.is_dir():
         raise ValueError(f"仓库不存在 {repo}")
     resolved = now()
+    ignored_output = None
     if mode == "worktree":
         commit = git(repo, "rev-parse", "HEAD")
         branch = git(repo, "rev-parse", "--abbrev-ref", "HEAD")
-        inputs = working_inputs(repo)
+        if output is not None and (candidate := Path(output).resolve()).is_relative_to(repo.resolve()):
+            if candidate == repo.resolve() or candidate.is_relative_to(repo.resolve() / ".git"):
+                raise ValueError(f"工作树模式须使用独立输出目录：{candidate}")
+            ignored_output = candidate
+        inputs = working_inputs(repo, output=ignored_output)
     elif mode == "offline":
         branch = git(repo, "symbolic-ref", "refs/remotes/origin/HEAD")
         commit = git(repo, "rev-parse", branch)
@@ -147,6 +168,8 @@ def lock_source(repo, mode, adapter, input_paths=()):
         verify_input_files(record)
     if inputs is not None:
         record["working_input_sha256"] = digest(inputs)
+    if ignored_output is not None:
+        record["working_output"] = str(ignored_output)
     record["fingerprint"] = digest({key: value for key, value in record.items() if key != "resolved_at"})
     return record, inputs
 
@@ -196,6 +219,8 @@ def copy_worktree(repo, destination, inputs):
             continue
         target.parent.mkdir(parents=True, exist_ok=True)
         if identity[0] == "gitlink":
+            if target.is_symlink() or target.is_file():
+                target.unlink()
             target.mkdir(exist_ok=True)
             copy_worktree(source, target, identity[2])
         elif identity[0] == "symlink":
@@ -203,6 +228,8 @@ def copy_worktree(repo, destination, inputs):
                 raise ValueError(f"冻结时符号链接发生变化：{name}")
             if target.is_symlink() or target.is_file():
                 target.unlink()
+            elif target.is_dir():
+                shutil.rmtree(target)
             link = Path(identity[1])
             if link.is_absolute() or not Path(os.path.normpath(source.parent / link)).is_relative_to(repo):
                 link = Path(os.path.relpath(destination / resolved.relative_to(repo), target.parent))
@@ -210,6 +237,8 @@ def copy_worktree(repo, destination, inputs):
         else:
             if target.is_symlink():
                 target.unlink()
+            elif target.is_dir():
+                shutil.rmtree(target)
             shutil.copy2(source, target)
             if (target.stat().st_mode & 0o777) != identity[0] or sha_file(target) != identity[1]:
                 raise ValueError(f"冻结时工作树文件变化：{name}")
@@ -265,21 +294,47 @@ def verify_checkout_links(checkout):
             verify_checkout_links(path)
 
 
+def checkout_cached_submodules(repo, checkout):
+    entries = git(checkout, "ls-files", "--stage", "-z", binary=True)
+    for entry in entries.split(b"\0"):
+        metadata, _, path = entry.partition(b"\t")
+        if not metadata.startswith(b"160000 "):
+            continue
+        _, commit, _ = metadata.decode().split()
+        name = os.fsdecode(path)
+        source, target = repo / name, checkout / name
+        contained_path(repo, source)
+        contained_path(checkout, target)
+        if not (source / ".git").exists():
+            raise ValueError(f"离线模式缺少已初始化的子模块：{source}")
+        git(checkout, *OFFLINE_GIT, "submodule", "init", "--", name)
+        git(source, *OFFLINE_GIT, "clone", "--shared", "--no-checkout", "--", str(source), str(target))
+        try:
+            git(target, *OFFLINE_GIT, "checkout", "--detach", commit)
+        except ValueError as exc:
+            raise ValueError(f"离线模式缺少已锁定的子模块提交：{source} · {commit}") from exc
+        verify_checkout_links(target)
+        checkout_cached_submodules(source, target)
+
+
 def isolated_checkout(repo, destination, record, inputs):
     # Keep updates to refs and the index inside the isolated checkout.
     verify_input_files(record)
-    git(repo, "clone", "--shared", "--no-checkout", "--", str(repo), str(destination))
+    offline = OFFLINE_GIT if record["mode"] == "offline" else ()
+    git(repo, *offline, "clone", "--shared", "--no-checkout", "--", str(repo), str(destination))
     if record["mode"] == "remote":
         git(destination, "remote", "set-url", "origin", git(repo, "remote", "get-url", "origin"))
     try:
-        git(destination, "cat-file", "-e", f'{record["commit"]}^{{commit}}')
+        git(destination, *offline, "cat-file", "-e", f'{record["commit"]}^{{commit}}')
     except ValueError:
         if record["mode"] != "remote":
             raise
         git(destination, "fetch", "--no-tags", "origin", record["commit"])
-    git(destination, "checkout", "--detach", record["commit"])
+    git(destination, *offline, "checkout", "--detach", record["commit"])
     verify_checkout_links(destination)
-    if (destination / ".gitmodules").is_file():
+    if offline:
+        checkout_cached_submodules(repo, destination)
+    elif (destination / ".gitmodules").is_file():
         # Private recursive submodules frequently use HTTPS while the main repo uses SSH.
         try:
             origin = git(repo, "remote", "get-url", "origin")
@@ -295,7 +350,8 @@ def isolated_checkout(repo, destination, record, inputs):
     if inputs is not None:
         copy_worktree(repo, destination, inputs)
         freeze_dependencies(repo, destination, inputs)
-        if digest(working_inputs(repo)) != record["working_input_sha256"]:
+        output = Path(record["working_output"]) if "working_output" in record else None
+        if digest(working_inputs(repo, output=output)) != record["working_input_sha256"]:
             raise ValueError(f"{repo.name}: 冻结期间工作树输入发生变化")
         verify_checkout_links(destination)
     verify_input_files(record)

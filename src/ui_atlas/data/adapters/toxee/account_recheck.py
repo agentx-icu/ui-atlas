@@ -333,9 +333,6 @@ def capture_account_recheck(driver, request, app, bundle, version, facts, rows, 
             ):
                 ui.wait_skill()
                 native = driver.Native(helper, target, work, request.get("device") if platform == "ios" else None)
-                if platform == "ios":
-                    simulator = driver.command("xcode-select", "-p") + "/Applications/Simulator.app"
-                    driver.command("open", "-a", simulator, "--args", "-CurrentDeviceUDID", request["device"])
                 record = record_frames(driver, request, ui, target, runtime, build, facts, rows)
                 capture_import_picker(driver, request, ui, native, directory, record, fixture)
         attempt("native import picker", import_picker)

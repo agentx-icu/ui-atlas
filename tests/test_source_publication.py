@@ -43,6 +43,78 @@ class SourceSnapshotTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "符号链接.*越出"):
             source.isolated_checkout(self.repo, self.root / "checkout", record, None)
 
+
+    def test_staged_deletion_remains_deleted_in_frozen_checkout(self):
+        source.git(self.repo, 'rm', 'tracked')
+        record, inputs = self.lock()
+        checkout = self.root / 'checkout'
+        source.isolated_checkout(self.repo, checkout, record, inputs)
+        self.assertFalse((checkout / 'tracked').exists())
+
+    def test_generated_output_inside_worktree_is_not_a_build_input(self):
+        output = self.repo / 'ui-atlas-output'
+        artifact = output / 'runs' / 'current' / 'manifest.json'
+        write_json(artifact, {'state': 'plan'})
+        record, inputs = source.lock_source(self.repo, 'worktree', self.adapter, output=output)
+        write_json(artifact, {'state': 'now capturing'})
+        checkout = self.root / 'checkout'
+        source.isolated_checkout(self.repo, checkout, record, inputs)
+        self.assertEqual(record['fingerprint'], source.lock_source(
+            self.repo, 'worktree', self.adapter, output=output)[0]['fingerprint'])
+        self.assertFalse((checkout / output.name).exists())
+        self.assertEqual((checkout / 'tracked').read_text(), 'sample')
+
+    def test_worktree_output_cannot_hide_tracked_build_files(self):
+        output = self.repo / 'project-assets'
+        output.mkdir()
+        (output / 'asset.txt').write_text('working input')
+        source.git(self.repo, 'add', '.')
+        with self.assertRaisesRegex(ValueError, '输出目录.*跟踪'):
+            source.lock_source(self.repo, 'worktree', self.adapter, output=output)
+
+    def test_directory_replaced_by_untracked_file_is_frozen(self):
+        package = self.repo / 'root-module'
+        package.mkdir()
+        child = package / 'old'
+        child.write_text('old')
+        source.git(self.repo, 'add', '.')
+        source.git(self.repo, '-c', 'user.name=Sample', '-c', 'user.email=test@example.invalid',
+                   'commit', '-m', 'Track directory')
+        child.unlink()
+        package.rmdir()
+        package.write_text('replacement')
+        record, inputs = self.lock()
+        checkout = self.root / 'checkout'
+        source.isolated_checkout(self.repo, checkout, record, inputs)
+        self.assertEqual((checkout / package.name).read_text(), 'replacement')
+
+    def test_offline_checkout_uses_locally_cached_submodule_commit(self):
+        from shutil import rmtree
+
+        upstream = self.root / 'native-upstream'
+        upstream.mkdir()
+        source.git(upstream, 'init', '-b', 'main')
+        (upstream / 'native.txt').write_text('cached pinned content')
+        source.git(upstream, 'add', '.')
+        source.git(upstream, '-c', 'user.name=Sample', '-c', 'user.email=test@example.invalid',
+                   'commit', '-m', 'Native dependency')
+        submodule = 'native module'
+        source.git(self.repo, '-c', 'protocol.file.allow=always', 'submodule', 'add', '--',
+                   str(upstream), submodule)
+        source.git(self.repo, 'add', '.')
+        source.git(self.repo, '-c', 'user.name=Sample', '-c', 'user.email=test@example.invalid',
+                   'commit', '-m', 'Pin native dependency')
+        pin = source.git(self.repo / submodule, 'rev-parse', 'HEAD')
+        (self.repo / submodule / 'native.txt').write_text('dirty local checkout')
+        rmtree(upstream)
+        record = {'mode': 'offline', 'commit': source.git(self.repo, 'rev-parse', 'HEAD')}
+        checkout = self.root / 'checkout'
+        submodules = source.isolated_checkout(self.repo, checkout, record, None)
+        self.assertEqual((checkout / submodule / 'native.txt').read_text(), 'cached pinned content')
+        self.assertEqual(source.git(checkout / submodule, 'rev-parse', 'HEAD'), pin)
+        self.assertTrue(any(line.lstrip().startswith(pin) for line in submodules))
+        self.assertEqual((self.repo / submodule / 'native.txt').read_text(), 'dirty local checkout')
+
     def test_internal_absolute_symlink_is_rebased_to_the_frozen_checkout(self):
         (self.repo / "link").symlink_to(self.repo / "tracked")
         record, inputs = self.lock()
@@ -286,3 +358,64 @@ class PublicationTest(unittest.TestCase):
         self.assertFalse(result["review_complete"])
         self.assertFalse(read_json(root / "review/coverage.json")["complete"])
         self.assertIn("深入审核待完成", (root / "index.html").read_text())
+
+    def test_lost_pointer_does_not_leave_the_rejected_latest_index(self):
+        root, manifest = self.make_run('current', '2026-12-01T00:00:00+00:00')
+        self.assertTrue(publish(root, self.output, manifest, True))
+        (self.output / 'latest-complete.json').unlink()
+        self.assertFalse(publish(root, self.output, manifest, False))
+        self.assertNotIn('runs/current/index.html', (self.output / 'index.html').read_text())
+
+    def test_stale_frame_does_not_hide_other_saved_audit_evidence(self):
+        root, manifest = self.make_run('review', '2026-12-01T00:00:00+00:00')
+        manifest['locale'] = 'zh-Hans'
+        manifest['sources']['sample'].update(branch='refs/heads/main', resolved_at=manifest['created'])
+        key = self.job['key']
+        other = self.job | {'frame': 'after', 'key': key.removesuffix('main') + 'after'}
+        manifest['jobs'].append(other)
+        new_image = root / image_path(other)
+        new_image.write_bytes(png((90, 40, 130)))
+        old_checksum = manifest['frames'][key]['sha256']
+        manifest['frames'][other['key']] = manifest['frames'][key] | {
+            'key': other['key'], 'image': image_path(other), 'sha256': sha_file(new_image)}
+        write_json(root / 'evidence/ocr.json', {'frames': {row['key']: {'lines': [], 'sha256': row['sha256']}
+                   for row in manifest['frames'].values()}})
+        audit = {'run_id': root.name, 'review_schema': 2,
+                 'frames': [{'key': key, 'sha256': old_checksum, 'notes': 'Still valid', 'status': 'seen'},
+                            {'key': other['key'], 'sha256': old_checksum, 'notes': 'Old image', 'status': 'seen'}],
+                 'details': [{'id': 'sample/home/macos', 'notes': 'Visited',
+                              'route': 'index.html → details/sample--home--macos.html'}]}
+        submitted = root / 'review/submitted.json'
+        write_json(submitted, audit)
+        checked, review, capture_complete = render(root, manifest, self.output, self.output)
+        self.assertTrue(capture_complete)
+        self.assertFalse(review['complete'])
+        self.assertEqual([row['key'] for row in review['frames']], [key])
+        self.assertEqual(review['missing_frames'], [other['key']])
+        self.assertIn('review-stale', {row['code'] for row in checked['warnings']})
+        self.assertEqual(read_json(submitted), audit)
+
+    def test_reading_run_does_not_follow_an_external_symlink(self):
+        from ui_atlas.cli import root_for
+
+        outside = self.output / 'outside'
+        write_json(outside / 'manifest.json', {'run_id': 'linked'})
+        output = self.output / 'catalog'
+        (output / 'runs').mkdir(parents=True)
+        (output / 'runs' / 'linked').symlink_to(outside, target_is_directory=True)
+        with self.assertRaises(ValueError):
+            root_for(output, 'linked')
+
+    def test_review_can_render_a_no_action_frame_with_null_trace(self):
+        root, manifest = self.make_run('review', '2026-12-01T00:00:00+00:00')
+        manifest['locale'] = 'zh-Hans'
+        manifest['sources']['sample'].update(branch='refs/heads/main', resolved_at=manifest['created'])
+        key = self.job['key']
+        checksum = manifest['frames'][key]['sha256']
+        write_json(root / 'evidence/ocr.json', {'frames': {key: {'lines': [], 'sha256': checksum}}})
+        write_json(root / 'review/submitted.json', {'run_id': root.name, 'review_schema': 2,
+                   'frames': [{'key': key, 'sha256': checksum, 'notes': 'Seen', 'status': 'seen', 'trace': None}],
+                   'details': [{'id': 'sample/home/macos', 'notes': 'Visited',
+                                'route': 'index.html → details/sample--home--macos.html'}]})
+        _, review, _ = render(root, manifest, self.output, self.output)
+        self.assertTrue(review['complete'])

@@ -9,7 +9,7 @@ from pathlib import Path
 from .catalog import HISTORICAL, archive, archive_counts
 from .config import doctor, expand, workspace_config
 from .evidence import REVIEW_SCHEMA, review_targets, review_trace_candidate, validate, validate_review
-from .model import SCHEMA, SLUG, detail_path, publishable, read_json, write_json
+from .model import SCHEMA, SLUG, capture_path, detail_path, publishable, read_json, write_json
 from .navigation import check_links
 from .render import anchor, publish, render
 from .runner import MANIFEST, cleanup, execute, freeze, locked, new_manifest, run_id, save
@@ -68,8 +68,8 @@ def emit(value):
 def root_for(output, identifier):
     if not SLUG.fullmatch(identifier.lower()):
         raise ValueError(f"无效的运行 ID {identifier!r}")
-    root = output / "runs" / identifier
-    if not (root / MANIFEST).is_file():
+    root = capture_path(output, f"runs/{identifier}")
+    if root.is_symlink() or not capture_path(root, MANIFEST).is_file():
         raise ValueError(f"运行不存在 {identifier}")
     return root
 
@@ -155,7 +155,7 @@ def main(argv=None):
         if args.command == "run":
             if args.baseline and not SLUG.fullmatch(args.baseline.lower()):
                 raise ValueError("无效的基线 ID")
-            root = output / "runs" / run_id()
+            root = capture_path(output, f"runs/{run_id()}")
             manifest = new_manifest(root, config, args.app, args.scene, args.source,
                                     args.pilot, args.platform, args.baseline)
             print(f'运行 {manifest["run_id"]} · {root / "index.html"}', file=sys.stderr, flush=True)
@@ -171,7 +171,7 @@ def main(argv=None):
             return 0 if args.plan_only and not summary["capture_errors"] else exit_status(summary)
         root = root_for(output, args.run_id)
         if args.command == "open":
-            index = root / "index.html"
+            index = capture_path(root, "index.html")
             if not index.is_file():
                 raise ValueError("首页尚未生成，可先运行 validate")
             if not args.path:

@@ -13,6 +13,7 @@ APPS = {"toxee": "Toxee", "morsecq": "MorseCQ", "ditmesh": "DitMesh"}
 LAYERS = {"flutter-content", "native-window", "system-screen"}
 PLATFORMS = {"ios": "iPhone", "macos": "macOS", "android": "Android"}
 SLUG = re.compile(r"[a-z0-9][a-z0-9_-]*\Z")
+LOCALE = re.compile(r"[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*\Z")
 
 
 def now():
@@ -36,12 +37,20 @@ def detail_path(job):
     return "details/" + detail_id(job).replace("/", "--") + ".html"
 
 
+def anchor(job):
+    return f'frame-{job["theme"]}-{job["frame"]}'
+
+
 def capture_path(root, relative):
     path = Path(relative)
     if path.is_absolute() or ".." in path.parts or not path.parts:
         raise ValueError(f"无效的相对路径 {relative!r}")
     candidate = root / path
-    if not candidate.resolve().is_relative_to(root.resolve()):
+    try:
+        inside = candidate.resolve().is_relative_to(root.resolve())
+    except RuntimeError as exc:
+        raise ValueError(f"无法解析符号链接 {relative!r}") from exc
+    if not inside:
         raise ValueError(f"路径越出运行目录 {relative!r}")
     return candidate
 
@@ -61,13 +70,15 @@ def read_json(path):
 
 def write_text(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile(dir=path.parent, encoding="utf-8", mode="w", delete=False) as stream:
-        temp = Path(stream.name)
-        stream.write(value)
+    temp = None
     try:
+        with tempfile.NamedTemporaryFile(dir=path.parent, encoding="utf-8", mode="w", delete=False) as stream:
+            temp = Path(stream.name)
+            stream.write(value)
         os.replace(temp, path)
     finally:
-        temp.unlink(missing_ok=True)
+        if temp is not None:
+            temp.unlink(missing_ok=True)
 
 
 def write_json(path, value):
@@ -77,15 +88,23 @@ def write_json(path, value):
 def normalized_jobs(app, items, locale="zh-Hans"):
     if not SLUG.fullmatch(app):
         raise ValueError(f"无效的应用 ID {app!r}")
+    if not isinstance(items, list) or any(not isinstance(item, dict) for item in items):
+        raise ValueError(f"{app} 的场景清单须为 JSON 对象数组")
     result = {}
     for item in items:
         job = {"layer": "flutter-content", "required": True, "theme": "light", "locale": locale,
                **item, "app": app}
         for field in ("scene", "platform", "frame", "theme"):
-            if not SLUG.fullmatch(job[field]):
-                raise ValueError(f'{app} 的 {field} 无效：{job[field]!r}')
-        if job["platform"] not in PLATFORMS or job["layer"] not in LAYERS:
+            value = job.get(field)
+            if not isinstance(value, str) or not SLUG.fullmatch(value):
+                raise ValueError(f'{app} 的 {field} 无效：{value!r}')
+        if (job["platform"] not in PLATFORMS or not isinstance(job["layer"], str)
+                or job["layer"] not in LAYERS):
             raise ValueError(f'{app} 的平台或层级无效：{job}')
+        if not isinstance(job["locale"], str) or not LOCALE.fullmatch(job["locale"]):
+            raise ValueError(f'{app} 的 locale 无效：{job["locale"]!r}')
+        if any(type(job.get(field, True)) is not bool for field in ("required", "driver")):
+            raise ValueError(f"{app} 的 required 和 driver 必须是布尔值")
         if not all(isinstance(job.get(key), str) and job[key].strip() for key in ("title", "entry")):
             raise ValueError(f'{app} 缺少标题或入口：{job}')
         expected = job.get("expected", [])

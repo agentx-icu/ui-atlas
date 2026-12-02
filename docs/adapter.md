@@ -47,4 +47,6 @@
 
 既有无 `review_schema` 或版本 1 的提交可继续读取。本轮对应帧的指纹仍须匹配。旧导航采用带应用名的首页路线或在准确详情路径后补写“原图 PNG”和“返回场景列表”时可保留。旧详情缺少实际路径时，原条目保存在 `legacy_details_pending` 并仍待访问。旧 `verified` 步骤与同帧采集证据完全一致时才转换为结构化轨迹。其余文字保留为 `legacy_trace`，下一步回到 `unverified`，已审原图的记录仍在。重审时根据原始证据和实际访问补齐。
 
+同一轮重拍后，报告保留仍与当前原图匹配的审核记录。依赖已替换原图的问题和跨应用核对需要重新复核。操作结果变更时，原触发图的审核可以保留，操作状态回到 `unverified`。续审时使用 `review/coverage.json` 的已核验记录和 `review/findings.json` 的问题。
+
 以摘要中的 `capture_complete`、`review_complete`、`latest_complete` 和缺口判断交付状态。部分导入成功也可能有未审核条目。验收文件存在且通过导航校验时可从首页链接。

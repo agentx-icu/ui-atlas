@@ -283,9 +283,16 @@ def cleanup(root, manifest, *, scratch=True, preserve_receipts=False):
         except (ValueError, OSError, subprocess.SubprocessError) as exc:
             resource.update(status="cleanup-failed", problem=str(exc))
     private = root / ".work"
-    if private.exists() and not private.is_symlink():
+    private_exists = private.is_dir() and not private.is_symlink()
+    if private_exists:
         release_native(private, manifest)
-        if scratch and all(resource["status"] == "released" for resource in manifest["resources"]):
+    if all(resource["status"] == "released" for resource in manifest["resources"]):
+        for attempt in manifest.get("attempts", []):
+            if isinstance(log_name := attempt.get("log"), str):
+                log = capture_path(root, log_name)
+                if log.is_file() and not log.is_symlink():
+                    sanitize_diagnostics(log)
+        if scratch and private_exists:
             keep = []
             if preserve_receipts:
                 for index, attempt in interrupted_attempts(manifest):
@@ -457,7 +464,7 @@ def freeze(config, names, manifest):
         old = manifest["sources"].get(app)
         try:
             record, inputs = lock_source(Path(entry["path"]), manifest["version_mode"], Path(entry["adapter"]),
-                                         entry["input_files"])
+                                         entry["input_files"], output=config.get("output"))
             if old and record["fingerprint"] != old["fingerprint"]:
                 raise ValueError(f"{app}: 源码、适配器或构建输入已变化，请发起新运行")
             frozen[app] = (old or record, inputs)

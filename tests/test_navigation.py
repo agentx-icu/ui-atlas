@@ -18,3 +18,11 @@ class NavigationTest(unittest.TestCase):
             self.assertEqual(result["links"], 4)
             self.assertEqual([item["problem"] for item in result["errors"]],
                              ["页内定位不存在", "目标文件不存在", "链接越出运行目录"])
+
+    def test_missing_or_malformed_url_is_reported_without_aborting_the_check(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / 'index.html').write_text('<img src><a href="http://[broken">Invalid</a><a href="#ok">Good</a><p id="ok">')
+            result = check_links(root)
+            self.assertEqual(result['links'], 3)
+            self.assertEqual([item['problem'] for item in result['errors']], ['链接无效', '链接无效'])

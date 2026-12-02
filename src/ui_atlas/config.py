@@ -2,9 +2,10 @@
 import os
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
-from .model import APPS, DATA, SLUG, normalized_jobs, read_json
+from .model import APPS, DATA, LOCALE, SLUG, anchor, detail_id, detail_path, normalized_jobs, read_json
 
 DEFAULTS = {
     "locale": "zh-Hans",
@@ -18,9 +19,24 @@ DEFAULTS = {
 
 def workspace_config(workspace, file=None, output=None):
     workspace = Path(workspace).expanduser().resolve()
-    file = Path(file).resolve() if file else workspace / "ui-atlas.json"
+    explicit_file = file is not None
+    file = Path(file).expanduser().resolve() if explicit_file else workspace / "ui-atlas.json"
+    if explicit_file and not file.is_file():
+        raise ValueError(f"配置文件不存在或不是文件：{file}")
     user = read_json(file) if file.exists() else {}
+    if not isinstance(user, dict):
+        raise ValueError(f"项目配置须为 JSON 对象：{file}")
     config = DEFAULTS | user
+    if not isinstance(config["apps"], dict):
+        raise ValueError("项目配置 apps 须为 JSON 对象")
+    if not isinstance(config["locale"], str) or not LOCALE.fullmatch(config["locale"]):
+        raise ValueError("项目配置 locale 无效")
+    timeout = config["timeout"]
+    if type(timeout) not in (int, float) or not 0 < timeout <= sys.float_info.max:
+        raise ValueError("项目配置 timeout 须为正数")
+    for field in ("output", "runtime", "device_type"):
+        if not isinstance(config[field], str) or not config[field].strip():
+            raise ValueError(f"项目配置 {field} 须为非空字符串")
     config["workspace"] = str(workspace)
     config["config_file"] = str(file) if file.exists() else None
     config["output"] = str((workspace / Path(output or config["output"]).expanduser()).resolve())
@@ -28,18 +44,26 @@ def workspace_config(workspace, file=None, output=None):
     for app, entry in config["apps"].items():
         if not SLUG.fullmatch(app):
             raise ValueError(f"无效的应用 ID {app}")
+        if not isinstance(entry, dict):
+            raise ValueError(f"应用 {app} 的配置须为 JSON 对象")
+        for field in ("path", "adapter") if "adapter" in entry else ("path",):
+            if not isinstance(entry.get(field), str) or not entry[field].strip():
+                raise ValueError(f"应用 {app} 的 {field} 须为非空字符串")
+        files = entry.get("input_files", [])
+        if not isinstance(files, list) or any(not isinstance(path, str) or not path.strip() for path in files):
+            raise ValueError(f"应用 {app} 的 input_files 须为路径数组")
         apps[app] = ({**entry, "path": str((workspace / Path(entry["path"]).expanduser()).resolve()),
                       "adapter": str((file.parent / Path(entry["adapter"]).expanduser()).resolve())
                       if "adapter" in entry else str(DATA / "adapters" / app),
                       "input_files": [os.path.abspath(file.parent / Path(path).expanduser())
-                                      for path in entry.get("input_files", [])]})
+                                      for path in files]})
     config["apps"] = apps
     return config
 
 
 def expand(config, apps, scenes, pilot=False, platforms=None):
     jobs, gaps = [], []
-    names = apps or list(config["apps"])
+    names = list(dict.fromkeys(apps or config["apps"]))
     for name in names:
         if name not in config["apps"]:
             raise ValueError(f"未知应用 {name}")
@@ -58,7 +82,15 @@ def expand(config, apps, scenes, pilot=False, platforms=None):
             raise ValueError("未登记场景 " + "、".join(sorted(missing)))
         jobs = matched
         gaps = []
+    routes, anchors = {}, set()
     for job in jobs:
+        identity, path = detail_id(job), detail_path(job)
+        if routes.setdefault(path, identity) != identity:
+            raise ValueError(f"多个详情使用相同路径：{path}")
+        target = (path, anchor(job))
+        if target in anchors:
+            raise ValueError(f"多个帧使用相同定位：{path}#{target[1]}")
+        anchors.add(target)
         if job.get("gap_reason"):
             gaps.append(dict(app=job["app"], key=job["key"], reason=job["gap_reason"]))
     if not jobs:

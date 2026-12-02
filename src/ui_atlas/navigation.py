@@ -24,15 +24,24 @@ def check_links(root):
     for file in root.rglob("*.html"):
         if any(part.startswith(".") for part in file.relative_to(root).parts):
             continue
+        if file.is_symlink():
+            errors.append(dict(page=str(file.relative_to(root)), problem="页面是符号链接"))
+            continue
         parsed = Links()
         parsed.feed(file.read_text(encoding="utf-8"))
         pages[file] = parsed
     for file, page in pages.items():
         for href in page.links:
             count += 1
-            url = urlsplit(href)
-            target = (file.parent / unquote(url.path)).resolve() if url.path else file
             line = dict(page=str(file.relative_to(root)), link=href)
+            try:
+                if href is None:
+                    raise ValueError("missing link attribute")
+                url = urlsplit(href)
+                target = (file.parent / unquote(url.path)).resolve() if url.path else file
+            except (OSError, RuntimeError, ValueError):
+                errors.append(line | {"problem": "链接无效"})
+                continue
             if url.scheme or url.netloc or not target.is_relative_to(root):
                 errors.append(line | {"problem": "链接越出运行目录"})
             elif not target.is_file():

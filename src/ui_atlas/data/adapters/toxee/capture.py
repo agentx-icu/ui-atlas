@@ -190,8 +190,27 @@ class Native:
         self.target = str(target)
         self.scratch = scratch
         self.udid = udid
+        self.simulator_ready = False
+
+    def prepare_simulator_window(self):
+        if not self.udid or self.simulator_ready:
+            return
+        simulator = command("xcode-select", "-p") + "/Applications/Simulator.app"
+        command("open", "-a", simulator, "--args", "-CurrentDeviceUDID", self.udid)
+
+        def owned_window():
+            try:
+                return command(self.executable, "bounds", self.target, timeout=5)
+            except subprocess.CalledProcessError as exc:
+                if "permissions" in (exc.stderr or ""):
+                    raise RuntimeError(exc.stderr.strip()) from exc
+                return None
+
+        wait_for(owned_window, "owned Simulator window " + self.target, 25)
+        self.simulator_ready = True
 
     def host_png(self):
+        self.prepare_simulator_window()
         path = self.scratch / "window.png"
         bounds = json.loads(command(self.executable, "bounds", self.target))
         if self.udid:
@@ -219,6 +238,7 @@ class Native:
         return wait_for(find, "native control " + "/".join(names), 25)
 
     def click(self, button):
+        self.prepare_simulator_window()
         command(self.executable, "click", self.target, str(button["x"]), str(button["y"]))
         time.sleep(.55)
 

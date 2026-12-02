@@ -38,6 +38,8 @@ ui-atlas review import RUN_ID review.json --workspace /path/to/chat-uikit
 
 适配器包含 `scenes.json`、可选的 `pilot.json` 以及 `capture.py`。驱动接收一个请求 JSON 路径，见 [适配器接口](docs/adapter.md)。输出为原图和结构化证据。使用 `ui-atlas inventory` 先核对场景展开结果。
 
+`--source offline` 从本机缓存读取默认分支的提交。已初始化的子模块也须缓存对应提交。工作树模式会从构建快照中排除仓库内单独配置的图册输出目录，输出目录与 Git 跟踪的文件须分开。
+
 ## Codex
 
 使用仓库中的 [SKILL.md](src/ui_atlas/data/skills/ui-atlas/SKILL.md)。安装后可以说“生成最新完整实拍图册，并进行深入审核”，也可按具体场景复验。

@@ -221,10 +221,7 @@ def capture_media(driver, request, app, bundle, version, facts, rows, scratch):
         fixture = driver.provision_seed(ui, source, platform, scratch)
         peer = fixture['peer']
         native = driver.Native(helper, target, scratch, request.get('device') if platform == 'ios' else None)
-        if platform == 'ios':
-            simulator = driver.command('xcode-select', '-p') + '/Applications/Simulator.app'
-            driver.command('open', '-a', simulator, '--args', '-CurrentDeviceUDID', request['device'])
-        else:
+        if platform == 'macos':
             picked = scratch / 'AtlasDocuments'
             picked.mkdir()
             (picked / FILE_NAME).write_bytes(CONTENTS)
