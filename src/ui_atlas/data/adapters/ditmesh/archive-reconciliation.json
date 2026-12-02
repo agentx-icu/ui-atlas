@@ -3009,9 +3009,9 @@
     "historical_source": "iPhone 16 Pro iOS 26.4 模拟器，402×874 · 正式 DitmeshApp 原生 Debug Flutter 内容层 · 隔离身份和受控 Tox 传输或插件数据。 iPhone 模拟器上的 Flutter Android 分支，模拟系统禁用消息渠道。",
     "historical_build": "DitMesh 1.2.0+4 · 578e657 + 改版工作树 · kernel 80cd49aafed0",
     "disposition": "out-of-scope",
-    "reason": "旧 iPhone 画面强制渲染 Android 的消息渠道关闭分支。本轮 iOS 使用实际通知许可入口。",
-    "basis": "历史帧来源与当前 iOS 状态 ios-permission-not-determined",
-    "verified_commit": "0156c57669e03a395d6e41e9e1b29a7450fdf972"
+    "reason": "旧 iPhone 画面强制渲染 Android 的消息渠道关闭分支。iOS 正式通知入口使用 Darwin 通知授权。",
+    "basis": "历史帧来源与 apps/ditmesh/lib/notifications/flutter_local_notifications_api.dart 的 iOS 授权分支",
+    "verified_commit": "3cea75aa25789a23a83670de805b2d9be038133f"
   },
   {
     "app": "ditmesh",

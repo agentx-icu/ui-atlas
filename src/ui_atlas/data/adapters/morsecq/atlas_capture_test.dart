@@ -160,10 +160,12 @@ void main() {
         expect(c.progress.history.length, beforePractice + 1);
         expect(c.currentLesson, _lesson);
         expect(find.text(s.learnVerdictPractice), findsOneWidget);
+        expect(find.text(s.learnVerdictGuidedPracticeHint), findsOneWidget);
+        expect(find.text(s.learnVerdictPracticeHint), findsNothing);
         expect(_key('receive-challenge-evidence'), findsNothing);
         final row = await frame(
           'practice-result',
-          caption: '三字符练习全部答对并写入学习记录，仍停留在第 4 课。小结显示「练习已记录」。',
+          caption: '三字符辅助练习全部答对并写入学习记录，仍停留在第 4 课。小结说明通过独立挑战后才能推进课程。',
           observed: [
             'practice-result-visible',
             'practice-saved',
@@ -250,6 +252,9 @@ void main() {
         expect(symbol.accuracy, lessThan(c.course.passAccuracy));
         expect(_key('receive-challenge-evidence'), findsOneWidget);
         expect(find.textContaining('46 / 50 · 92% / ≥ 90%'), findsOneWidget);
+        final retry = _key('take-challenge');
+        expect(retry.hitTestable(), findsOneWidget);
+        expect(find.text(s.learnRetryChallenge).hitTestable(), findsOneWidget);
         final measurements = {
           'challenge': true,
           'saved': true,
@@ -265,7 +270,7 @@ void main() {
         await frame(
           'main',
           caption:
-              '独立挑战的整体正确率为 46/50（92%）。新字符 $newSymbol 答对 ${symbol.correct}/${symbol.attempts} 次，低于本课的 90% 门槛，因此仍停在第 4 课。',
+              '独立挑战的整体正确率为 46/50（92%）。新字符 $newSymbol 答对 ${symbol.correct}/${symbol.attempts} 次，低于本课的 90% 门槛，因此仍停在第 4 课。首屏可直接重新挑战。',
           observed: [
             'challenge-result-visible',
             'challenge-rule-visible',
@@ -282,16 +287,19 @@ void main() {
           checks: measurements,
           session: session,
         );
-        final retry = _key('take-challenge');
-        await tester.ensureVisible(retry);
+        final weak = find.text(s.learnWeakChars);
+        final confusions = find.text(s.learnConfusions);
+        await Scrollable.ensureVisible(tester.element(weak), alignment: 0.15);
         await settle(tester);
+        expect(weak.hitTestable(), findsOneWidget);
+        expect(confusions.hitTestable(), findsOneWidget);
         expect(retry.hitTestable(), findsOneWidget);
         expect(find.text(s.learnRetryChallenge).hitTestable(), findsOneWidget);
         final actionRow = await frame(
           'next-actions',
-          caption: '向下滚动可看到薄弱字符、易混淆项和「重新挑战」。点击后开始同一课的新挑战。',
+          caption: '向下滚动可看到薄弱字符和易混淆项，底部仍可重新挑战。点击后开始同一课的新挑战。',
           observed: ['retry-visible'],
-          steps: ['在独立挑战小结向下滚动至「重新挑战」'],
+          steps: ['在独立挑战小结向下滚动，核对薄弱字符和易混淆项，同时确认「重新挑战」仍可用'],
           checks: measurements,
         );
         await tapHittable(tester, retry, 'retry the unsuccessful challenge');
@@ -350,12 +358,17 @@ void main() {
         expect(c.currentLesson, _lesson);
         expect(find.text('89.5%'), findsOneWidget);
         expect(
+          find.text(s.learnLessonNotPassed(s.learnAccuracyPercent(90))),
+          findsOneWidget,
+        );
+        expect(find.text(s.learnVerdictBelowAccuracyHint), findsOneWidget);
+        expect(
           find.textContaining('179 / 200 · 89.5% / ≥ 90%'),
           findsOneWidget,
         );
         await frame(
           'boundary',
-          caption: '独立挑战抄对 179/200 个字符。89.5% 低于本课 90% 总体正确率门槛，课次保持第 4 课。',
+          caption: '独立挑战抄对 179/200 个字符。小结指出 89.5% 低于 90% 的总体门槛，并说明新字符也要独立达标。课次保持第 4 课。',
           observed: [
             'challenge-result-visible',
             'threshold-boundary-verified',

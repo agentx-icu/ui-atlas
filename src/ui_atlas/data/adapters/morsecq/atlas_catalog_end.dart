@@ -297,7 +297,7 @@ void registerEnd(AtlasCatalog catalog) {
         await tap(t, relink, 'relink with twenty seconds');
         await waitForWidget(
           t,
-          find.text(s.workbenchRelinkMismatch),
+          find.text(s.workbenchRelinkTooShort('30', '20')),
           'short WAV rejected',
         );
         expect(find.text(s.workbenchMissing), findsNWidgets(2));

@@ -21,17 +21,17 @@ def applicability(row):
         return dict(reason="MorseCQ 当前 PrivacyConsentGate 只在 Android release 启用。"
                            "本轮 iOS 和 macOS 的相关入口是我 → 隐私与条款。",
                     basis="apps/morsecq/lib/ui/legal/privacy_consent_gate.dart:16",
-                    verified_commit="59ff02956c54d44b9cf650075426ff2b143a90d7")
+                    verified_commit="9aacece85625ecd98e2f9469900a4e71d6937b6d")
     if row["app"] == "toxee" and row["scene"].startswith("toxee-pair-"):
         return dict(reason="历史场景启用了 QR 局域网配对。本轮默认构建关闭该选项；"
                            "登录页与账号管理入口均受同一发布开关控制。",
                     basis="lib/util/feature_flags.dart:30–38",
-                    verified_commit="f760836a3e314de1067bbda022ea1a8cf159316c")
+                    verified_commit="97c2c5b36f57355a83a262b231008888901b152c")
     if row["scene"] == "dit-notifications" and row["platform"] == "ios" and row["frame"] == "main":
         return dict(reason="旧 iPhone 画面强制渲染 Android 的消息渠道关闭分支。"
-                           "本轮 iOS 使用实际通知许可入口。",
-                    basis="历史帧来源与当前 iOS 状态 ios-permission-not-determined",
-                    verified_commit="0156c57669e03a395d6e41e9e1b29a7450fdf972")
+                           "iOS 正式通知入口使用 Darwin 通知授权。",
+                    basis="历史帧来源与 apps/ditmesh/lib/notifications/flutter_local_notifications_api.dart 的 iOS 授权分支",
+                    verified_commit="3cea75aa25789a23a83670de805b2d9be038133f")
     return None
 
 

@@ -391,7 +391,8 @@ def test_overlay(source, variants):
 
 
 @contextmanager
-def ios_app(request, app, bundle, scratch, *, tcp_only=False, before_launch=None):
+def ios_app(request, app, bundle, scratch, *, tcp_only=False, relay_port=None,
+            udp_port=None, before_launch=None):
     udid = request.get("device")
     if not udid:
         raise RuntimeError("Toxee iOS capture needs a run-owned dedicated simulator")
@@ -418,6 +419,10 @@ def ios_app(request, app, bundle, scratch, *, tcp_only=False, before_launch=None
         if before_launch is not None:
             before_launch(data)
         env = dict(os.environ, SIMCTL_CHILD_TOX_FORCE_TCP_ONLY="1") if tcp_only else None
+        if relay_port is not None:
+            env = dict(env or os.environ, SIMCTL_CHILD_TOX_TCP_RELAY_PORT=str(relay_port))
+        if udp_port is not None:
+            env = dict(env or os.environ, SIMCTL_CHILD_TOX_UDP_START_PORT=str(udp_port))
         launched = command("xcrun", "simctl", "launch", udid, bundle,
                            "-AppleLanguages", "(zh-Hans)", "-AppleLocale", "zh_CN", env=env)
         pid = int(launched.rsplit(": ", 1)[-1])
@@ -435,7 +440,7 @@ def ios_app(request, app, bundle, scratch, *, tcp_only=False, before_launch=None
 
 
 @contextmanager
-def macos_app(app, bundle, scratch, *, tcp_only=False):
+def macos_app(app, bundle, scratch, *, tcp_only=False, relay_port=None, udp_port=None):
     exe = app / "Contents/MacOS/Toxee"
     container = Path.home() / "Library/Containers" / bundle
     if container.exists():
@@ -447,6 +452,10 @@ def macos_app(app, bundle, scratch, *, tcp_only=False):
                FLUTTER_ENGINE_SWITCH_1="vm-service-port=0")
     if tcp_only:
         env["TOX_FORCE_TCP_ONLY"] = "1"
+    if relay_port is not None:
+        env["TOX_TCP_RELAY_PORT"] = str(relay_port)
+    if udp_port is not None:
+        env["TOX_UDP_START_PORT"] = str(udp_port)
     log = scratch / "macos-stdout.log"
     with log.open("w") as stdout:
         process = subprocess.Popen([exe, "-AppleLanguages", "(zh-Hans)", "-AppleLocale", "zh_CN",
@@ -1082,13 +1091,14 @@ def main():
                               for job in jobs)
         helper = compile_native(source, scratch) if native_required else None
         lock = native_focus(request) if native_required else nullcontext()
-        extra_phases = ("startup", "group", "media", "nearby-share", "camera-ready", "conference")
+        extra_phases = ("startup", "group", "media", "media-live", "nearby-share", "camera-ready", "conference")
         basis = [job for job in jobs if "overlay" not in job and job.get("phase") not in extra_phases]
         overlays = [job for job in jobs if "overlay" in job and job["overlay"] != "video"]
         video = [job for job in jobs if job.get("overlay") == "video"]
         startup = [job for job in jobs if job.get("phase") == "startup"]
         groups = [job for job in jobs if job.get("phase") == "group"]
         media = [job for job in jobs if job.get("phase") == "media"]
+        live_media = [job for job in jobs if job.get("phase") == "media-live"]
         rows = []
         failures = []
         if basis:
@@ -1238,6 +1248,13 @@ def main():
                 build_media(sys.modules[__name__], request | {"jobs": media}, rows)
             except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as exc:
                 failures.append(f"media: {exc}")
+        if live_media:
+            from media_live import build_live
+
+            try:
+                build_live(sys.modules[__name__], request | {"jobs": live_media}, rows)
+            except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as exc:
+                failures.append(f"media-live: {exc}")
         conference = [job for job in jobs if job.get("phase") == "conference"]
         if conference:
             from conference import run_conference

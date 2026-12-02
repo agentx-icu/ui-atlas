@@ -3334,6 +3334,170 @@
     "key": "toxee/toxee-group-entry/macos/zh-Hans/light/password-limit"
   },
   {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-media",
+    "platform": "ios",
+    "title": "会话文件与收件人",
+    "frame": "main",
+    "phase": "media-live",
+    "historical_frame": "main",
+    "entry": "聊天 → 陈亮 → 会话文件 → 选择合成路线图 → 正式发送",
+    "caption": "陈亮会话中的这一附件正通过原生 Tox 传输，可看到取消操作。另一条完成发送并通过接收端验收的文本可在本机打开。",
+    "expected": [
+      "two-native-peers",
+      "real-nonterminal-byte-progress",
+      "same-attachment-active",
+      "cancel-transfer-visible",
+      "completed-companion-open-action"
+    ],
+    "conditions": [
+      "两个隔离合成账号通过原生 Tox 回环互联。接收端在真实字节进度后短暂停住原生传输以取得屏幕，无进度或完成事件注入。",
+      "另一条配套文本通过原生 Tox 到达接收端，双方字节的 SHA-256 一致。",
+      "测试接缝只提供合成 PDF 的文件选择结果，随后核对接收端同一 PDF 的 SHA-256。"
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-media/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-media-picked",
+    "platform": "ios",
+    "title": "选择文件后进行真实传输",
+    "frame": "main",
+    "phase": "media-live",
+    "historical_frame": "main",
+    "entry": "聊天 → 陈亮 → 会话文件 → 选择测试路线文本 → 正式发送",
+    "caption": "陈亮会话中的这一附件正通过原生 Tox 传输，可看到取消操作。另一条完成发送并通过接收端验收的文本可在本机打开。",
+    "expected": [
+      "two-native-peers",
+      "real-nonterminal-byte-progress",
+      "same-attachment-active",
+      "cancel-transfer-visible",
+      "completed-companion-open-action"
+    ],
+    "conditions": [
+      "两个隔离合成账号通过原生 Tox 回环互联。接收端在真实字节进度后短暂停住原生传输以取得屏幕，无进度或完成事件注入。",
+      "测试接缝只返回本机隔离目录中的文件选择结果。实际点击同一条消息的取消，核对真正接收端释放句柄。"
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-media-picked/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-media-recovered-sent",
+    "platform": "ios",
+    "title": "发送恢复照片时的真实传输",
+    "frame": "main",
+    "phase": "media-live",
+    "historical_frame": "main",
+    "entry": "记录隔离会话的测试照片 → 正式恢复弹窗 → 确认发送 → 会话文件",
+    "caption": "陈亮会话中的这一附件正通过原生 Tox 传输，可看到取消操作。另一条完成发送并通过接收端验收的文本可在本机打开。",
+    "expected": [
+      "two-native-peers",
+      "real-nonterminal-byte-progress",
+      "same-attachment-active",
+      "cancel-transfer-visible",
+      "completed-companion-open-action"
+    ],
+    "conditions": [
+      "两个隔离合成账号通过原生 Tox 回环互联。接收端在真实字节进度后短暂停住原生传输以取得屏幕，无进度或完成事件注入。",
+      "合成绿叶照片作为恢复暂存输入，不宣称移动系统发生相机中断。实际点击正式恢复发送。"
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-media-recovered-sent/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-media",
+    "platform": "macos",
+    "title": "会话文件与收件人",
+    "frame": "main",
+    "phase": "media-live",
+    "historical_frame": "main",
+    "entry": "聊天 → 陈亮 → 会话文件 → 选择合成路线图 → 正式发送",
+    "caption": "陈亮会话中的这一附件正通过原生 Tox 传输，可看到取消操作。另一条完成发送并通过接收端验收的文本可在本机打开。",
+    "expected": [
+      "two-native-peers",
+      "real-nonterminal-byte-progress",
+      "same-attachment-active",
+      "cancel-transfer-visible",
+      "completed-companion-open-action"
+    ],
+    "conditions": [
+      "两个隔离合成账号通过原生 Tox 回环互联。接收端在真实字节进度后短暂停住原生传输以取得屏幕，无进度或完成事件注入。",
+      "另一条配套文本通过原生 Tox 到达接收端，双方字节的 SHA-256 一致。",
+      "测试接缝只提供合成 PDF 的文件选择结果，随后核对接收端同一 PDF 的 SHA-256。"
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-media/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-media-picked",
+    "platform": "macos",
+    "title": "选择文件后进行真实传输",
+    "frame": "main",
+    "phase": "media-live",
+    "historical_frame": "main",
+    "entry": "聊天 → 陈亮 → 会话文件 → 选择测试路线文本 → 正式发送",
+    "caption": "陈亮会话中的这一附件正通过原生 Tox 传输，可看到取消操作。另一条完成发送并通过接收端验收的文本可在本机打开。",
+    "expected": [
+      "two-native-peers",
+      "real-nonterminal-byte-progress",
+      "same-attachment-active",
+      "cancel-transfer-visible",
+      "completed-companion-open-action"
+    ],
+    "conditions": [
+      "两个隔离合成账号通过原生 Tox 回环互联。接收端在真实字节进度后短暂停住原生传输以取得屏幕，无进度或完成事件注入。",
+      "通过实际 macOS 系统打开面板选中合成路线文本。实际点击同一条消息的取消，核对真正接收端释放句柄。"
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-media-picked/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-media-recovered-sent",
+    "platform": "macos",
+    "title": "发送恢复照片时的真实传输",
+    "frame": "main",
+    "phase": "media-live",
+    "historical_frame": "main",
+    "entry": "记录隔离会话的测试照片 → 正式恢复弹窗 → 确认发送 → 会话文件",
+    "caption": "陈亮会话中的这一附件正通过原生 Tox 传输，可看到取消操作。另一条完成发送并通过接收端验收的文本可在本机打开。",
+    "expected": [
+      "two-native-peers",
+      "real-nonterminal-byte-progress",
+      "same-attachment-active",
+      "cancel-transfer-visible",
+      "completed-companion-open-action"
+    ],
+    "conditions": [
+      "两个隔离合成账号通过原生 Tox 回环互联。接收端在真实字节进度后短暂停住原生传输以取得屏幕，无进度或完成事件注入。",
+      "合成绿叶照片作为恢复暂存输入，不宣称移动系统发生相机中断。实际点击正式恢复发送。"
+    ],
+    "app": "toxee",
+    "key": "toxee/toxee-media-recovered-sent/macos/zh-Hans/light/main"
+  },
+  {
     "layer": "system-screen",
     "required": true,
     "theme": "light",
@@ -4874,7 +5038,10 @@
         "key": "call-local-camera-paused"
       },
       {
-        "text": "本机相机不可用，语音可继续。轻点下方相机键两次重启视频。"
+        "key": "call_camera_retry_button"
+      },
+      {
+        "text": "摄像头不可用时，仍可继续语音通话。"
       }
     ],
     "caption": "接听受控样例后，相机提示覆盖本机画中画，远端合成图和通话控制仍可见。",
@@ -4945,7 +5112,10 @@
         "key": "call-local-camera-paused"
       },
       {
-        "text": "本机相机不可用，语音可继续。轻点下方相机键两次重启视频。"
+        "key": "call_camera_retry_button"
+      },
+      {
+        "text": "摄像头不可用时，仍可继续语音通话。"
       }
     ],
     "caption": "接听受控样例后，相机提示覆盖本机画中画，远端合成图和通话控制仍可见。",
@@ -5351,113 +5521,5 @@
     "entry": "macOS 保存面板 → 选择临时文件夹 → 存储 → 首页",
     "app": "toxee",
     "key": "toxee/toxee-first-backup-save/macos/zh-Hans/light/after-save"
-  },
-  {
-    "layer": "flutter-content",
-    "required": true,
-    "theme": "light",
-    "locale": "zh-Hans",
-    "scene": "toxee-media",
-    "platform": "ios",
-    "title": "会话文件 · 受控进度",
-    "label": "收件人为陈亮。「周末路线图.pdf」已传输 47%，可取消传输；「集合路线.txt」已完成，可打开文件。",
-    "frame": "main",
-    "driver": false,
-    "expected": [],
-    "entry": "聊天首页 → 陈亮 → 文件 → 会话文件与收件人",
-    "historical_frame": "main",
-    "gap_reason": "缺少本轮系统选择器、权限回退或实际文件传输的对应状态证据",
-    "app": "toxee",
-    "key": "toxee/toxee-media/ios/zh-Hans/light/main"
-  },
-  {
-    "layer": "flutter-content",
-    "required": true,
-    "theme": "light",
-    "locale": "zh-Hans",
-    "scene": "toxee-media",
-    "platform": "macos",
-    "title": "会话文件 · 受控进度",
-    "label": "收件人为陈亮。「周末路线图.pdf」已传输 47%，可取消传输；「集合路线.txt」已完成，可打开文件。",
-    "frame": "main",
-    "driver": false,
-    "expected": [],
-    "entry": "聊天首页 → 陈亮 → 文件 → 会话文件与收件人",
-    "historical_frame": "main",
-    "gap_reason": "缺少本轮系统选择器、权限回退或实际文件传输的对应状态证据",
-    "app": "toxee",
-    "key": "toxee/toxee-media/macos/zh-Hans/light/main"
-  },
-  {
-    "layer": "flutter-content",
-    "required": true,
-    "theme": "light",
-    "locale": "zh-Hans",
-    "scene": "toxee-media-picked",
-    "platform": "ios",
-    "title": "重开会话文件仍可读取",
-    "label": "「周六徒步路线.txt」为 38 B，正在传输 47%，可「取消传输」。已完成的「集合路线.txt」可以打开。",
-    "frame": "main",
-    "driver": false,
-    "expected": [],
-    "entry": "聊天 → 陈亮 → 文件 → 选择文件 → 会话文件 → 传输中",
-    "historical_frame": "main",
-    "gap_reason": "缺少本轮系统选择器、权限回退或实际文件传输的对应状态证据",
-    "app": "toxee",
-    "key": "toxee/toxee-media-picked/ios/zh-Hans/light/main"
-  },
-  {
-    "layer": "flutter-content",
-    "required": true,
-    "theme": "light",
-    "locale": "zh-Hans",
-    "scene": "toxee-media-picked",
-    "platform": "macos",
-    "title": "重开会话文件仍可读取",
-    "label": "「周六徒步路线.txt」为 38 B，正在传输 47%，可「取消传输」。已完成的「集合路线.txt」可以打开。",
-    "frame": "main",
-    "driver": false,
-    "expected": [],
-    "entry": "聊天 → 陈亮 → 文件 → 选择文件 → 会话文件 → 传输中",
-    "historical_frame": "main",
-    "gap_reason": "缺少本轮系统选择器、权限回退或实际文件传输的对应状态证据",
-    "app": "toxee",
-    "key": "toxee/toxee-media-picked/macos/zh-Hans/light/main"
-  },
-  {
-    "layer": "flutter-content",
-    "required": true,
-    "theme": "light",
-    "locale": "zh-Hans",
-    "scene": "toxee-media-recovered-sent",
-    "platform": "ios",
-    "title": "重开后可读取已完成的照片",
-    "label": "「周六徒步.jpg」正在传输 47%，可「取消传输」。已完成的「集合路线.txt」可以打开。",
-    "frame": "main",
-    "driver": false,
-    "expected": [],
-    "entry": "聊天 → 陈亮 → 确认发送恢复照片 → 会话文件 → 传输中",
-    "historical_frame": "main",
-    "gap_reason": "缺少本轮系统选择器、权限回退或实际文件传输的对应状态证据",
-    "app": "toxee",
-    "key": "toxee/toxee-media-recovered-sent/ios/zh-Hans/light/main"
-  },
-  {
-    "layer": "flutter-content",
-    "required": true,
-    "theme": "light",
-    "locale": "zh-Hans",
-    "scene": "toxee-media-recovered-sent",
-    "platform": "macos",
-    "title": "重开后可读取已完成的照片",
-    "label": "「周六徒步.jpg」正在传输 47%，可「取消传输」。已完成的「集合路线.txt」可以打开。",
-    "frame": "main",
-    "driver": false,
-    "expected": [],
-    "entry": "聊天 → 陈亮 → 确认发送恢复照片 → 会话文件 → 传输中",
-    "historical_frame": "main",
-    "gap_reason": "缺少本轮系统选择器、权限回退或实际文件传输的对应状态证据",
-    "app": "toxee",
-    "key": "toxee/toxee-media-recovered-sent/macos/zh-Hans/light/main"
   }
 ]

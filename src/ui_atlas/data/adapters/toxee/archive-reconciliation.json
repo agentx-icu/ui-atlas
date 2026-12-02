@@ -2022,7 +2022,7 @@
     "disposition": "out-of-scope",
     "reason": "历史场景启用了 QR 局域网配对。本轮默认构建关闭该选项；登录页与账号管理入口均受同一发布开关控制。",
     "basis": "lib/util/feature_flags.dart:30–38",
-    "verified_commit": "f760836a3e314de1067bbda022ea1a8cf159316c"
+    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c"
   },
   {
     "app": "toxee",
@@ -2046,7 +2046,7 @@
     "disposition": "out-of-scope",
     "reason": "历史场景启用了 QR 局域网配对。本轮默认构建关闭该选项；登录页与账号管理入口均受同一发布开关控制。",
     "basis": "lib/util/feature_flags.dart:30–38",
-    "verified_commit": "f760836a3e314de1067bbda022ea1a8cf159316c"
+    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c"
   },
   {
     "app": "toxee",
@@ -2070,7 +2070,7 @@
     "disposition": "out-of-scope",
     "reason": "历史场景启用了 QR 局域网配对。本轮默认构建关闭该选项；登录页与账号管理入口均受同一发布开关控制。",
     "basis": "lib/util/feature_flags.dart:30–38",
-    "verified_commit": "f760836a3e314de1067bbda022ea1a8cf159316c"
+    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c"
   },
   {
     "app": "toxee",
@@ -2094,7 +2094,7 @@
     "disposition": "out-of-scope",
     "reason": "历史场景启用了 QR 局域网配对。本轮默认构建关闭该选项；登录页与账号管理入口均受同一发布开关控制。",
     "basis": "lib/util/feature_flags.dart:30–38",
-    "verified_commit": "f760836a3e314de1067bbda022ea1a8cf159316c"
+    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c"
   },
   {
     "app": "toxee",
@@ -2118,7 +2118,7 @@
     "disposition": "out-of-scope",
     "reason": "历史场景启用了 QR 局域网配对。本轮默认构建关闭该选项；登录页与账号管理入口均受同一发布开关控制。",
     "basis": "lib/util/feature_flags.dart:30–38",
-    "verified_commit": "f760836a3e314de1067bbda022ea1a8cf159316c"
+    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c"
   },
   {
     "app": "toxee",
@@ -2142,7 +2142,7 @@
     "disposition": "out-of-scope",
     "reason": "历史场景启用了 QR 局域网配对。本轮默认构建关闭该选项；登录页与账号管理入口均受同一发布开关控制。",
     "basis": "lib/util/feature_flags.dart:30–38",
-    "verified_commit": "f760836a3e314de1067bbda022ea1a8cf159316c"
+    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c"
   },
   {
     "app": "toxee",
@@ -2166,7 +2166,7 @@
     "disposition": "out-of-scope",
     "reason": "历史场景启用了 QR 局域网配对。本轮默认构建关闭该选项；登录页与账号管理入口均受同一发布开关控制。",
     "basis": "lib/util/feature_flags.dart:30–38",
-    "verified_commit": "f760836a3e314de1067bbda022ea1a8cf159316c"
+    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c"
   },
   {
     "app": "toxee",
@@ -2190,7 +2190,7 @@
     "disposition": "out-of-scope",
     "reason": "历史场景启用了 QR 局域网配对。本轮默认构建关闭该选项；登录页与账号管理入口均受同一发布开关控制。",
     "basis": "lib/util/feature_flags.dart:30–38",
-    "verified_commit": "f760836a3e314de1067bbda022ea1a8cf159316c"
+    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c"
   },
   {
     "app": "toxee",
@@ -2214,7 +2214,7 @@
     "disposition": "out-of-scope",
     "reason": "历史场景启用了 QR 局域网配对。本轮默认构建关闭该选项；登录页与账号管理入口均受同一发布开关控制。",
     "basis": "lib/util/feature_flags.dart:30–38",
-    "verified_commit": "f760836a3e314de1067bbda022ea1a8cf159316c"
+    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c"
   },
   {
     "app": "toxee",
@@ -2238,7 +2238,7 @@
     "disposition": "out-of-scope",
     "reason": "历史场景启用了 QR 局域网配对。本轮默认构建关闭该选项；登录页与账号管理入口均受同一发布开关控制。",
     "basis": "lib/util/feature_flags.dart:30–38",
-    "verified_commit": "f760836a3e314de1067bbda022ea1a8cf159316c"
+    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c"
   },
   {
     "app": "toxee",
@@ -2262,7 +2262,7 @@
     "disposition": "out-of-scope",
     "reason": "历史场景启用了 QR 局域网配对。本轮默认构建关闭该选项；登录页与账号管理入口均受同一发布开关控制。",
     "basis": "lib/util/feature_flags.dart:30–38",
-    "verified_commit": "f760836a3e314de1067bbda022ea1a8cf159316c"
+    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c"
   },
   {
     "app": "toxee",
@@ -2286,7 +2286,7 @@
     "disposition": "out-of-scope",
     "reason": "历史场景启用了 QR 局域网配对。本轮默认构建关闭该选项；登录页与账号管理入口均受同一发布开关控制。",
     "basis": "lib/util/feature_flags.dart:30–38",
-    "verified_commit": "f760836a3e314de1067bbda022ea1a8cf159316c"
+    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c"
   },
   {
     "app": "toxee",
@@ -2310,7 +2310,7 @@
     "disposition": "out-of-scope",
     "reason": "历史场景启用了 QR 局域网配对。本轮默认构建关闭该选项；登录页与账号管理入口均受同一发布开关控制。",
     "basis": "lib/util/feature_flags.dart:30–38",
-    "verified_commit": "f760836a3e314de1067bbda022ea1a8cf159316c"
+    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c"
   },
   {
     "app": "toxee",
@@ -2334,7 +2334,7 @@
     "disposition": "out-of-scope",
     "reason": "历史场景启用了 QR 局域网配对。本轮默认构建关闭该选项；登录页与账号管理入口均受同一发布开关控制。",
     "basis": "lib/util/feature_flags.dart:30–38",
-    "verified_commit": "f760836a3e314de1067bbda022ea1a8cf159316c"
+    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c"
   },
   {
     "app": "toxee",
@@ -2358,7 +2358,7 @@
     "disposition": "out-of-scope",
     "reason": "历史场景启用了 QR 局域网配对。本轮默认构建关闭该选项；登录页与账号管理入口均受同一发布开关控制。",
     "basis": "lib/util/feature_flags.dart:30–38",
-    "verified_commit": "f760836a3e314de1067bbda022ea1a8cf159316c"
+    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c"
   },
   {
     "app": "toxee",
@@ -2382,7 +2382,7 @@
     "disposition": "out-of-scope",
     "reason": "历史场景启用了 QR 局域网配对。本轮默认构建关闭该选项；登录页与账号管理入口均受同一发布开关控制。",
     "basis": "lib/util/feature_flags.dart:30–38",
-    "verified_commit": "f760836a3e314de1067bbda022ea1a8cf159316c"
+    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c"
   },
   {
     "app": "toxee",
@@ -2406,7 +2406,7 @@
     "disposition": "out-of-scope",
     "reason": "历史场景启用了 QR 局域网配对。本轮默认构建关闭该选项；登录页与账号管理入口均受同一发布开关控制。",
     "basis": "lib/util/feature_flags.dart:30–38",
-    "verified_commit": "f760836a3e314de1067bbda022ea1a8cf159316c"
+    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c"
   },
   {
     "app": "toxee",
@@ -2430,7 +2430,7 @@
     "disposition": "out-of-scope",
     "reason": "历史场景启用了 QR 局域网配对。本轮默认构建关闭该选项；登录页与账号管理入口均受同一发布开关控制。",
     "basis": "lib/util/feature_flags.dart:30–38",
-    "verified_commit": "f760836a3e314de1067bbda022ea1a8cf159316c"
+    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c"
   },
   {
     "app": "toxee",
@@ -3923,8 +3923,9 @@
     "layer": "unknown",
     "historical_source": "iPhone 16 Pro 模拟器，iOS 26.4，真实 HomePage · 隔离的对端消息及传输事件",
     "historical_build": "0.5.0+2（归档工程声明版本，原采集未记录工作树指纹）",
-    "disposition": "gap",
-    "reason": "缺少本轮系统选择器、权限回退或实际文件传输的对应状态证据"
+    "disposition": "mapped",
+    "current_scene": "toxee-media",
+    "current_frame": "main"
   },
   {
     "app": "toxee",
@@ -3945,8 +3946,9 @@
     "layer": "unknown",
     "historical_source": "macOS Debug，真实 HomePage · 隔离的对端消息及传输事件",
     "historical_build": "0.5.0+2（归档工程声明版本，原采集未记录工作树指纹）",
-    "disposition": "gap",
-    "reason": "缺少本轮系统选择器、权限回退或实际文件传输的对应状态证据"
+    "disposition": "mapped",
+    "current_scene": "toxee-media",
+    "current_frame": "main"
   },
   {
     "app": "toxee",
@@ -4013,8 +4015,9 @@
     "layer": "unknown",
     "historical_source": "iPhone 16 Pro · iOS 26.4 模拟器原生 Toxee，从启动和会话入口采集。测试选择器回传 38 字节文本，使用独立于系统目录示例的本地文件。生产发送提交并加入本地队列。隔离传输依同一消息 ID 回送字节事件（18/38，随后 38/38）。",
     "historical_build": "0.5.0+2 · Dart kernel SHA-256 e12ebfc09c5a4b9d",
-    "disposition": "gap",
-    "reason": "缺少本轮系统选择器、权限回退或实际文件传输的对应状态证据"
+    "disposition": "mapped",
+    "current_scene": "toxee-media-picked",
+    "current_frame": "main"
   },
   {
     "app": "toxee",
@@ -4081,8 +4084,9 @@
     "layer": "unknown",
     "historical_source": "macOS 27.0.1 原生 Toxee 窗口，从启动和会话入口采集。从本次实拍的系统打开面板确认 38 字节的文本。生产发送提交并加入本地队列。隔离传输依同一消息 ID 回送字节事件（18/38，随后 38/38）。",
     "historical_build": "0.5.0+2 · Dart kernel SHA-256 f46eb61572a8dbb8",
-    "disposition": "gap",
-    "reason": "缺少本轮系统选择器、权限回退或实际文件传输的对应状态证据"
+    "disposition": "mapped",
+    "current_scene": "toxee-media-picked",
+    "current_frame": "main"
   },
   {
     "app": "toxee",
@@ -4195,8 +4199,9 @@
     "layer": "unknown",
     "historical_source": "iPhone 16 Pro · iOS 26.4 模拟器原生 Toxee，从启动和会话入口采集。相机中断由测试接口提供绿叶示例照片，重启后由应用恢复。生产发送提交并加入本地队列。隔离传输依同一消息 ID 回送字节事件（57489/122317，随后 122317/122317）。",
     "historical_build": "0.5.0+2 · Dart kernel SHA-256 e12ebfc09c5a4b9d",
-    "disposition": "gap",
-    "reason": "缺少本轮系统选择器、权限回退或实际文件传输的对应状态证据"
+    "disposition": "mapped",
+    "current_scene": "toxee-media-recovered-sent",
+    "current_frame": "main"
   },
   {
     "app": "toxee",
@@ -4240,8 +4245,9 @@
     "layer": "unknown",
     "historical_source": "macOS 27.0.1 原生 Toxee 窗口，从启动和会话入口采集。相机中断由测试接口提供绿叶示例照片，重启后由应用恢复。生产发送提交并加入本地队列。隔离传输依同一消息 ID 回送字节事件（57489/122317，随后 122317/122317）。",
     "historical_build": "0.5.0+2 · Dart kernel SHA-256 f46eb61572a8dbb8",
-    "disposition": "gap",
-    "reason": "缺少本轮系统选择器、权限回退或实际文件传输的对应状态证据"
+    "disposition": "mapped",
+    "current_scene": "toxee-media-recovered-sent",
+    "current_frame": "main"
   },
   {
     "app": "toxee",

@@ -528,7 +528,10 @@
         "key": "call-local-camera-paused"
       },
       {
-        "text": "本机相机不可用，语音可继续。轻点下方相机键两次重启视频。"
+        "key": "call_camera_retry_button"
+      },
+      {
+        "text": "摄像头不可用时，仍可继续语音通话。"
       }
     ],
     "caption": "接听受控样例后，相机提示覆盖本机画中画，远端合成图和通话控制仍可见。"
@@ -596,7 +599,10 @@
         "key": "call-local-camera-paused"
       },
       {
-        "text": "本机相机不可用，语音可继续。轻点下方相机键两次重启视频。"
+        "key": "call_camera_retry_button"
+      },
+      {
+        "text": "摄像头不可用时，仍可继续语音通话。"
       }
     ],
     "caption": "接听受控样例后，相机提示覆盖本机画中画，远端合成图和通话控制仍可见。"
