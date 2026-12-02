@@ -113,6 +113,7 @@ def working_inputs(repo, visited=None, *, versioned=True, output=None):
                  for name in list(names) if Path(name).name == "pubspec.yaml"
                  and (repo / name).with_name("pubspec_overrides.yaml").is_file())
     visible = set()
+    replacement_dirs = set()
     for name in names:
         if output is not None and (repo / name).is_relative_to(output):
             continue
@@ -123,13 +124,20 @@ def working_inputs(repo, visited=None, *, versioned=True, output=None):
             if (repo / path).is_symlink():
                 # The link replaces the old directory, even when Git ignores it.
                 visible.add(parent)
-                # Keep the current referent of each listed descendant. Copy it
-                # at its physical path without writing through the link.
-                target = contained_path(repo, repo / name)
-                if target.is_file():
-                    if output is not None and target.is_relative_to(output):
-                        raise ValueError(f"工作树链接指向图册输出目录：{name}")
+                target = contained_path(repo, repo / path)
+                if output is not None and target.is_relative_to(output):
+                    raise ValueError(f"工作树链接指向图册输出目录：{name}")
+                if target.is_dir() and target != repo and target not in replacement_dirs:
+                    replacement_dirs.add(target)
                     visible.add(target.relative_to(repo).as_posix())
+                    if not (target / ".git").exists():
+                        visible.update((target / child).relative_to(repo).as_posix()
+                                       for child in directory_files(target)
+                                       if output is None or not (target / child).is_relative_to(output))
+                # Previously tracked descendants can live in a generated directory.
+                referent = contained_path(repo, repo / name)
+                if referent.is_file() and (output is None or not referent.is_relative_to(output)):
+                    visible.add(referent.relative_to(repo).as_posix())
                 break
         else:
             visible.add(name)
@@ -145,6 +153,8 @@ def working_inputs(repo, visited=None, *, versioned=True, output=None):
             files[name] = ["gitlink", git(path, "rev-parse", "HEAD"), working_inputs(path, visited)]
         elif name in pins and path.is_dir():
             files[name] = ["gitlink", pins[name], None]
+        elif path.is_dir():
+            files[name] = ["directory"]
         else:
             files[name] = ["missing"]
     dependencies = {}
@@ -261,7 +271,11 @@ def copy_worktree(repo, destination, inputs):
                 shutil.rmtree(target)
             continue
         target.parent.mkdir(parents=True, exist_ok=True)
-        if identity[0] == "gitlink":
+        if identity[0] == "directory":
+            if target.is_symlink() or target.is_file():
+                target.unlink()
+            target.mkdir(exist_ok=True)
+        elif identity[0] == "gitlink":
             _, commit, child = identity
             if child is not None or name not in base_pins:
                 if target.is_symlink() or target.is_file():

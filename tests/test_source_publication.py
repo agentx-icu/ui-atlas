@@ -137,6 +137,9 @@ class SourceSnapshotTest(unittest.TestCase):
         generated.mkdir()
         directory.rename(generated / 'lib')
         (generated / 'lib/widget.dart').write_text('current source')
+        (generated / 'lib/helper.dart').write_text('new source')
+        (generated / 'lib/build').mkdir()
+        (generated / 'lib/build/cache').write_text('generated artifact')
         (self.repo / '.gitignore').write_text('lib\n.generated\n')
         directory.symlink_to('.generated/lib', target_is_directory=True)
 
@@ -145,6 +148,8 @@ class SourceSnapshotTest(unittest.TestCase):
         source.isolated_checkout(self.repo, checkout, record, inputs)
         self.assertTrue((checkout / 'lib').is_symlink())
         self.assertEqual((checkout / 'lib/widget.dart').read_text(), 'current source')
+        self.assertEqual((checkout / 'lib/helper.dart').read_text(), 'new source')
+        self.assertFalse((checkout / 'lib/build').exists())
 
     def test_offline_checkout_uses_locally_cached_submodule_commit(self):
         from shutil import rmtree
