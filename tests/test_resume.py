@@ -144,14 +144,24 @@ else:
 """)
         command = [sys.executable, "-m", "ui_atlas.cli"]
         workspace = ["--workspace", str(root)]
-        owner = subprocess.Popen([*command, "run", *workspace, "--source", "worktree"],
-                                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        # This macOS fixture does not need the host's iOS runtime probe.
+        tools = root / "bin"
+        tools.mkdir()
+        xcrun = tools / "xcrun"
+        xcrun.write_text("#!/bin/sh\nexit 1\n")
+        xcrun.chmod(0o755)
+        env = {**os.environ, "PATH": os.pathsep.join((str(tools), os.environ.get("PATH", os.defpath)))}
+        owner_log = root / "owner.log"
+        with owner_log.open("w") as output:
+            owner = subprocess.Popen([*command, "run", *workspace, "--source", "worktree"],
+                                     stdout=output, stderr=subprocess.STDOUT, env=env)
         self.addCleanup(self.stop, owner.pid, owner)
         marker = root / "driver-attempts"
         deadline = time.monotonic() + 15
         while not marker.exists() and owner.poll() is None and time.monotonic() < deadline:
             time.sleep(0.03)
-        self.assertTrue(marker.is_file(), "driver failed to write staged evidence")
+        if not marker.is_file():
+            self.fail(f"driver failed to write staged evidence (CLI exit: {owner.poll()})\n{owner_log.read_text()}")
         self.addCleanup(self.stop, int((root / "driver-pid").read_text()))
         run = next((root / "ui-atlas-output/runs").iterdir())
         self.assertTrue((run / ".work/sample/macos/evidence/sample-macos.json").is_file())
