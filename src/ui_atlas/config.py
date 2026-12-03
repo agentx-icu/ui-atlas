@@ -68,6 +68,8 @@ def expand(config, apps, scenes, pilot=False, platforms=None):
         if name not in config["apps"]:
             raise ValueError(f"未知应用 {name}")
         adapter = Path(config["apps"][name]["adapter"])
+        if name in APPS and adapter.resolve() == (DATA / "adapters" / name).resolve() and config["locale"] != "zh-Hans":
+            raise ValueError(f"{name} 预置适配器只支持简体中文（zh-Hans）")
         catalog = adapter / ("pilot.json" if pilot else "scenes.json")
         items = read_json(catalog) if catalog.is_file() else []
         if not items:

@@ -132,8 +132,22 @@ def normalized_jobs(app, items, locale="zh-Hans"):
     return list(result.values())
 
 
+def unverified_capture_shards(manifest):
+    pending = set()
+    for attempt in manifest.get("attempts", []):
+        shard = (attempt.get("app"), attempt.get("platform"))
+        status = attempt.get("status")
+        if status == "failed":
+            pending.add(shard)
+        elif status == "finished" or attempt.get("driver_status") == "succeeded":
+            pending.discard(shard)
+        elif status in {"running", "interrupted", "recovered"}:
+            pending.add(shard)
+    return pending
+
+
 def publishable(manifest, validation):
     return (manifest["scope"] == "full" and not manifest.get("gaps") and not validation["errors"]
-            and not manifest.get("errors") and bool(manifest["jobs"])
+            and not manifest.get("errors") and not unverified_capture_shards(manifest) and bool(manifest["jobs"])
             and any(job["required"] for job in manifest["jobs"])
             and all(source["mode"] == "remote" for source in manifest["sources"].values()))

@@ -1,14 +1,17 @@
 """Generate portable static pages from evidence; historical images stay in comparison."""
 import html
+import os
 import shutil
 from collections import defaultdict
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+from uuid import uuid4
 
 from .catalog import HISTORICAL, archive
 from .evidence import review_targets, validate, validate_review, validate_saved_review
 from .ocr import screen_text
-from .model import APPS, DATA, PLATFORMS, SLUG, anchor, capture_path, detail_id, detail_path, digest, publishable, read_json, write_json, write_text
+from .model import (APPS, DATA, PLATFORMS, SLUG, anchor, capture_path, detail_id, detail_path, digest, publishable,
+                    read_json, unverified_capture_shards, write_json, write_text)
 
 LABEL = {"flutter-content": "Flutter 内容层", "native-window": "macOS 原生窗口",
          "system-screen": "系统屏幕", "unknown": "层级未核实"}
@@ -274,7 +277,8 @@ def render_compare(root, manifest, checked, output, workspace):
             comparable = (not historical and before["size"] == current["size"]
                           and before["logical_size"] == current["logical_size"]
                           and before["layer"] == current["layer"]
-                          and before["runtime"] == current["runtime"])
+                          and before["runtime"] == current["runtime"]
+                          and set(before["conditions"]) == set(current["conditions"]))
             status = "comparable" if comparable else "reference"
             if comparable:
                 status = "same-image" if before["sha256"] == current["sha256"] else "changed-image"
@@ -289,7 +293,11 @@ def render_compare(root, manifest, checked, output, workspace):
             prior = f'<p>{h(text)}</p>' + figure("../" + relative, "基线原图")
             if historical:
                 prior += fields([("历史构建", before.get("historical_build")), ("历史图注", before.get("caption"))])
+            elif not comparable:
+                prior += fields([("基线运行时", before["runtime"]), ("基线条件", "、".join(before["conditions"]))])
         current_markup = fields([("本轮规格", f'{LABEL[current["layer"]]} · {"×".join(map(str, current["size"]))} · {job["theme"]}')])
+        if status == "reference" and not historical:
+            current_markup += fields([("本轮运行时", current["runtime"]), ("本轮条件", "、".join(current["conditions"]))])
         current_markup += figure("../" + current["image"], current["caption"])
         cards.append(f'<article><h2>{frame_link(job, "../")}</h2><div class="pair"><section>'
                      f'<h3>之前</h3>{prior}</section><section><h3>本轮</h3>{current_markup}</section></div></article>')
@@ -346,8 +354,9 @@ def render(root, manifest, output, workspace, *, navigation_blocked=False):
     comparison = render_compare(root, manifest, checked, output, workspace)
     total = sum(job["required"] for job in jobs.values())
     obtained = sum(job["required"] and key in checked["frames"] for key, job in jobs.items())
+    unverified = unverified_capture_shards(manifest)
     complete = (obtained == total and bool(total) and not checked["errors"] and not manifest["errors"]
-                and not manifest["gaps"] and not navigation_blocked)
+                and not manifest["gaps"] and not unverified and not navigation_blocked)
     statuses = (f'<div class="statuses"><div class="metric"><strong>{obtained} / {total} 张必拍</strong>'
                 f'{"采集完整" if complete else "采集不完整"} · {len(by_detail)} 个设备详情</div>'
                 f'<div class="metric"><strong>{len(review["findings"])} 项问题</strong>'
@@ -371,6 +380,8 @@ def render(root, manifest, output, workspace, *, navigation_blocked=False):
         issues.append(frame_link(jobs[problem["key"]]) + " · " + h(problem["message"]))
     for problem in manifest["errors"]:
         issues.append(h(" · ".join(problem.get(key, "") for key in ("app", "platform", "stage", "message")).strip(" ·")))
+    for app, platform in sorted(unverified):
+        issues.append(h(f"{app} · {platform} · 采集批次未确认成功，请续跑"))
     for problem in checked["warnings"]:
         issue = h(problem["message"])
         keys = problem.get("keys", [problem["key"]] if "key" in problem else [])
@@ -415,8 +426,34 @@ def render(root, manifest, output, workspace, *, navigation_blocked=False):
     return checked, review, complete
 
 
+def replace_link(path, target):
+    if path.is_symlink() and os.readlink(path) == target:
+        return
+    temporary = path.with_name(f".link-{uuid4().hex}.tmp")
+    try:
+        temporary.symlink_to(target)
+        os.replace(temporary, path)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+def select_publication(output, release):
+    names = ("index.html", "latest-complete.json")
+    pointer = output / ".latest-complete"
+    if not pointer.is_symlink() and any((output / name).is_file() for name in names):
+        # Migrate an existing pair to the same pointer before selecting a new release.
+        previous = output / ".latest-legacy"
+        for name in names:
+            path = output / name
+            if path.is_file():
+                write_text(previous / name, path.read_text(encoding="utf-8"))
+        replace_link(pointer, previous.name)
+    for name in names:
+        replace_link(output / name, f"{pointer.name}/{name}")
+    replace_link(pointer, os.path.relpath(release, output))
+
+
 def publish(root, output, manifest, eligible):
-    summary = output / "latest-complete.json"
     selected = (root, manifest) if eligible else None
     for prior_root, prior in prior_runs(root):
         if selected and (prior["created"], prior_root.name) <= (manifest["created"], root.name):
@@ -425,13 +462,16 @@ def publish(root, output, manifest, eligible):
             selected = prior_root, prior
             break
     if selected is None:
-        if summary.is_file() or (output / "index.html").is_file():
-            if summary.is_file():
-                summary.unlink()
-            write_text(output / "index.html", page("实拍图册", "<h1>实拍图册</h1><p>当前没有通过验证的完整运行。</p>"))
+        if (output / "latest-complete.json").is_file() or (output / "index.html").is_file():
+            release = output / ".latest-empty"
+            write_text(release / "index.html", page("实拍图册", "<h1>实拍图册</h1><p>当前没有通过验证的完整运行。</p>"))
+            select_publication(output, release)
         return False
     run, result = selected
     entry = f"runs/{run.name}/index.html"
-    write_text(output / "index.html", page("最新完整实拍", f'<h1>最新完整实拍</h1>{link(entry, run.name)}'))
-    write_json(summary, {"run_id": run.name, "created": result["created"], "entry": entry})
+    release = run / ".latest-entry"
+    write_text(release / "index.html", page("最新完整实拍", f'<h1>最新完整实拍</h1>{link(entry, run.name)}'))
+    write_json(release / "latest-complete.json", {"run_id": run.name, "created": result["created"], "entry": entry})
+    write_text(output / "gallery.css", (DATA / "gallery.css").read_text(encoding="utf-8"))
+    select_publication(output, release)
     return run == root

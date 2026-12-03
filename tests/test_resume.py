@@ -59,6 +59,12 @@ class ShardImportTest(unittest.TestCase):
             self.assertEqual(read_json(output / 'evidence/sample-macos.json'), list(manifest['frames'].values()))
 
     def test_interruption_during_import_preserves_the_completed_receipt_for_resume(self):
+        self.check_resume_after_import_interruption(invalid_receipt=False)
+
+    def test_resume_retries_when_a_successful_driver_left_an_invalid_receipt(self):
+        self.check_resume_after_import_interruption(invalid_receipt=True)
+
+    def check_resume_after_import_interruption(self, *, invalid_receipt):
         with tempfile.TemporaryDirectory() as folder:
             workspace = Path(folder).resolve()
             root, adapter = workspace / 'run', workspace / 'adapter'
@@ -73,16 +79,23 @@ class ShardImportTest(unittest.TestCase):
             config = dict(workspace=str(workspace), locale='zh-Hans', timeout=5, apps={
                 'sample': dict(path=str(workspace / 'repo'), adapter=str(adapter))})
 
+            attempts = 0
+
             def driver(_root, _manifest, command, _log, _timeout):
+                nonlocal attempts
+                attempts += 1
                 request = read_json(Path(command[-1]))
                 stage = Path(request['output'])
                 relative = image_path(job)
                 image = stage / relative
                 image.parent.mkdir(parents=True)
                 image.write_bytes(png())
-                write_json(stage / 'evidence/sample-macos.json', [dict(key=job['key'], image=relative,
+                evidence = [dict(key=job['key'], image=relative,
                     layer='flutter-content', caption='Form', steps=['Open'], observed=['visible'],
-                    conditions=['Fixture'], device='Mac', runtime='macOS', logical_size=[2, 3], build=commit)])
+                    conditions=['Fixture'], device='Mac', runtime='macOS', logical_size=[2, 3], build=commit)]
+                if invalid_receipt and attempts == 1:
+                    evidence.append({'key': 'unexpected-frame'})
+                write_json(stage / 'evidence/sample-macos.json', evidence)
 
             with (
                 patch('ui_atlas.runner.freeze', side_effect=lambda *_: ({'sample': (source, None)}, [])),
@@ -95,8 +108,11 @@ class ShardImportTest(unittest.TestCase):
                 self.assertTrue((stage / 'evidence/sample-macos.json').is_file())
                 self.assertTrue((stage / image_path(job)).is_file())
                 execute(root, manifest, config, resume=True)
-            self.assertEqual(capture.call_count, 1)
-            self.assertEqual(manifest['attempts'][0]['status'], 'recovered')
+            self.assertEqual(capture.call_count, 2 if invalid_receipt else 1)
+            self.assertEqual(manifest['attempts'][0]['status'], 'failed' if invalid_receipt else 'recovered')
+            if invalid_receipt:
+                self.assertEqual(manifest['attempts'][0]['frame_errors'][0]['key'], 'unexpected-frame')
+                self.assertEqual(manifest['attempts'][1]['status'], 'finished')
             self.assertIn(job['key'], manifest['frames'])
             self.assertFalse((root / '.work').exists())
 
@@ -181,13 +197,13 @@ else:
         if process:
             process.wait(timeout=5)
 
-    def test_recovers_staged_original_after_cli_is_killed(self):
+    def test_recovers_staged_original_but_retries_a_driver_without_proven_success(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder).resolve()
             run, _, command = self.start_interrupted_run(root)
             result = subprocess.run(command, capture_output=True, text=True, timeout=30, check=False)
             self.assertEqual(result.returncode, 0, result.stderr)
-            self.assertEqual((root / "driver-attempts").read_text(), "1")
+            self.assertEqual((root / "driver-attempts").read_text(), "2")
             receipt = next(iter(read_json(run / "manifest.json")["frames"].values()))
             self.assertEqual(receipt["captured_at"], "2026-12-01T01:00:00+00:00")
             self.assertFalse((run / ".work").exists())
@@ -240,5 +256,5 @@ else:
             self.assertTrue((run / ".work/sample/macos/images/sample/macos/form/main.png").is_file())
             result = subprocess.run(command, capture_output=True, text=True, timeout=30, check=False)
             self.assertEqual(result.returncode, 0, result.stderr)
-            self.assertEqual((root / "driver-attempts").read_text(), "1")
+            self.assertEqual((root / "driver-attempts").read_text(), "2")
             self.assertFalse((run / ".work").exists())

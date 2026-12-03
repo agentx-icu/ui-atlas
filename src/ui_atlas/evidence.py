@@ -5,7 +5,8 @@ import sys
 import zlib
 from collections import Counter, defaultdict
 
-from .model import APPS, action_result_key, anchor, capture_path, detail_id, detail_path, image_path, sha_file
+from .model import (APPS, action_result_key, anchor, capture_path, detail_id, detail_path, image_path, sha_file,
+                    unverified_capture_shards)
 
 SIGNATURE = b"\x89PNG\r\n\x1a\n"
 CHANNELS = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}
@@ -329,6 +330,7 @@ def validate_review(manifest, checked, review):
                         or (item["status"] == "issue" and key not in problem_refs))
     complete = (bool(frames) and not missing_details and not missing_frames and not missing_cross_app
                 and not unresolved and not checked["errors"] and not manifest.get("errors") and not manifest.get("gaps")
+                and not unverified_capture_shards(manifest)
                 and not any(item["status"] == "unverified" for item in findings.values()))
     return dict(review_schema=REVIEW_SCHEMA, complete=complete, details=list(details.values()),
                 frames=list(frames.values()), findings=list(findings.values()), cross_app=cross_app,

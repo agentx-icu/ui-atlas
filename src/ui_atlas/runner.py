@@ -17,8 +17,9 @@ from uuid import uuid4
 from .catalog import archive_counts
 from .config import doctor, expand
 from .evidence import inspect_png, same_capture_attempt, validate
-from .model import SCHEMA, action_result_key, capture_path, image_path, now, read_json, sha_file, write_json, write_text
-from .source import adapter_hash, isolated_checkout, lock_source, snapshot_input_files, verify_input_files
+from .model import (SCHEMA, action_result_key, capture_path, image_path, now, read_json, sha_file,
+                    unverified_capture_shards, write_json, write_text)
+from .source import adapter_hash, git, isolated_checkout, lock_source, snapshot_input_files, verify_input_files
 
 MANIFEST = "manifest.json"
 DRIVER_OWNER = "UI_ATLAS_DRIVER_OWNER"
@@ -82,10 +83,11 @@ def owned_simulators(name):
 
 
 def provision_sim(root, manifest, config):
-    name = "UI Atlas " + manifest["run_id"]
+    owner = uuid4().hex
+    name = f'UI Atlas {manifest["run_id"]} {owner}'
     if owned_simulators(name):
         raise ValueError(f"发现同名模拟器 {name}")
-    resource = dict(kind="simulator", name=name, status="planned", created=now())
+    resource = dict(kind="simulator", name=name, owner_token=owner, status="planned", created=now())
     manifest["resources"].append(resource)
     save(root, manifest)
     udid = simctl("create", name, config["device_type"], config["runtime"])
@@ -255,15 +257,22 @@ def cleanup(root, manifest, *, scratch=True, preserve_receipts=False):
             continue
         try:
             if resource["kind"] == "simulator":
-                if resource["name"] != "UI Atlas " + manifest["run_id"]:
+                legacy_name = "UI Atlas " + manifest["run_id"]
+                owner = resource.get("owner_token")
+                owned_name = (isinstance(owner, str) and re.fullmatch(r"[a-f0-9]{32}", owner)
+                              and resource["name"] == f"{legacy_name} {owner}")
+                if not owned_name and (owner is not None or resource["name"] != legacy_name):
                     resource["status"] = "ownership-unverified"
                     continue
                 devices = owned_simulators(resource["name"])
                 if resource.get("udid"):
                     devices = [udid for udid in devices if udid == resource["udid"]]
                 elif devices:
-                    resource["status"] = "ownership-unverified"
-                    continue
+                    if not owned_name or len(devices) != 1:
+                        resource["status"] = "ownership-unverified"
+                        continue
+                    resource.update(udid=devices[0], status="owned")
+                    save(root, manifest)
                 for udid in devices:
                     try:
                         simctl("shutdown", udid)
@@ -389,14 +398,23 @@ def import_shard(root, manifest, jobs, staging, *, attempt, retained=()):
         try:
             if not isinstance(key, str) or key not in approved:
                 raise ValueError("记录缺少本批帧标识")
-            if key in retained:
-                continue
             if keys[key] != 1:
                 raise ValueError("帧标识重复")
             job = approved[key]
+            identity = {field: job[field] for field in ("app", "scene", "platform", "locale", "theme", "frame")}
+            identity.update(input_fingerprint=manifest["sources"][app]["fingerprint"], capture_attempt=attempt)
+            for field, expected in identity.items():
+                if field in row and row[field] != expected:
+                    raise ValueError(f"驱动帧的 {field} 与本轮计划不符")
+            commit = manifest["sources"][app].get("commit")
+            build_inputs = row.get("build_inputs")
+            if commit and isinstance(build_inputs, dict) and "commit" in build_inputs and build_inputs["commit"] != commit:
+                raise ValueError("驱动帧的 build_inputs.commit 与本轮锁定提交不符")
             relative = image_path(job)
             if row.get("image") != relative:
                 raise ValueError("驱动帧路径与批次计划不符")
+            if key in retained:
+                continue
             source = capture_path(staging, relative)
             if source.is_symlink() or not source.is_file():
                 raise ValueError("原图缺失或不是独立文件")
@@ -406,6 +424,8 @@ def import_shard(root, manifest, jobs, staging, *, attempt, retained=()):
             try:
                 shutil.copyfile(source, temporary)
                 checksum = sha_file(temporary)
+                if "sha256" in row and row["sha256"] != checksum:
+                    raise ValueError("驱动帧的 sha256 与原图不符")
                 os.replace(temporary, destination)
             finally:
                 temporary.unlink(missing_ok=True)
@@ -415,9 +435,7 @@ def import_shard(root, manifest, jobs, staging, *, attempt, retained=()):
                                message=f"{label} · {exc}"))
             continue
         manifest["frames"][key] = row | {
-            **{field: job[field] for field in ("app", "scene", "platform", "locale", "theme", "frame")},
-            "input_fingerprint": manifest["sources"][app]["fingerprint"],
-            "capture_attempt": attempt,
+            **identity,
             "captured_at": row.get("captured_at", now()),
             "sha256": checksum,
         }
@@ -470,9 +488,12 @@ def recover_staged_shards(root, manifest, frozen):
             attempt["recovered_frames"] = imported
             if problems:
                 attempt["frame_errors"] = problems
-            attempt["status"] = "recovered" if attempt["recovered_frames"] else "interrupted"
+            if attempt.get("frame_errors"):
+                attempt["status"] = "failed"
+            elif attempt["status"] != "failed":
+                attempt["status"] = "recovered" if attempt["recovered_frames"] else "interrupted"
         except (TypeError, KeyError, ValueError, OSError) as exc:
-            attempt.update(status="interrupted", recovery_error=str(exc))
+            attempt.update(status="failed", recovery_error=str(exc))
         attempt["ended"] = now()
         save(root, manifest)
 
@@ -493,16 +514,39 @@ def freeze(config, names, manifest):
     return frozen, errors
 
 
-def reconcile_platform_gaps(root, manifest):
+def reconcile_platform_gaps(root, manifest, repos=None):
     history_file = root / "evidence" / "archive-reconciliation.json"
     if manifest["scope"] != "full" or not history_file.is_file():
         return
-    unconfirmed = {
-        (row["app"], row["basis"]) for row in read_json(history_file)
-        if row.get("verified_commit") and row.get("disposition") == "out-of-scope"
-        and (manifest["sources"].get(row["app"], {}).get("commit") != row["verified_commit"]
-             or manifest["version_mode"] == "worktree")
-    }
+    repos = repos or {}
+    unconfirmed = set()
+    checked = {}
+    for row in read_json(history_file):
+        if not row.get("verified_commit") or row.get("disposition") != "out-of-scope":
+            continue
+        app = row["app"]
+        source = manifest["sources"].get(app, {})
+        commit = source.get("commit")
+        if manifest["version_mode"] != "worktree":
+            if commit == row["verified_commit"]:
+                continue
+            basis_files = row.get("basis_files")
+            if source and isinstance(basis_files, dict) and basis_files:
+                key = (app, tuple(sorted(basis_files.items())))
+                if key not in checked:
+                    recorded = source.get("platform_basis", {})
+                    actual = recorded.get("objects", {}) if recorded.get("commit") == commit else {}
+                    if app in repos:
+                        try:
+                            actual = actual | {path: git(repos[app], "rev-parse", f"{commit}:{path}")
+                                               for path in basis_files}
+                            source["platform_basis"] = {"commit": commit, "objects": actual}
+                        except (OSError, ValueError, subprocess.SubprocessError):
+                            pass
+                    checked[key] = all(actual.get(path) == expected for path, expected in basis_files.items())
+                if checked[key]:
+                    continue
+        unconfirmed.add((app, row["basis"]))
     gaps = [gap for gap in manifest["gaps"] if gap.get("kind") != "platform-basis"]
     gaps.extend(dict(app=app, kind="platform-basis", reason=f"需复核此版本的平台例外：{basis}")
                 for app, basis in sorted(unconfirmed))
@@ -543,9 +587,13 @@ def execute(root, manifest, config, *, resume=False):
         cleanup(root, manifest)
     manifest["errors"] = errors
     manifest["sources"].update({app: record for app, (record, _) in frozen.items()})
-    reconcile_platform_gaps(root, manifest)
+    repos = {app: Path(config["apps"][app]["path"]) for app in frozen}
+    reconcile_platform_gaps(root, manifest, repos)
     save(root, manifest)
     checked = validate(root, manifest)["frames"]
+    unverified = unverified_capture_shards(manifest)
+    retry = {job["key"] for job in manifest["jobs"] if (job["app"], job["platform"]) in unverified}
+    checked = {key: row for key, row in checked.items() if key not in retry}
     pending = pending_jobs(manifest["jobs"], checked)
     sim = None
     sim_problem = None
@@ -567,6 +615,8 @@ def execute(root, manifest, config, *, resume=False):
             try:
                 source["submodules"] = isolated_checkout(repo, checkout, source, inputs)
                 input_files = snapshot_input_files(source, checkout.parent / "input-files")
+                repos[app] = checkout
+                reconcile_platform_gaps(root, manifest, repos)
             except (ValueError, OSError, subprocess.SubprocessError) as exc:
                 manifest["errors"].append(dict(app=app, stage="checkout", message=str(exc)))
                 save(root, manifest)
@@ -605,6 +655,13 @@ def execute(root, manifest, config, *, resume=False):
                                 capture_driver(root, manifest, command, log, config["timeout"])
                         else:
                             capture_driver(root, manifest, command, log, config["timeout"])
+                    except (ValueError, OSError, subprocess.SubprocessError) as exc:
+                        attempt.update(status="failed", driver_status="failed", message=str(exc))
+                        save(root, manifest)
+                        raise
+                    else:
+                        attempt["driver_status"] = "succeeded"
+                        save(root, manifest)
                     finally:
                         collect_diagnostics(root, staging, len(manifest["attempts"]))
                         if adapter_hash(adapter) != source["adapter_sha256"]:
@@ -617,7 +674,8 @@ def execute(root, manifest, config, *, resume=False):
                             manifest["errors"].extend(problems)
                     attempt["status"] = "failed" if problems else "finished"
                 except KeyboardInterrupt:
-                    attempt["status"] = "interrupted"
+                    if attempt["status"] != "failed":
+                        attempt["status"] = "interrupted"
                     raise
                 except (ValueError, OSError, subprocess.SubprocessError) as exc:
                     attempt.update(status="failed", message=str(exc))

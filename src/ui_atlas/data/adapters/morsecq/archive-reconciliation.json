@@ -2367,7 +2367,10 @@
     "disposition": "out-of-scope",
     "reason": "MorseCQ 当前 PrivacyConsentGate 只在 Android release 启用。本轮 iOS 和 macOS 的相关入口是我 → 隐私与条款。",
     "basis": "apps/morsecq/lib/ui/legal/privacy_consent_gate.dart:16",
-    "verified_commit": "9aacece85625ecd98e2f9469900a4e71d6937b6d"
+    "verified_commit": "9aacece85625ecd98e2f9469900a4e71d6937b6d",
+    "basis_files": {
+      "apps/morsecq/lib/ui/legal/privacy_consent_gate.dart": "9679229413b82922550a0e0160d8951b7fb127e6"
+    }
   },
   {
     "app": "morsecq",
