@@ -79,8 +79,7 @@ def local_dependencies(repo, names):
                 yield dependency
 
 
-def directory_files(dependency, *, apple_root=False):
-    inputs = []
+def directory_entries(dependency, *, apple_root=False):
     apple_dirs = set()
     for directory, dirs, files in os.walk(dependency):
         root = Path(directory)
@@ -98,8 +97,11 @@ def directory_files(dependency, *, apple_root=False):
         for name in files + dirs:
             path = root / name
             if name != ".git" and (path.is_symlink() or path.is_file()):
-                inputs.append(str(path.relative_to(dependency)))
-    return sorted(inputs)
+                yield path
+
+
+def directory_files(dependency, *, apple_root=False):
+    return sorted(str(path.relative_to(dependency)) for path in directory_entries(dependency, apple_root=apple_root))
 
 
 def working_inputs(repo, visited=None, *, versioned=True, output=None):
@@ -156,12 +158,23 @@ def working_inputs(repo, visited=None, *, versioned=True, output=None):
                 break
         else:
             visible.add(name)
+    linked_directories = {}
     for name in tuple(visible):
         path = repo / name
         if path.is_symlink():
             target = worktree_link_target(repo, path, output)
             if target.is_file():
                 visible.add(target.relative_to(repo).as_posix())
+            elif target.is_dir():
+                linked_directories.setdefault(target, []).append(name)
+    directories = {parent for name in visible for parent in Path(name).parents}
+    for target, names in linked_directories.items():
+        relative = target.relative_to(repo)
+        apple_root = target.name in APPLE_PLATFORM_DIRS or any(Path(name).name in APPLE_PLATFORM_DIRS for name in names)
+        entries = (path.relative_to(repo) for path in directory_entries(target, apple_root=apple_root))
+        missing = next((path for path in entries if path.name != ".DS_Store" and path.as_posix() not in visible), None)
+        if missing is not None or (relative not in directories and relative.as_posix() not in visible):
+            raise ValueError(f"工作树目录链接指向未纳入冻结的输入：{names[0]} → {missing or relative}")
     names = sorted(visible)
     for name in names:
         path = repo / name

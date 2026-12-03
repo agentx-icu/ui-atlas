@@ -1,6 +1,7 @@
 import AppKit
 import ApplicationServices
 import Foundation
+import ScreenCaptureKit
 import Vision
 
 struct NativeError: Error, CustomStringConvertible {
@@ -142,7 +143,45 @@ func recognize(_ file: String) throws {
     print(String(decoding: try JSONSerialization.data(withJSONObject: observations), as: UTF8.self))
 }
 
-func main() throws {
+func ownedWindowID(_ app: NSRunningApplication, bounds: CGRect) throws -> CGWindowID {
+    let windows = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID)
+        as? [[String: Any]] ?? []
+    let matches = windows.filter { item in
+        guard item[kCGWindowOwnerPID as String] as? Int32 == app.processIdentifier,
+              item[kCGWindowLayer as String] as? Int == 0,
+              let frame = item[kCGWindowBounds as String] as? [String: Any] else { return false }
+        return CGRect(dictionaryRepresentation: frame as CFDictionary) == bounds
+    }
+    guard matches.count == 1, let id = matches[0][kCGWindowNumber as String] as? CGWindowID else {
+        throw NativeError("could not uniquely match the owned window ID")
+    }
+    return id
+}
+
+@available(macOS 14.2, *)
+func captureWindowAndSheet(_ id: CGWindowID, pid: pid_t, bounds: CGRect, destination: String) async throws {
+    let content = try await SCShareableContent.excludingDesktopWindows(true, onScreenWindowsOnly: true)
+    guard let window = content.windows.first(where: {
+        $0.windowID == id && $0.owningApplication?.processID == pid && $0.frame == bounds
+    }), let display = content.displays.first(where: { $0.frame.contains(bounds) }) else {
+        throw NativeError("the owned window is no longer on a single display at the verified bounds")
+    }
+    let filter = SCContentFilter(display: display, including: [window])
+    let configuration = SCStreamConfiguration()
+    configuration.sourceRect = bounds.offsetBy(dx: -display.frame.minX, dy: -display.frame.minY)
+    configuration.width = Int((bounds.width * CGFloat(filter.pointPixelScale)).rounded(.up))
+    configuration.height = Int((bounds.height * CGFloat(filter.pointPixelScale)).rounded(.up))
+    configuration.showsCursor = false
+    configuration.ignoreShadowsDisplay = true
+    configuration.includeChildWindows = true
+    let image = try await SCScreenshotManager.captureImage(contentFilter: filter, configuration: configuration)
+    guard let png = NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:]) else {
+        throw NativeError("could not encode the owned window as PNG")
+    }
+    try png.write(to: URL(fileURLWithPath: destination), options: .atomic)
+}
+
+func main() async throws {
     let args = Array(CommandLine.arguments.dropFirst())
     guard args.count >= 2 else { throw NativeError("native helper needs a command and target") }
     if args[0] == "ocr" {
@@ -164,18 +203,26 @@ func main() throws {
         guard args.count == 3 else { throw NativeError("missing sheet value") }
         print(sheetContains(window, text: args[2]) ? "present" : "absent")
     case "window-id":
-        let windows = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID) as? [[String: Any]] ?? []
-        let owned = windows.filter {
-            $0[kCGWindowOwnerPID as String] as? Int32 == app.processIdentifier &&
-            $0[kCGWindowLayer as String] as? Int == 0
+        print(try ownedWindowID(app, bounds: bounds))
+    case "capture-window":
+        guard desktop, args.count == 4, let expected = CGWindowID(args[2]),
+              try ownedWindowID(app, bounds: bounds) == expected, hasSheet(window) else {
+            throw NativeError("the verified window and attached sheet are no longer available")
         }
-        guard let match = owned.first(where: { item in
-            guard let frame = item[kCGWindowBounds as String] as? [String: Any] else { return false }
-            return CGRect(dictionaryRepresentation: frame as CFDictionary) == bounds
-        }), let id = match[kCGWindowNumber as String] as? Int else {
-            throw NativeError("could not match the owned window ID")
+        if #available(macOS 14.2, *) {
+            try await captureWindowAndSheet(expected, pid: app.processIdentifier, bounds: bounds, destination: args[3])
+        } else {
+            let capture = Process()
+            capture.executableURL = URL(fileURLWithPath: "/usr/sbin/screencapture")
+            capture.arguments = ["-x", "-l\(expected)", "-o", args[3]]
+            try capture.run()
+            capture.waitUntilExit()
+            guard capture.terminationStatus == 0 else { throw NativeError("owned window capture failed") }
         }
-        print(id)
+        guard hasSheet(window), try frame(window) == bounds,
+              try ownedWindowID(app, bounds: bounds) == expected else {
+            throw NativeError("the owned window or sheet changed during capture")
+        }
     case "click":
         guard args.count == 4, let x = Double(args[2]), let y = Double(args[3]),
               (0...1).contains(x), (0...1).contains(y) else { throw NativeError("invalid window-relative click") }
@@ -188,28 +235,28 @@ func main() throws {
         for index in 1...16 {
             let location = CGPoint(x: start.x, y: start.y + CGFloat(index) / 16 * 0.60 * bounds.height)
             CGEvent(mouseEventSource: nil, mouseType: .leftMouseDragged, mouseCursorPosition: location, mouseButton: .left)?.post(tap: .cghidEventTap)
-            Thread.sleep(forTimeInterval: 0.017)
+            try await Task.sleep(nanoseconds: 17_000_000)
         }
         let end = CGPoint(x: start.x, y: start.y + 0.60 * bounds.height)
         CGEvent(mouseEventSource: nil, mouseType: .leftMouseUp, mouseCursorPosition: end, mouseButton: .left)?.post(tap: .cghidEventTap)
     case "folder":
         guard args.count == 3, args[2].hasPrefix("/"), Int32(args[1]) != nil else { throw NativeError("invalid destination") }
         key(5, pid: app.processIdentifier, flags: [.maskCommand, .maskShift])
-        Thread.sleep(forTimeInterval: 0.70)
+        try await Task.sleep(nanoseconds: 700_000_000)
         let systemWide = AXUIElementCreateSystemWide()
         guard let field = attribute(systemWide, kAXFocusedUIElementAttribute, as: AXUIElement.self),
               attribute(field, kAXRoleAttribute, as: String.self) == kAXTextFieldRole else {
             throw NativeError("Go to Folder did not expose a focused path field")
         }
         key(0, pid: app.processIdentifier, text: args[2])
-        Thread.sleep(forTimeInterval: 0.85)
+        try await Task.sleep(nanoseconds: 850_000_000)
         key(36, pid: app.processIdentifier)
     default: throw NativeError("unknown native command")
     }
 }
 
 do {
-    try main()
+    try await main()
 } catch {
     fputs("\(error)\n", stderr)
     exit(1)

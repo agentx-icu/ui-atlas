@@ -3011,7 +3011,10 @@
     "disposition": "out-of-scope",
     "reason": "旧 iPhone 画面强制渲染 Android 的消息渠道关闭分支。iOS 正式通知入口使用 Darwin 通知授权。",
     "basis": "历史帧来源与 apps/ditmesh/lib/notifications/flutter_local_notifications_api.dart 的 iOS 授权分支",
-    "verified_commit": "3cea75aa25789a23a83670de805b2d9be038133f"
+    "verified_commit": "3cea75aa25789a23a83670de805b2d9be038133f",
+    "basis_files": {
+      "apps/ditmesh/lib/notifications/flutter_local_notifications_api.dart": "eb554dc8a9f4c55add681a095a2d07a5d4a9dff7"
+    }
   },
   {
     "app": "ditmesh",

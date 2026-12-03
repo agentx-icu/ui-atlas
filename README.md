@@ -32,9 +32,11 @@ ui-atlas review import RUN_ID review.json --workspace /path/to/chat-uikit
 
 退出码 0 表示命令执行成功。采集或资源退出异常使用 2，必拍或覆盖不完整使用 3。JSON 摘要独立报告已确认的产品问题与审核进度。专项/试点路径在运行目录中公开，完整范围通过发布校验后才写入 `latest-complete.json`。
 
+续跑会保留已通过校验的截图。若上次中断时尚未确认采集驱动成功退出，续跑会重试该批次。复制单次运行目录即可独立查看。若要复制整个输出目录，请保留顶层最新入口使用的符号链接。
+
 ## 预设和第三方接入
 
-默认从工作区读取 `ui-atlas.json`，也可传 `--config`。文件可设置 `output`、`locale`、`device_type`、`runtime` 与 `timeout`。在 `apps` 下为应用设置 `path` 和可选 `adapter`。相对仓库路径从工作区解析，相对适配器路径从配置文件解析。用 `input_files` 登记明确参与构建的额外文件，驱动从请求中的 `input_files` 映射读取冻结后的副本。默认三仓地址为同级的 `toxee`、`morsecq` 和 `ditmesh`。
+默认从工作区读取 `ui-atlas.json`，也可传 `--config`。文件可设置 `output`、`locale`、`device_type`、`runtime` 与 `timeout`。三个预置适配器支持简体中文（`zh-Hans`）。在 `apps` 下为应用设置 `path` 和可选 `adapter`。相对仓库路径从工作区解析，相对适配器路径从配置文件解析。用 `input_files` 登记明确参与构建的额外文件，驱动从请求中的 `input_files` 映射读取冻结后的副本。默认三仓地址为同级的 `toxee`、`morsecq` 和 `ditmesh`。
 
 适配器包含 `scenes.json`、可选的 `pilot.json` 以及 `capture.py`。驱动接收一个请求 JSON 路径，见 [适配器接口](docs/adapter.md)。输出为原图和结构化证据。使用 `ui-atlas inventory` 先核对场景展开结果。
 

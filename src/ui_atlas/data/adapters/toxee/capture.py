@@ -218,7 +218,10 @@ class Native:
         else:
             if command(self.executable, "sheet", self.target) != "present":
                 raise RuntimeError("Toxee has no attached native save sheet")
-            command("screencapture", "-x", "-R" + ",".join(map(str, bounds)), path)
+            window_id = command(self.executable, "window-id", self.target)
+            if not window_id.isdecimal():
+                raise RuntimeError("Toxee could not identify the owned macOS window")
+            command(self.executable, "capture-window", self.target, window_id, path, timeout=30)
         return path, bounds[2:]
 
     def labels(self, path):
@@ -778,8 +781,8 @@ def capture_pilot(request, ui, native, runtime, destination, output, platform, b
         native_path = native.scratch / "device-raw.png"
         command("xcrun", "simctl", "io", request["device"], "screenshot", "--type=png", native_path)
         native_size = size_of(cancel_png)
-        if not native.button(native.labels(native_path), SAVE_LABELS, right=True, top=True):
-            raise RuntimeError("iOS framebuffer does not corroborate the host window's visible Save button")
+    if not native.button(native.labels(native_path), SAVE_LABELS, right=True, top=not desktop):
+        raise RuntimeError("The captured native window does not show the expected Save action")
     record(saved_scene, "picker", native_layer, "重新打开的系统保存面板，等待确认写入测试位置。",
            ["system-picker-visible", "selected-destination-empty"], ["重新保存", "输入并确认导出密码", "选中测试位置", "核对写入前的系统按钮"],
            native_path.read_bytes(), native_size)

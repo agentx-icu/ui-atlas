@@ -2022,7 +2022,10 @@
     "disposition": "out-of-scope",
     "reason": "历史场景启用了 QR 局域网配对。本轮默认构建关闭该选项；登录页与账号管理入口均受同一发布开关控制。",
     "basis": "lib/util/feature_flags.dart:30–38",
-    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c"
+    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c",
+    "basis_files": {
+      "lib/util/feature_flags.dart": "a447c2e249db289155824962de4b927851a495b0"
+    }
   },
   {
     "app": "toxee",
@@ -2046,7 +2049,10 @@
     "disposition": "out-of-scope",
     "reason": "历史场景启用了 QR 局域网配对。本轮默认构建关闭该选项；登录页与账号管理入口均受同一发布开关控制。",
     "basis": "lib/util/feature_flags.dart:30–38",
-    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c"
+    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c",
+    "basis_files": {
+      "lib/util/feature_flags.dart": "a447c2e249db289155824962de4b927851a495b0"
+    }
   },
   {
     "app": "toxee",
@@ -2070,7 +2076,10 @@
     "disposition": "out-of-scope",
     "reason": "历史场景启用了 QR 局域网配对。本轮默认构建关闭该选项；登录页与账号管理入口均受同一发布开关控制。",
     "basis": "lib/util/feature_flags.dart:30–38",
-    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c"
+    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c",
+    "basis_files": {
+      "lib/util/feature_flags.dart": "a447c2e249db289155824962de4b927851a495b0"
+    }
   },
   {
     "app": "toxee",
@@ -2094,7 +2103,10 @@
     "disposition": "out-of-scope",
     "reason": "历史场景启用了 QR 局域网配对。本轮默认构建关闭该选项；登录页与账号管理入口均受同一发布开关控制。",
     "basis": "lib/util/feature_flags.dart:30–38",
-    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c"
+    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c",
+    "basis_files": {
+      "lib/util/feature_flags.dart": "a447c2e249db289155824962de4b927851a495b0"
+    }
   },
   {
     "app": "toxee",
@@ -2118,7 +2130,10 @@
     "disposition": "out-of-scope",
     "reason": "历史场景启用了 QR 局域网配对。本轮默认构建关闭该选项；登录页与账号管理入口均受同一发布开关控制。",
     "basis": "lib/util/feature_flags.dart:30–38",
-    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c"
+    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c",
+    "basis_files": {
+      "lib/util/feature_flags.dart": "a447c2e249db289155824962de4b927851a495b0"
+    }
   },
   {
     "app": "toxee",
@@ -2142,7 +2157,10 @@
     "disposition": "out-of-scope",
     "reason": "历史场景启用了 QR 局域网配对。本轮默认构建关闭该选项；登录页与账号管理入口均受同一发布开关控制。",
     "basis": "lib/util/feature_flags.dart:30–38",
-    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c"
+    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c",
+    "basis_files": {
+      "lib/util/feature_flags.dart": "a447c2e249db289155824962de4b927851a495b0"
+    }
   },
   {
     "app": "toxee",
@@ -2166,7 +2184,10 @@
     "disposition": "out-of-scope",
     "reason": "历史场景启用了 QR 局域网配对。本轮默认构建关闭该选项；登录页与账号管理入口均受同一发布开关控制。",
     "basis": "lib/util/feature_flags.dart:30–38",
-    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c"
+    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c",
+    "basis_files": {
+      "lib/util/feature_flags.dart": "a447c2e249db289155824962de4b927851a495b0"
+    }
   },
   {
     "app": "toxee",
@@ -2190,7 +2211,10 @@
     "disposition": "out-of-scope",
     "reason": "历史场景启用了 QR 局域网配对。本轮默认构建关闭该选项；登录页与账号管理入口均受同一发布开关控制。",
     "basis": "lib/util/feature_flags.dart:30–38",
-    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c"
+    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c",
+    "basis_files": {
+      "lib/util/feature_flags.dart": "a447c2e249db289155824962de4b927851a495b0"
+    }
   },
   {
     "app": "toxee",
@@ -2214,7 +2238,10 @@
     "disposition": "out-of-scope",
     "reason": "历史场景启用了 QR 局域网配对。本轮默认构建关闭该选项；登录页与账号管理入口均受同一发布开关控制。",
     "basis": "lib/util/feature_flags.dart:30–38",
-    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c"
+    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c",
+    "basis_files": {
+      "lib/util/feature_flags.dart": "a447c2e249db289155824962de4b927851a495b0"
+    }
   },
   {
     "app": "toxee",
@@ -2238,7 +2265,10 @@
     "disposition": "out-of-scope",
     "reason": "历史场景启用了 QR 局域网配对。本轮默认构建关闭该选项；登录页与账号管理入口均受同一发布开关控制。",
     "basis": "lib/util/feature_flags.dart:30–38",
-    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c"
+    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c",
+    "basis_files": {
+      "lib/util/feature_flags.dart": "a447c2e249db289155824962de4b927851a495b0"
+    }
   },
   {
     "app": "toxee",
@@ -2262,7 +2292,10 @@
     "disposition": "out-of-scope",
     "reason": "历史场景启用了 QR 局域网配对。本轮默认构建关闭该选项；登录页与账号管理入口均受同一发布开关控制。",
     "basis": "lib/util/feature_flags.dart:30–38",
-    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c"
+    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c",
+    "basis_files": {
+      "lib/util/feature_flags.dart": "a447c2e249db289155824962de4b927851a495b0"
+    }
   },
   {
     "app": "toxee",
@@ -2286,7 +2319,10 @@
     "disposition": "out-of-scope",
     "reason": "历史场景启用了 QR 局域网配对。本轮默认构建关闭该选项；登录页与账号管理入口均受同一发布开关控制。",
     "basis": "lib/util/feature_flags.dart:30–38",
-    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c"
+    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c",
+    "basis_files": {
+      "lib/util/feature_flags.dart": "a447c2e249db289155824962de4b927851a495b0"
+    }
   },
   {
     "app": "toxee",
@@ -2310,7 +2346,10 @@
     "disposition": "out-of-scope",
     "reason": "历史场景启用了 QR 局域网配对。本轮默认构建关闭该选项；登录页与账号管理入口均受同一发布开关控制。",
     "basis": "lib/util/feature_flags.dart:30–38",
-    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c"
+    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c",
+    "basis_files": {
+      "lib/util/feature_flags.dart": "a447c2e249db289155824962de4b927851a495b0"
+    }
   },
   {
     "app": "toxee",
@@ -2334,7 +2373,10 @@
     "disposition": "out-of-scope",
     "reason": "历史场景启用了 QR 局域网配对。本轮默认构建关闭该选项；登录页与账号管理入口均受同一发布开关控制。",
     "basis": "lib/util/feature_flags.dart:30–38",
-    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c"
+    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c",
+    "basis_files": {
+      "lib/util/feature_flags.dart": "a447c2e249db289155824962de4b927851a495b0"
+    }
   },
   {
     "app": "toxee",
@@ -2358,7 +2400,10 @@
     "disposition": "out-of-scope",
     "reason": "历史场景启用了 QR 局域网配对。本轮默认构建关闭该选项；登录页与账号管理入口均受同一发布开关控制。",
     "basis": "lib/util/feature_flags.dart:30–38",
-    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c"
+    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c",
+    "basis_files": {
+      "lib/util/feature_flags.dart": "a447c2e249db289155824962de4b927851a495b0"
+    }
   },
   {
     "app": "toxee",
@@ -2382,7 +2427,10 @@
     "disposition": "out-of-scope",
     "reason": "历史场景启用了 QR 局域网配对。本轮默认构建关闭该选项；登录页与账号管理入口均受同一发布开关控制。",
     "basis": "lib/util/feature_flags.dart:30–38",
-    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c"
+    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c",
+    "basis_files": {
+      "lib/util/feature_flags.dart": "a447c2e249db289155824962de4b927851a495b0"
+    }
   },
   {
     "app": "toxee",
@@ -2406,7 +2454,10 @@
     "disposition": "out-of-scope",
     "reason": "历史场景启用了 QR 局域网配对。本轮默认构建关闭该选项；登录页与账号管理入口均受同一发布开关控制。",
     "basis": "lib/util/feature_flags.dart:30–38",
-    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c"
+    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c",
+    "basis_files": {
+      "lib/util/feature_flags.dart": "a447c2e249db289155824962de4b927851a495b0"
+    }
   },
   {
     "app": "toxee",
@@ -2430,7 +2481,10 @@
     "disposition": "out-of-scope",
     "reason": "历史场景启用了 QR 局域网配对。本轮默认构建关闭该选项；登录页与账号管理入口均受同一发布开关控制。",
     "basis": "lib/util/feature_flags.dart:30–38",
-    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c"
+    "verified_commit": "97c2c5b36f57355a83a262b231008888901b152c",
+    "basis_files": {
+      "lib/util/feature_flags.dart": "a447c2e249db289155824962de4b927851a495b0"
+    }
   },
   {
     "app": "toxee",

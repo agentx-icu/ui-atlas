@@ -181,13 +181,13 @@ else:
         if process:
             process.wait(timeout=5)
 
-    def test_recovers_staged_original_after_cli_is_killed(self):
+    def test_recovers_staged_original_but_retries_a_driver_without_proven_success(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder).resolve()
             run, _, command = self.start_interrupted_run(root)
             result = subprocess.run(command, capture_output=True, text=True, timeout=30, check=False)
             self.assertEqual(result.returncode, 0, result.stderr)
-            self.assertEqual((root / "driver-attempts").read_text(), "1")
+            self.assertEqual((root / "driver-attempts").read_text(), "2")
             receipt = next(iter(read_json(run / "manifest.json")["frames"].values()))
             self.assertEqual(receipt["captured_at"], "2026-12-01T01:00:00+00:00")
             self.assertFalse((run / ".work").exists())
@@ -240,5 +240,5 @@ else:
             self.assertTrue((run / ".work/sample/macos/images/sample/macos/form/main.png").is_file())
             result = subprocess.run(command, capture_output=True, text=True, timeout=30, check=False)
             self.assertEqual(result.returncode, 0, result.stderr)
-            self.assertEqual((root / "driver-attempts").read_text(), "1")
+            self.assertEqual((root / "driver-attempts").read_text(), "2")
             self.assertFalse((run / ".work").exists())

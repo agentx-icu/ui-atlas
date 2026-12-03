@@ -183,7 +183,7 @@ class SourceSnapshotTest(unittest.TestCase):
         self.assertFalse((checkout / 'lib/.symlinks').exists())
         self.assertFalse((checkout / 'lib/Flutter/ephemeral').exists())
 
-    def test_replacement_link_respects_git_ignore_in_an_already_listed_target(self):
+    def test_replacement_link_rejects_an_ignored_link_in_a_tracked_target(self):
         original = self.repo / 'original'
         target = self.repo / 'native'
         for path in (original, target):
@@ -198,11 +198,8 @@ class SourceSnapshotTest(unittest.TestCase):
         original.symlink_to('native', target_is_directory=True)
         (target / 'local-cache').symlink_to(self.root, target_is_directory=True)
 
-        record, inputs = self.lock()
-        checkout = self.root / 'checkout'
-        source.isolated_checkout(self.repo, checkout, record, inputs)
-        self.assertEqual((checkout / 'original/source.txt').read_text(), 'native')
-        self.assertFalse((checkout / 'native/local-cache').is_symlink())
+        with self.assertRaisesRegex(ValueError, 'original.*native/local-cache'):
+            self.lock()
 
     def test_offline_checkout_uses_locally_cached_submodule_commit(self):
         from shutil import rmtree

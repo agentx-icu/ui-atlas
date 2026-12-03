@@ -107,10 +107,6 @@ def finalize(root, manifest, output, workspace):
     eligible = complete and publishable(manifest, checked)
     with locked(output / ".publish.lock"):
         latest = publish(root, output, manifest, eligible)
-        if (output / "latest-complete.json").exists():
-            from shutil import copyfile
-            from .model import DATA
-            copyfile(DATA / "gallery.css", output / "gallery.css")
     summary = dict(run_id=manifest["run_id"], entry=str(root / "index.html"),
                    capture_complete=complete, latest_complete=latest,
                    review_complete=review["complete"], frames=len(checked["frames"]),
@@ -163,7 +159,9 @@ def main(argv=None):
                 if args.plan_only:
                     frozen, manifest["errors"] = freeze(config, manifest["scope_apps"], manifest)
                     manifest["sources"] = {app: record for app, (record, _) in frozen.items()}
-                    reconcile_platform_gaps(root, manifest)
+                    reconcile_platform_gaps(root, manifest, {
+                        app: Path(config["apps"][app]["path"]) for app in frozen
+                    })
                     save(root, manifest)
                 else:
                     execute(root, manifest, config)
