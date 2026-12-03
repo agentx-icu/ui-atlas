@@ -1,0 +1,236 @@
+[
+  {
+    "scene": "toxee-chat-location-message",
+    "platform": "ios",
+    "title": "单聊位置消息",
+    "frame": "main",
+    "phase": "chat-locations",
+    "theme": "light",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "inbound-synthetic-location-card",
+      "synthetic-coordinates-visible",
+      "secondary-copy-visible"
+    ],
+    "entry": "聊天 → 合成好友陈亮 → 收到合成位置消息",
+    "label": "单聊位置消息",
+    "caption": "收到的合成位置消息。点击卡片正文可打开地图确认，复制坐标单独提供。",
+    "next_action": "open-default-map-disclosure",
+    "next_action_evidence": "provider-disclosure"
+  },
+  {
+    "scene": "toxee-chat-location-message",
+    "platform": "ios",
+    "title": "外部地图确认",
+    "frame": "provider-disclosure",
+    "phase": "chat-locations",
+    "theme": "light",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "primary-card-opens-provider-disclosure",
+      "apple-maps-provider-disclosed",
+      "cancel-visible"
+    ],
+    "entry": "聊天 → 合成好友陈亮 → 收到合成位置消息 → 点击位置正文 → 核对地图服务说明",
+    "label": "外部地图确认",
+    "caption": "确认框说明坐标可能交给 Apple 地图。此时尚未打开外部应用。",
+    "next_action": "cancel-external-map-disclosure",
+    "next_action_evidence": "cancelled"
+  },
+  {
+    "scene": "toxee-chat-location-message",
+    "platform": "ios",
+    "title": "取消打开外部地图",
+    "frame": "cancelled",
+    "phase": "chat-locations",
+    "theme": "light",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "disclosure-dismissed",
+      "same-location-card-still-visible"
+    ],
+    "entry": "聊天 → 合成好友陈亮 → 收到合成位置消息 → 点击位置正文 → 取消 → 返回同一条位置消息",
+    "label": "取消打开外部地图",
+    "caption": "取消后确认框消失，同一位置消息仍在当前聊天。"
+  },
+  {
+    "scene": "toxee-group-member-map",
+    "platform": "ios",
+    "title": "群成员地图",
+    "frame": "main",
+    "phase": "chat-locations",
+    "theme": "light",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "group-map-default",
+      "two-historical-members-plotted",
+      "member-list-control-visible",
+      "offline-basemap-loaded",
+      "marker-names-visible-without-hover"
+    ],
+    "entry": "聊天 → 隔离合成群周末徒步队 → 群聊标题栏 → 群成员地图",
+    "label": "群成员地图",
+    "caption": "默认地图显示两名成员的历史位置、常显姓名及离线底图。",
+    "next_action": "select-member-history-pin",
+    "next_action_evidence": "selected-history"
+  },
+  {
+    "scene": "toxee-group-member-map",
+    "platform": "ios",
+    "title": "群成员地图 · 历史位置",
+    "frame": "selected-history",
+    "phase": "chat-locations",
+    "theme": "light",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "selected-member-verified",
+      "historical-position-attribution-visible",
+      "open-map-action-visible-without-scroll"
+    ],
+    "entry": "聊天 → 隔离合成群周末徒步队 → 群聊标题栏 → 群成员地图 → 选中陈亮的位置标记",
+    "label": "群成员地图 · 历史位置",
+    "caption": "点选标记后首屏同时可见群地图、陈亮的历史位置和「在地图中打开」。",
+    "next_action": "switch-member-map-to-list",
+    "next_action_evidence": "list"
+  },
+  {
+    "scene": "toxee-group-member-map",
+    "platform": "ios",
+    "title": "群成员位置列表",
+    "frame": "list",
+    "phase": "chat-locations",
+    "theme": "light",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "map-replaced-by-list",
+      "same-two-members-visible",
+      "historical-positions-labeled"
+    ],
+    "entry": "聊天 → 隔离合成群周末徒步队 → 群聊标题栏 → 群成员地图 → 列表 → 核对两位成员的历史位置",
+    "label": "群成员位置列表",
+    "caption": "在同一群位置页切换到列表后，可逐项查看两位合成成员的位置消息。"
+  },
+  {
+    "scene": "toxee-chat-location-message",
+    "platform": "macos",
+    "title": "单聊位置消息",
+    "frame": "main",
+    "phase": "chat-locations",
+    "theme": "light",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "inbound-synthetic-location-card",
+      "synthetic-coordinates-visible",
+      "secondary-copy-visible"
+    ],
+    "entry": "聊天 → 合成好友陈亮 → 收到合成位置消息",
+    "label": "单聊位置消息",
+    "caption": "收到的合成位置消息。点击卡片正文可打开地图确认，复制坐标单独提供。",
+    "next_action": "open-default-map-disclosure",
+    "next_action_evidence": "provider-disclosure"
+  },
+  {
+    "scene": "toxee-chat-location-message",
+    "platform": "macos",
+    "title": "外部地图确认",
+    "frame": "provider-disclosure",
+    "phase": "chat-locations",
+    "theme": "light",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "primary-card-opens-provider-disclosure",
+      "apple-maps-provider-disclosed",
+      "cancel-visible"
+    ],
+    "entry": "聊天 → 合成好友陈亮 → 收到合成位置消息 → 点击位置正文 → 核对地图服务说明",
+    "label": "外部地图确认",
+    "caption": "确认框说明坐标可能交给 Apple 地图。此时尚未打开外部应用。",
+    "next_action": "cancel-external-map-disclosure",
+    "next_action_evidence": "cancelled"
+  },
+  {
+    "scene": "toxee-chat-location-message",
+    "platform": "macos",
+    "title": "取消打开外部地图",
+    "frame": "cancelled",
+    "phase": "chat-locations",
+    "theme": "light",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "disclosure-dismissed",
+      "same-location-card-still-visible"
+    ],
+    "entry": "聊天 → 合成好友陈亮 → 收到合成位置消息 → 点击位置正文 → 取消 → 返回同一条位置消息",
+    "label": "取消打开外部地图",
+    "caption": "取消后确认框消失，同一位置消息仍在当前聊天。"
+  },
+  {
+    "scene": "toxee-group-member-map",
+    "platform": "macos",
+    "title": "群成员地图",
+    "frame": "main",
+    "phase": "chat-locations",
+    "theme": "light",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "group-map-default",
+      "two-historical-members-plotted",
+      "member-list-control-visible",
+      "offline-basemap-loaded",
+      "marker-names-visible-without-hover"
+    ],
+    "entry": "聊天 → 隔离合成群周末徒步队 → 群聊标题栏 → 群成员地图",
+    "label": "群成员地图",
+    "caption": "默认地图显示两名成员的历史位置、常显姓名及离线底图。",
+    "next_action": "select-member-history-pin",
+    "next_action_evidence": "selected-history"
+  },
+  {
+    "scene": "toxee-group-member-map",
+    "platform": "macos",
+    "title": "群成员地图 · 历史位置",
+    "frame": "selected-history",
+    "phase": "chat-locations",
+    "theme": "light",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "selected-member-verified",
+      "historical-position-attribution-visible",
+      "open-map-action-visible-without-scroll"
+    ],
+    "entry": "聊天 → 隔离合成群周末徒步队 → 群聊标题栏 → 群成员地图 → 选中陈亮的位置标记",
+    "label": "群成员地图 · 历史位置",
+    "caption": "点选标记后首屏同时可见群地图、陈亮的历史位置和「在地图中打开」。",
+    "next_action": "switch-member-map-to-list",
+    "next_action_evidence": "list"
+  },
+  {
+    "scene": "toxee-group-member-map",
+    "platform": "macos",
+    "title": "群成员位置列表",
+    "frame": "list",
+    "phase": "chat-locations",
+    "theme": "light",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "map-replaced-by-list",
+      "same-two-members-visible",
+      "historical-positions-labeled"
+    ],
+    "entry": "聊天 → 隔离合成群周末徒步队 → 群聊标题栏 → 群成员地图 → 列表 → 核对两位成员的历史位置",
+    "label": "群成员位置列表",
+    "caption": "在同一群位置页切换到列表后，可逐项查看两位合成成员的位置消息。"
+  }
+]

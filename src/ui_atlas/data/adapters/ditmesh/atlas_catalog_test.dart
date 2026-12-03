@@ -31,6 +31,9 @@ import 'package:ditmesh/ui/account/backup_wizard_page.dart';
 import 'package:ditmesh/ui/account/restore_report_page.dart';
 import 'package:ditmesh/ui/appearance/appearance_page.dart';
 import 'package:ditmesh/ui/chat/conversation_screen.dart';
+import 'package:ditmesh/ui/chat/conversation_locations_sheet.dart';
+import 'package:ditmesh/ui/chat/location_message_bubble.dart';
+import 'package:ditmesh/ui/chat/member_location_map.dart';
 import 'package:ditmesh/ui/chat/message_input.dart';
 import 'package:ditmesh/ui/chat/message_playback_panel.dart';
 import 'package:ditmesh/ui/chat/morse_playback_controller.dart';
@@ -65,6 +68,7 @@ import '../test/nearby/nearby_service_test.dart' show FakeTransport;
 
 part 'atlas_catalog_account.dart';
 part 'atlas_catalog_extra.dart';
+part 'atlas_catalog_locations.dart';
 
 const zh = Locale('zh');
 final s = lookupS(zh);
@@ -124,6 +128,7 @@ void main() {
     'keys': ['key-custom', 'key-conflict'],
     'notifications': ['notifications', 'privacy', 'playback-settings'],
     'nearby': ['nearby-consent', 'nearby'],
+    'chat-locations': ['chat-location', 'group-member-map'],
   };
   void scenario(String group, Future<void> Function(_Journey) run) {
     final frames = routeGroups[group]!.map((id) => 'dit-$id');
@@ -167,6 +172,7 @@ void main() {
   scenario('keys', _keys);
   scenario('notifications', _moreSettings);
   scenario('nearby', _nearby);
+  scenario('chat-locations', _chatLocations);
 }
 
 class _Journey {
@@ -293,6 +299,7 @@ class _Journey {
     String? variant,
     String? label,
     String? result,
+    List<String> observed = const [],
   }) async {
     final name = variant == null ? id : '$id--$variant';
     if (!_requested.contains(name)) return;
@@ -307,7 +314,7 @@ class _Journey {
       'name': '${shots.platform}/zh/$name',
       'caption': result ?? entry,
       'label': ?label,
-      'observed': ['visible-state-$name'],
+      'observed': ['visible-state-$name', ...observed],
       'steps': [
         ...steps,
         entry,
@@ -322,6 +329,15 @@ class _Journey {
       'captured_at': DateTime.now().toUtc().toIso8601String(),
       'attempt': const String.fromEnvironment('DITMESH_ATLAS_ATTEMPT'),
     });
+  }
+
+  void checkedNextAction(String captureId, String action) {
+    if (!_requested.contains(captureId)) return;
+    final rows = shots.binding.reportData!['atlasDelivery'] as List<Object?>;
+    final row = rows.cast<Map<String, Object?>>().singleWhere(
+      (row) => row['name'] == '${shots.platform}/zh/$captureId',
+    );
+    row['next_action_checked'] = action;
   }
 
   Future<void> visible(Finder target) async {

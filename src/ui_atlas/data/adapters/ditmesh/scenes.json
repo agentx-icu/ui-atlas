@@ -2580,7 +2580,9 @@
     "capture_id": "dit-nearby-consent",
     "historical_frame": "main",
     "app": "ditmesh",
-    "key": "ditmesh/dit-nearby-consent/ios/zh-Hans/light/main"
+    "key": "ditmesh/dit-nearby-consent/ios/zh-Hans/light/main",
+    "next_action": "accept-nearby-visibility",
+    "next_action_evidence": "accepted"
   },
   {
     "layer": "flutter-content",
@@ -2599,7 +2601,9 @@
     "capture_id": "dit-nearby-consent",
     "historical_frame": "main",
     "app": "ditmesh",
-    "key": "ditmesh/dit-nearby-consent/macos/zh-Hans/light/main"
+    "key": "ditmesh/dit-nearby-consent/macos/zh-Hans/light/main",
+    "next_action": "accept-nearby-visibility",
+    "next_action_evidence": "accepted"
   },
   {
     "layer": "flutter-content",
@@ -2618,7 +2622,9 @@
     "capture_id": "dit-nearby",
     "historical_frame": "main",
     "app": "ditmesh",
-    "key": "ditmesh/dit-nearby/ios/zh-Hans/light/main"
+    "key": "ditmesh/dit-nearby/ios/zh-Hans/light/main",
+    "next_action": "hide-only-selected-nearby-session",
+    "next_action_evidence": "session-hidden"
   },
   {
     "layer": "flutter-content",
@@ -2656,7 +2662,9 @@
     "capture_id": "dit-nearby",
     "historical_frame": "main",
     "app": "ditmesh",
-    "key": "ditmesh/dit-nearby/macos/zh-Hans/light/main"
+    "key": "ditmesh/dit-nearby/macos/zh-Hans/light/main",
+    "next_action": "hide-only-selected-nearby-session",
+    "next_action_evidence": "session-hidden"
   },
   {
     "layer": "flutter-content",
@@ -2870,5 +2878,261 @@
     "historical_frame": "main",
     "app": "ditmesh",
     "key": "ditmesh/dit-delivery/macos/zh-Hans/light/peer-acknowledged"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "dit-nearby-consent",
+    "platform": "ios",
+    "title": "附近可见授权提示",
+    "frame": "accepted",
+    "entry": "附近可见告知 → 同意 → 返回定位服务设置，附近可见已开启",
+    "expected": [
+      "visible-state-dit-nearby-consent--accepted",
+      "nearby-visibility-switch-on"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-nearby-consent--accepted",
+    "app": "ditmesh",
+    "key": "ditmesh/dit-nearby-consent/ios/zh-Hans/light/accepted"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "dit-nearby-consent",
+    "platform": "macos",
+    "title": "附近可见授权提示",
+    "frame": "accepted",
+    "entry": "附近可见告知 → 同意 → 返回定位服务设置，附近可见已开启",
+    "expected": [
+      "visible-state-dit-nearby-consent--accepted",
+      "nearby-visibility-switch-on"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-nearby-consent--accepted",
+    "app": "ditmesh",
+    "key": "ditmesh/dit-nearby-consent/macos/zh-Hans/light/accepted"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "dit-chat-location",
+    "platform": "ios",
+    "title": "聊天位置消息与地图告知",
+    "frame": "main",
+    "entry": "启动 → 聊天 → 陈亮 → 查看收到的位置消息",
+    "expected": [
+      "visible-state-dit-chat-location",
+      "snapshot-coordinates-visible",
+      "copy-is-separate"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-chat-location",
+    "next_action": "tap-snapshot-opens-map-disclosure",
+    "next_action_evidence": "external-disclosure",
+    "app": "ditmesh",
+    "key": "ditmesh/dit-chat-location/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "dit-chat-location",
+    "platform": "ios",
+    "title": "聊天位置消息与地图告知",
+    "frame": "external-disclosure",
+    "entry": "收到的位置消息 → 点坐标正文 → 打开外部地图前的告知",
+    "expected": [
+      "visible-state-dit-chat-location--external-disclosure",
+      "external-coordinate-warning",
+      "apple-and-web-provider-named"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-chat-location--external-disclosure",
+    "app": "ditmesh",
+    "key": "ditmesh/dit-chat-location/ios/zh-Hans/light/external-disclosure"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "dit-chat-location",
+    "platform": "macos",
+    "title": "聊天位置消息与地图告知",
+    "frame": "main",
+    "entry": "启动 → 聊天 → 陈亮 → 查看收到的位置消息",
+    "expected": [
+      "visible-state-dit-chat-location",
+      "snapshot-coordinates-visible",
+      "copy-is-separate"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-chat-location",
+    "next_action": "tap-snapshot-opens-map-disclosure",
+    "next_action_evidence": "external-disclosure",
+    "app": "ditmesh",
+    "key": "ditmesh/dit-chat-location/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "dit-chat-location",
+    "platform": "macos",
+    "title": "聊天位置消息与地图告知",
+    "frame": "external-disclosure",
+    "entry": "收到的位置消息 → 点坐标正文 → 打开外部地图前的告知",
+    "expected": [
+      "visible-state-dit-chat-location--external-disclosure",
+      "external-coordinate-warning",
+      "apple-and-web-provider-named"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-chat-location--external-disclosure",
+    "app": "ditmesh",
+    "key": "ditmesh/dit-chat-location/macos/zh-Hans/light/external-disclosure"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "dit-group-member-map",
+    "platform": "ios",
+    "title": "群成员位置地图与列表",
+    "frame": "main",
+    "entry": "群组 → 周末通联网 → 更多 → 在地图上查看群成员位置",
+    "expected": [
+      "visible-state-dit-group-member-map",
+      "group-opens-on-map",
+      "offline-basemap-loaded",
+      "current-member-pins-only",
+      "marker-names-visible-without-hover"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-group-member-map",
+    "next_action": "select-current-member-pin",
+    "next_action_evidence": "selected-pin",
+    "app": "ditmesh",
+    "key": "ditmesh/dit-group-member-map/ios/zh-Hans/light/main",
+    "caption": "群成员位置默认显示离线地图。两个有历史位置的当前成员各有常显姓名和可选标记。"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "dit-group-member-map",
+    "platform": "ios",
+    "title": "群成员位置地图与列表",
+    "frame": "selected-pin",
+    "entry": "群成员地图 → 点陈亮的位置标记 → 该成员的位置详情",
+    "expected": [
+      "visible-state-dit-group-member-map--selected-pin",
+      "member-pin-selected",
+      "selected-snapshot-coordinates-visible"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-group-member-map--selected-pin",
+    "next_action": "switch-to-member-location-list",
+    "next_action_evidence": "member-list",
+    "app": "ditmesh",
+    "key": "ditmesh/dit-group-member-map/ios/zh-Hans/light/selected-pin"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "dit-group-member-map",
+    "platform": "ios",
+    "title": "群成员位置地图与列表",
+    "frame": "member-list",
+    "entry": "群成员位置 → 列表 → 查看群成员分享的位置",
+    "expected": [
+      "visible-state-dit-group-member-map--member-list",
+      "member-list-selected",
+      "current-member-snapshots-visible"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-group-member-map--member-list",
+    "app": "ditmesh",
+    "key": "ditmesh/dit-group-member-map/ios/zh-Hans/light/member-list"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "dit-group-member-map",
+    "platform": "macos",
+    "title": "群成员位置地图与列表",
+    "frame": "main",
+    "entry": "群组 → 周末通联网 → 更多 → 在地图上查看群成员位置",
+    "expected": [
+      "visible-state-dit-group-member-map",
+      "group-opens-on-map",
+      "offline-basemap-loaded",
+      "current-member-pins-only",
+      "marker-names-visible-without-hover"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-group-member-map",
+    "next_action": "select-current-member-pin",
+    "next_action_evidence": "selected-pin",
+    "app": "ditmesh",
+    "key": "ditmesh/dit-group-member-map/macos/zh-Hans/light/main",
+    "caption": "群成员位置默认显示离线地图。两个有历史位置的当前成员各有常显姓名和可选标记。"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "dit-group-member-map",
+    "platform": "macos",
+    "title": "群成员位置地图与列表",
+    "frame": "selected-pin",
+    "entry": "群成员地图 → 点陈亮的位置标记 → 该成员的位置详情",
+    "expected": [
+      "visible-state-dit-group-member-map--selected-pin",
+      "member-pin-selected",
+      "selected-snapshot-coordinates-visible"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-group-member-map--selected-pin",
+    "next_action": "switch-to-member-location-list",
+    "next_action_evidence": "member-list",
+    "app": "ditmesh",
+    "key": "ditmesh/dit-group-member-map/macos/zh-Hans/light/selected-pin"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "dit-group-member-map",
+    "platform": "macos",
+    "title": "群成员位置地图与列表",
+    "frame": "member-list",
+    "entry": "群成员位置 → 列表 → 查看群成员分享的位置",
+    "expected": [
+      "visible-state-dit-group-member-map--member-list",
+      "member-list-selected",
+      "current-member-snapshots-visible"
+    ],
+    "capture_target": "catalog",
+    "capture_id": "dit-group-member-map--member-list",
+    "app": "ditmesh",
+    "key": "ditmesh/dit-group-member-map/macos/zh-Hans/light/member-list"
   }
 ]
