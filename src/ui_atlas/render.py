@@ -6,9 +6,9 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 from .catalog import HISTORICAL, archive
-from .evidence import review_targets, validate, validate_review
+from .evidence import review_targets, validate, validate_review, validate_saved_review
 from .ocr import screen_text
-from .model import APPS, DATA, PLATFORMS, SLUG, capture_path, detail_id, detail_path, publishable, read_json, write_json, write_text
+from .model import APPS, DATA, PLATFORMS, SLUG, anchor, capture_path, detail_id, detail_path, digest, publishable, read_json, write_json, write_text
 
 LABEL = {"flutter-content": "Flutter 内容层", "native-window": "macOS 原生窗口",
          "system-screen": "系统屏幕", "unknown": "层级未核实"}
@@ -41,10 +41,6 @@ def page(title, main, prefix="", scripts=False):
 
 def nav(*links):
     return '<nav aria-label="图册导航">' + "".join(link(url, label) for url, label in links) + "</nav>"
-
-
-def anchor(job):
-    return f'frame-{job["theme"]}-{job["frame"]}'
 
 
 def frame_link(job, prefix="", raw=False, row=None):
@@ -160,9 +156,25 @@ def grouping(entries, key):
     return result
 
 
-def navigable_run(root, manifest):
+def rendered_manifest_sha256(manifest):
+    # Cleanup can save the manifest without changing anything rendered in the atlas.
+    return digest({key: value for key, value in manifest.items() if key != "updated"})
+
+
+def navigable_run(root, manifest, checked):
     from .navigation import Links, check_links
 
+    navigation = read_json(capture_path(root, "navigation.json"))
+    if navigation.get("errors") != []:
+        return False
+    if "manifest_sha256" in navigation:
+        if navigation["manifest_sha256"] != rendered_manifest_sha256(manifest):
+            return False
+    else:
+        summary = read_json(capture_path(root, "summary.json"))
+        if (summary.get("run_id") != manifest["run_id"] or summary.get("capture_complete") is not True
+                or summary.get("navigation_errors") != 0 or summary.get("frames") != len(checked["frames"])):
+            return False
     pages = {"review/report.html", "compare/index.html"}
     pages.update(detail_path(job) for job in manifest["jobs"])
     if any(not (root / page).is_file() or (root / page).is_symlink() for page in pages | {"index.html"}):
@@ -195,13 +207,16 @@ def prior_runs(root):
 
 def complete_run(root, manifest):
     try:
-        return navigable_run(root, manifest) and publishable(manifest, validate(root, manifest))
+        checked = validate(root, manifest)
+        return publishable(manifest, checked) and navigable_run(root, manifest, checked)
     except (AttributeError, KeyError, OSError, TypeError, ValueError):
         return False
 
 
 def choose_baseline(root, manifest, output, workspace):
     requested = manifest.get("baseline")
+    if requested and (not isinstance(requested, str) or not SLUG.fullmatch(requested.lower()) or requested == root.name):
+        return f"指定基线不可用：{requested}", None, {}, False
     candidates = [(root.parent / requested, prior_run(root.parent / requested))] if requested else prior_runs(root)
     for path, old in candidates:
         if old is None:
@@ -212,7 +227,7 @@ def choose_baseline(root, manifest, output, workspace):
             continue
         try:
             checked = validate(path, old)
-            usable = requested or (publishable(old, checked) and navigable_run(path, old))
+            usable = requested or (publishable(old, checked) and navigable_run(path, old, checked))
         except (AttributeError, KeyError, OSError, TypeError, ValueError):
             continue
         if usable:
@@ -307,7 +322,9 @@ def render(root, manifest, output, workspace, *, navigation_blocked=False):
     empty_review = {"run_id": manifest["run_id"]}
     try:
         review_input = read_json(candidates) if candidates.is_file() else empty_review
-        review = validate_review(manifest, checked, review_input)
+        review, stale = validate_saved_review(manifest, checked, review_input)
+        if stale:
+            checked["warnings"].append(dict(code="review-stale", message=stale))
     except (OSError, ValueError) as exc:
         review = validate_review(manifest, checked, empty_review)
         checked["warnings"].append(dict(code="review-stale", message=str(exc)))
@@ -356,7 +373,8 @@ def render(root, manifest, output, workspace, *, navigation_blocked=False):
         issues.append(h(" · ".join(problem.get(key, "") for key in ("app", "platform", "stage", "message")).strip(" ·")))
     for problem in checked["warnings"]:
         issue = h(problem["message"])
-        for key in problem.get("keys", []):
+        keys = problem.get("keys", [problem["key"]] if "key" in problem else [])
+        for key in keys:
             issue += " · " + frame_link(jobs[key])
         issues.append(issue)
     missing = f'<details><summary>采集与校验记录（{len(issues)}）</summary>{listing(issues)}</details>' if issues else ""
@@ -407,8 +425,9 @@ def publish(root, output, manifest, eligible):
             selected = prior_root, prior
             break
     if selected is None:
-        if summary.is_file():
-            summary.unlink(missing_ok=True)
+        if summary.is_file() or (output / "index.html").is_file():
+            if summary.is_file():
+                summary.unlink()
             write_text(output / "index.html", page("实拍图册", "<h1>实拍图册</h1><p>当前没有通过验证的完整运行。</p>"))
         return False
     run, result = selected

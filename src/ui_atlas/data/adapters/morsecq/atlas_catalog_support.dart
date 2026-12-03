@@ -23,6 +23,7 @@ import 'package:provider/provider.dart';
 import '../support/app_walk.dart';
 import '../support/seed_data.dart';
 import '../support/shot_harness.dart';
+import '../ui_atlas_capture_identity.dart';
 
 typedef RouteWalk = Future<void> Function(WidgetTester, S, CatalogShots);
 
@@ -82,13 +83,7 @@ class AtlasCatalog {
       await preferences.setString(LocaleController.storageKey, 'zh');
       await preferences.setString(
         AppSettings.storageKey,
-        jsonEncode({
-          'style': 'white',
-          'mode': const String.fromEnvironment(
-            'MORSECQ_SHOT_THEME',
-            defaultValue: 'light',
-          ),
-        }),
+        jsonEncode({'style': 'white', 'mode': atlasTheme}),
       );
       if (Platform.isMacOS) {
         final size = desktopWindowSize();

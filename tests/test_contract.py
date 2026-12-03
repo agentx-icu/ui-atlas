@@ -6,7 +6,7 @@ import zlib
 from pathlib import Path
 
 from ui_atlas.catalog import archive
-from ui_atlas.evidence import inspect_png, review_trace_candidate, validate, validate_review
+from ui_atlas.evidence import inspect_png, review_trace_candidate, validate, validate_review, validate_saved_review
 from ui_atlas.model import detail_id, detail_path, frame_key, image_path, publishable
 
 
@@ -79,6 +79,32 @@ class ContractTest(unittest.TestCase):
                   "next_action": "verified", "trace": trace}
         receipt = {"run_id": "one", "review_schema": 2, "frames": [before]}
         self.assertEqual(validate_review(self.manifest, checked, receipt)["frames"][0]["trace"], trace)
+        legacy = {"run_id": "one", "frames": [before | {"trace": steps}, {
+            "key": result["key"], "status": "seen", "sha256": "b" * 64, "notes": "补拍前看过",
+        }]}
+        recovered, stale = validate_saved_review(self.manifest, checked, legacy)
+        self.assertIsNotNone(stale)
+        self.assertEqual(recovered["frames"][0]["next_action"], "unverified")
+        self.assertEqual(recovered["frames"][0]["legacy_trace"], steps)
+        self.assertIn(result["key"], recovered["missing_frames"])
+        row["capture_attempt"] = 1
+        frames[result["key"]]["capture_attempt"] = 2
+        self.assertIsNone(review_trace_candidate(self.job, row, frames))
+        with self.assertRaises(ValueError):
+            validate_review(self.manifest, checked, receipt)
+        frames[result["key"]]["capture_attempt"] = 1
+        self.assertEqual(review_trace_candidate(self.job, row, frames), trace)
+        self.manifest["attempts"] = [{"app": "toxee", "platform": "ios"} for _ in range(2)]
+        legacy_check = validate(self.root, self.manifest)
+        legacy_frames = legacy_check["frames"]
+        self.assertIsNone(review_trace_candidate(self.job, legacy_frames[self.job["key"]], legacy_frames))
+        self.assertIn("action-attempt-mismatch", {error["code"] for error in legacy_check["warnings"]})
+        self.row["capture_attempt"] = 1
+        self.manifest["frames"][result["key"]]["capture_attempt"] = 2
+        mixed = validate(self.root, self.manifest)
+        self.assertIn("action-attempt-mismatch", {error["code"] for error in mixed["errors"]})
+        self.assertEqual(set(mixed["frames"]), {self.job["key"], result["key"]})
+        self.assertFalse(publishable(self.manifest, mixed))
         before["trace"] = trace | {"frame": self.job["key"], "sha256": row["sha256"], "steps": row["steps"]}
         with self.assertRaises(ValueError):
             validate_review(self.manifest, checked, receipt)

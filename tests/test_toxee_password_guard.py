@@ -77,5 +77,26 @@ for reject in (True, False):
         self.assertEqual(result.returncode, 0, result.stderr)
 
 
+    def test_capture_accepts_legacy_submit_and_new_disabled_button(self):
+        result = subprocess.run([sys.executable, '-c', """
+from unittest.mock import Mock
+from local_controls import group_password_limit
+
+for current in (False, True):
+    ui = Mock()
+    ui.visible.side_effect = lambda **selector: current and selector.get('key') == 'add_group_join_button'
+    ui.contains_text.side_effect = lambda text: text == '群密码最多 32 字节'
+    ui.skill.return_value = {'data': {'elements': [
+        {'key': 'add_group_join_button', 'visible': True, 'enabled': False},
+    ]}}
+    driver, record = Mock(), Mock()
+    driver.wait_for.side_effect = lambda predicate, *_: predicate()
+    group_password_limit(driver, ui, record)
+    assert any(item.kwargs == {'text': '加入群聊'} for item in ui.tap.call_args_list) is not current
+    assert ('join-disabled-for-invalid-password' in record.call_args.args[2]) is current
+"""], cwd=ADAPTER, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+
 if __name__ == '__main__':
     unittest.main()

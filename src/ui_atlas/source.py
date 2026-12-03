@@ -7,9 +7,12 @@ import subprocess
 from pathlib import Path
 
 from .model import digest, now, sha_file
+from .pubspec import dependency_paths
 
 GIT_ENV = {**os.environ, "GIT_TERMINAL_PROMPT": "0",
            "GIT_SSH_COMMAND": os.environ.get("GIT_SSH_COMMAND", "ssh -o BatchMode=yes -o ConnectTimeout=10")}
+OFFLINE_GIT = ("-c", "protocol.allow=never", "-c", "protocol.file.allow=always")
+APPLE_PLATFORM_DIRS = {"ios", "macos"}
 
 
 def git(repo, *args, timeout=180, binary=False):
@@ -23,7 +26,21 @@ def git(repo, *args, timeout=180, binary=False):
 
 def git_files(repo):
     paths = git(repo, "ls-files", "-z", "--cached", "--others", "--exclude-standard", binary=True)
-    return sorted({os.fsdecode(path) for path in paths.split(b"\0") if path})
+    return sorted({os.fsdecode(path).rstrip("/") for path in paths.split(b"\0") if path})
+
+
+def tracked_paths(repo, *command):
+    paths = git(repo, *command, binary=True)
+    return {os.fsdecode(path) for path in paths.split(b"\0") if path}
+
+
+def gitlinks(entries):
+    pins = {}
+    for entry in entries.split(b"\0"):
+        metadata, _, path = entry.partition(b"\t")
+        if metadata.startswith(b"160000 ") and metadata.endswith(b" 0"):
+            pins[os.fsdecode(path)] = metadata.split()[1].decode()
+    return pins
 
 
 def contained_path(root, path):
@@ -36,9 +53,11 @@ def contained_path(root, path):
     return target
 
 
-PATH_DECLARATION = re.compile(
-    r"""(?m)^(?P<indent>[ \t]+path:[ \t]*)(?P<value>'(?:[^'\r\n]|'')*'|"(?:[^"\\\r\n]|\\.)*"|[^#\r\n]+?)(?P<tail>[ \t]*(?:#.*)?)$"""
-)
+def worktree_link_target(repo, path, output):
+    target = contained_path(repo, path)
+    if output is not None and target.is_relative_to(output):
+        raise ValueError(f"工作树链接指向图册输出目录：{path.relative_to(repo)}")
+    return target
 
 
 def pubspec_files(repo, names):
@@ -49,41 +68,101 @@ def pubspec_files(repo, names):
 
 
 def path_dependency(pubspec, value):
-    value = value.strip()
-    if value.startswith("'"):
-        value = value[1:-1].replace("''", "'")
-    elif value.startswith('"'):
-        value = json.loads(value)
     return (pubspec.parent / value).resolve()
 
 
 def local_dependencies(repo, names):
     for pubspec in pubspec_files(repo, names):
-        for declaration in PATH_DECLARATION.finditer(pubspec.read_text()):
-            dependency = path_dependency(pubspec, declaration["value"])
+        for declaration in dependency_paths(pubspec, pubspec.read_text(encoding="utf-8")):
+            dependency = path_dependency(pubspec, declaration.value)
             if not dependency.is_relative_to(repo) and (dependency / "pubspec.yaml").is_file():
                 yield dependency
 
 
-def directory_files(dependency):
-    ignored = {".git", ".dart_tool", "build", "Pods"}
-    return sorted(str(path.relative_to(dependency)) for path in dependency.rglob("*")
-                  if ignored.isdisjoint(path.relative_to(dependency).parts)
-                  and (path.is_symlink() or path.is_file()))
+def directory_files(dependency, *, apple_root=False):
+    inputs = []
+    apple_dirs = set()
+    for directory, dirs, files in os.walk(dependency):
+        root = Path(directory)
+        ignored = {".git"}
+        if root == dependency or "pubspec.yaml" in files:
+            ignored.update({".dart_tool", "build"})
+        if "Podfile" in files or root.name in APPLE_PLATFORM_DIRS or (apple_root and root == dependency):
+            apple_dirs.add(root)
+            ignored.update({"Pods", ".symlinks"})
+        elif root == dependency:
+            ignored.add("Pods")
+        if root.name == "Flutter" and root.parent in apple_dirs:
+            ignored.add("ephemeral")
+        dirs[:] = [name for name in dirs if name not in ignored]
+        for name in files + dirs:
+            path = root / name
+            if name != ".git" and (path.is_symlink() or path.is_file()):
+                inputs.append(str(path.relative_to(dependency)))
+    return sorted(inputs)
 
 
-def working_inputs(repo, visited=None, *, versioned=True):
+def working_inputs(repo, visited=None, *, versioned=True, output=None):
     repo = repo.resolve()
     visited = set() if visited is None else visited
     if repo in visited:
         return {}
     visited.add(repo)
     files = {}
-    names = git_files(repo) if versioned else directory_files(repo)
+    pins = {}
+    if versioned:
+        committed = tracked_paths(repo, "ls-tree", "-r", "-z", "--name-only", "HEAD")
+        declared = set(git_files(repo))
+        names = declared | committed
+        index = git(repo, "ls-files", "--stage", "-z", binary=True)
+        pins = gitlinks(index)
+        if output is not None:
+            staged = tracked_paths(repo, "ls-files", "-z", "--cached")
+            if any((repo / name).is_relative_to(output) or output.is_relative_to(repo / name)
+                   for name in committed | staged):
+                raise ValueError(f"输出目录与 Git 跟踪的输入重叠：{output}")
+    else:
+        names = set(directory_files(repo))
+        declared = names.copy()
     # Git-ignored pub overrides can still alter Flutter resolution.
-    names = sorted(set(names) | {str((repo / name).with_name("pubspec_overrides.yaml").relative_to(repo))
-                                for name in names if Path(name).name == "pubspec.yaml"
-                                and (repo / name).with_name("pubspec_overrides.yaml").is_file()})
+    names.update(str((repo / name).with_name("pubspec_overrides.yaml").relative_to(repo))
+                 for name in list(names) if Path(name).name == "pubspec.yaml"
+                 and (repo / name).with_name("pubspec_overrides.yaml").is_file())
+    visible = set()
+    replacement_dirs = set()
+    for name in names:
+        if output is not None and (repo / name).is_relative_to(output):
+            continue
+        for path in reversed(Path(name).parents):
+            parent = path.as_posix()
+            if parent in pins:
+                break
+            if (repo / path).is_symlink():
+                # The link replaces the old directory, even when Git ignores it.
+                visible.add(parent)
+                target = worktree_link_target(repo, repo / path, output)
+                if target.is_dir() and target != repo and target not in replacement_dirs:
+                    replacement_dirs.add(target)
+                    visible.add(target.relative_to(repo).as_posix())
+                    # Keep Git's exclusions for a target already listed in the worktree.
+                    if not (target / ".git").exists() and not any((repo / entry).is_relative_to(target) for entry in declared):
+                        visible.update((target / child).relative_to(repo).as_posix()
+                                       for child in directory_files(target, apple_root=path.name in APPLE_PLATFORM_DIRS)
+                                       if output is None or not (target / child).is_relative_to(output))
+                # Previously tracked descendants can live in a generated directory.
+                referent = contained_path(repo, repo / name)
+                if referent.is_file() and (output is None or not referent.is_relative_to(output)):
+                    visible.add(referent.relative_to(repo).as_posix())
+                break
+        else:
+            visible.add(name)
+    for name in tuple(visible):
+        path = repo / name
+        if path.is_symlink():
+            target = worktree_link_target(repo, path, output)
+            if target.is_file():
+                visible.add(target.relative_to(repo).as_posix())
+    names = sorted(visible)
     for name in names:
         path = repo / name
         contained_path(repo, path)
@@ -93,6 +172,10 @@ def working_inputs(repo, visited=None, *, versioned=True):
             files[name] = [path.stat().st_mode & 0o777, sha_file(path)]
         elif path.is_dir() and (path / ".git").exists():
             files[name] = ["gitlink", git(path, "rev-parse", "HEAD"), working_inputs(path, visited)]
+        elif name in pins and path.is_dir():
+            files[name] = ["gitlink", pins[name], None]
+        elif path.is_dir():
+            files[name] = ["directory"]
         else:
             files[name] = ["missing"]
     dependencies = {}
@@ -101,7 +184,7 @@ def working_inputs(repo, visited=None, *, versioned=True):
         dependencies[str(dependency)] = working_inputs(dependency, visited, versioned=revision == str(dependency))
     inputs = {"files": files, "dependencies": dependencies}
     if versioned:
-        inputs["index"] = git(repo, "ls-files", "--stage", "-z", binary=True).hex()
+        inputs["index"] = index.hex()
     return inputs
 
 
@@ -111,14 +194,19 @@ def adapter_hash(adapter):
                    if path.is_file() and "__pycache__" not in path.parts and not path.name.startswith(".")})
 
 
-def lock_source(repo, mode, adapter, input_paths=()):
+def lock_source(repo, mode, adapter, input_paths=(), *, output=None):
     if not repo.is_dir():
         raise ValueError(f"仓库不存在 {repo}")
     resolved = now()
+    ignored_output = None
     if mode == "worktree":
         commit = git(repo, "rev-parse", "HEAD")
         branch = git(repo, "rev-parse", "--abbrev-ref", "HEAD")
-        inputs = working_inputs(repo)
+        if output is not None and (candidate := Path(output).resolve()).is_relative_to(repo.resolve()):
+            if candidate == repo.resolve() or candidate.is_relative_to(repo.resolve() / ".git"):
+                raise ValueError(f"工作树模式须使用独立输出目录：{candidate}")
+            ignored_output = candidate
+        inputs = working_inputs(repo, output=ignored_output)
     elif mode == "offline":
         branch = git(repo, "symbolic-ref", "refs/remotes/origin/HEAD")
         commit = git(repo, "rev-parse", branch)
@@ -147,6 +235,8 @@ def lock_source(repo, mode, adapter, input_paths=()):
         verify_input_files(record)
     if inputs is not None:
         record["working_input_sha256"] = digest(inputs)
+    if ignored_output is not None:
+        record["working_output"] = str(ignored_output)
     record["fingerprint"] = digest({key: value for key, value in record.items() if key != "resolved_at"})
     return record, inputs
 
@@ -186,30 +276,55 @@ def snapshot_input_files(record, directory):
 
 def copy_worktree(repo, destination, inputs):
     repo = repo.resolve()
+    in_git = (destination / ".git").exists()
+    base_pins = gitlinks(git(destination, "ls-files", "--stage", "-z", binary=True)) if in_git else {}
+    staged_pins = gitlinks(bytes.fromhex(inputs.get("index", "")))
     for name, identity in inputs["files"].items():
         source, target = repo / name, destination / name
         resolved = contained_path(repo, source)
         contained_path(destination, target.parent)
+        if name in base_pins and (name not in staged_pins or identity[0] != "gitlink"):
+            git(destination, "update-index", "--force-remove", "--", name)
         if identity[0] == "missing":
             if target.is_file() or target.is_symlink():
                 target.unlink()
+            elif name in base_pins and target.is_dir():
+                shutil.rmtree(target)
             continue
         target.parent.mkdir(parents=True, exist_ok=True)
-        if identity[0] == "gitlink":
+        if identity[0] == "directory":
+            if target.is_symlink() or target.is_file():
+                target.unlink()
             target.mkdir(exist_ok=True)
-            copy_worktree(source, target, identity[2])
+        elif identity[0] == "gitlink":
+            _, commit, child = identity
+            if child is not None or name not in base_pins:
+                if target.is_symlink() or target.is_file():
+                    target.unlink()
+                elif target.is_dir():
+                    shutil.rmtree(target)
+            if child is not None:
+                clone_cached_submodule(source, target, commit)
+                copy_worktree(source, target, child)
+            if in_git and name in staged_pins and base_pins.get(name) != commit:
+                # Product bootstraps use the private index for recursive submodule updates.
+                git(destination, "update-index", "--add", "--replace", "--cacheinfo", f"160000,{commit},{name}")
         elif identity[0] == "symlink":
             if not source.is_symlink() or os.readlink(source) != identity[1]:
                 raise ValueError(f"冻结时符号链接发生变化：{name}")
             if target.is_symlink() or target.is_file():
                 target.unlink()
+            elif target.is_dir():
+                shutil.rmtree(target)
             link = Path(identity[1])
-            if link.is_absolute() or not Path(os.path.normpath(source.parent / link)).is_relative_to(repo):
+            if link.is_absolute() or Path(os.path.normpath(source.parent / link)) != resolved:
                 link = Path(os.path.relpath(destination / resolved.relative_to(repo), target.parent))
             target.symlink_to(link)
         else:
             if target.is_symlink():
                 target.unlink()
+            elif target.is_dir():
+                shutil.rmtree(target)
             shutil.copy2(source, target)
             if (target.stat().st_mode & 0o777) != identity[0] or sha_file(target) != identity[1]:
                 raise ValueError(f"冻结时工作树文件变化：{name}")
@@ -232,27 +347,28 @@ def freeze_dependencies(repo, destination, inputs):
             copy_worktree(dependency, frozen, info)
             copy_dependencies(dependency, frozen, info)
         for name, identity in spec["files"].items():
-            if identity[0] == "gitlink":
+            if identity[0] == "gitlink" and identity[2] is not None:
                 copy_dependencies(source / name, target / name, identity[2])
         for pubspec in pubspec_files(source, spec["files"]):
             rendered = target / pubspec.relative_to(source)
-
-            def rewrite(match):
-                dependency = path_dependency(pubspec, match["value"])
+            text = rendered.read_text(encoding="utf-8")
+            updated = text
+            for declaration in reversed(dependency_paths(pubspec, text)):
+                dependency = path_dependency(pubspec, declaration.value)
                 frozen = locations.get(dependency)
                 if frozen is None and dependency.is_relative_to(source) and (dependency / "pubspec.yaml").is_file():
                     frozen = target / dependency.relative_to(source)
-                if frozen is not None and path_dependency(rendered, match["value"]) != frozen.resolve():
+                if frozen is not None and path_dependency(rendered, declaration.value) != frozen.resolve():
                     value = os.path.relpath(frozen, rendered.parent)
                     if not re.fullmatch(r"[A-Za-z0-9_./-]+", value):
-                        value = "'" + value.replace("'", "''") + "'"
-                    return f'{match["indent"]}{value}{match["tail"]}'
-                return match[0]
-
-            text = rendered.read_text()
-            updated = PATH_DECLARATION.sub(rewrite, text)
+                        value = json.dumps(value, ensure_ascii=False)
+                    start, end = declaration.start, declaration.end
+                    line_breaks = re.search(r"(?:\n[ \t]*)+$", text[start:end])
+                    if line_breaks:
+                        value += line_breaks[0]
+                    updated = updated[:start] + value + updated[end:]
             if updated != text:
-                rendered.write_text(updated)
+                rendered.write_text(updated, encoding="utf-8")
 
     copy_dependencies(repo, destination, inputs)
 
@@ -265,27 +381,63 @@ def verify_checkout_links(checkout):
             verify_checkout_links(path)
 
 
+def upstream_origin(repo):
+    try:
+        origin = git(repo, "remote", "get-url", "origin")
+    except ValueError:
+        return None
+    if origin and not origin.startswith(("/", "~")) and ":" not in origin.partition("/")[0]:
+        return str((repo / origin).resolve())
+    return origin
+
+
+def clone_cached_submodule(source, target, commit):
+    if not (source / ".git").exists():
+        raise ValueError(f"缺少已初始化的子模块：{source}")
+    git(source, *OFFLINE_GIT, "clone", "--shared", "--no-checkout", "--", str(source), str(target))
+    if origin := upstream_origin(source):
+        git(target, "remote", "set-url", "origin", origin)
+    try:
+        git(target, *OFFLINE_GIT, "checkout", "--detach", commit)
+    except ValueError as exc:
+        raise ValueError(f"本地缓存缺少已锁定的子模块提交：{source} · {commit}") from exc
+
+
+def checkout_cached_submodules(repo, checkout):
+    entries = git(checkout, "ls-files", "--stage", "-z", binary=True)
+    for name, commit in gitlinks(entries).items():
+        source, target = repo / name, checkout / name
+        contained_path(repo, source)
+        contained_path(checkout, target)
+        git(checkout, *OFFLINE_GIT, "submodule", "init", "--", name)
+        clone_cached_submodule(source, target, commit)
+        verify_checkout_links(target)
+        checkout_cached_submodules(source, target)
+
+
 def isolated_checkout(repo, destination, record, inputs):
     # Keep updates to refs and the index inside the isolated checkout.
     verify_input_files(record)
-    git(repo, "clone", "--shared", "--no-checkout", "--", str(repo), str(destination))
-    if record["mode"] == "remote":
-        git(destination, "remote", "set-url", "origin", git(repo, "remote", "get-url", "origin"))
+    offline = OFFLINE_GIT if record["mode"] == "offline" else ()
+    git(repo, *offline, "clone", "--shared", "--no-checkout", "--", str(repo), str(destination))
+    origin = upstream_origin(repo)
+    if origin:
+        git(destination, "remote", "set-url", "origin", origin)
     try:
-        git(destination, "cat-file", "-e", f'{record["commit"]}^{{commit}}')
+        git(destination, *offline, "cat-file", "-e", f'{record["commit"]}^{{commit}}')
     except ValueError:
         if record["mode"] != "remote":
             raise
         git(destination, "fetch", "--no-tags", "origin", record["commit"])
-    git(destination, "checkout", "--detach", record["commit"])
+    git(destination, *offline, "checkout", "--detach", record["commit"])
+    if inputs is not None:
+        copy_worktree(repo, destination, inputs)
     verify_checkout_links(destination)
-    if (destination / ".gitmodules").is_file():
+    if offline:
+        checkout_cached_submodules(repo, destination)
+    elif (destination / ".gitmodules").is_file():
         # Private recursive submodules frequently use HTTPS while the main repo uses SSH.
-        try:
-            origin = git(repo, "remote", "get-url", "origin")
-        except ValueError:
-            origin = ""
-        rewrite = re.match(r"git@([^:/]+):([^/]+)/", origin)
+        rewrite = re.match(r"git@([^:/]+):([^/]+)/", origin or "")
         options = []
         if rewrite:
             host, organization = rewrite.groups()
@@ -293,9 +445,9 @@ def isolated_checkout(repo, destination, record, inputs):
         git(destination, *options, "submodule", "update", "--init", "--recursive", timeout=900)
         verify_checkout_links(destination)
     if inputs is not None:
-        copy_worktree(repo, destination, inputs)
         freeze_dependencies(repo, destination, inputs)
-        if digest(working_inputs(repo)) != record["working_input_sha256"]:
+        output = Path(record["working_output"]) if "working_output" in record else None
+        if digest(working_inputs(repo, output=output)) != record["working_input_sha256"]:
             raise ValueError(f"{repo.name}: 冻结期间工作树输入发生变化")
         verify_checkout_links(destination)
     verify_input_files(record)

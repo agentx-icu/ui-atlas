@@ -11,6 +11,7 @@ from zip_restore import remove_mac_verifier
 PASSWORD = "Atlas-Guard-9401"
 GUARD_INPUT = "settings_delete_account_confirm_input"
 GUARD_CONFIRM = "settings_delete_account_confirm_button"
+GROUP_JOIN = "add_group_join_button"
 
 
 def enabled(ui, key):
@@ -53,10 +54,17 @@ def group_password_limit(driver, ui, record):
     ui.tap(key="new_entry_create_group_item")
     ui.enter("add_group_join_id_input", "4A" * 32)
     ui.enter("add_group_join_password_input", "密" * 11)
-    ui.tap(text="加入群聊")
+    has_inline_guard = ui.visible(key=GROUP_JOIN)
+    if not has_inline_guard:
+        ui.tap(text="加入群聊")
     driver.wait_for(lambda: ui.contains_text("群密码最多 32 字节"), "UTF-8 group password limit", 12)
     ui.require(key="add_group_join_password_input")
-    record("toxee-group-entry", "password-limit", ["group-password-masked", "utf8-password-too-long", "join-form-remains"])
+    checks = ["group-password-masked", "utf8-password-too-long", "join-form-remains"]
+    if has_inline_guard:
+        if enabled(ui, GROUP_JOIN):
+            raise RuntimeError("The inline group password guard left Join enabled")
+        checks.append("join-disabled-for-invalid-password")
+    record("toxee-group-entry", "password-limit", checks)
 
 
 def bootstrap_unavailable(driver, ui, record):

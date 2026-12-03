@@ -17,6 +17,7 @@ import 'package:morsecq/ui/learn/learn_home.dart';
 import 'package:morsecq/ui/learn/receive/receive_drill_screen.dart';
 import 'package:morsecq/ui/learn/receive/receive_summary_view.dart';
 
+import 'ui_atlas_capture_identity.dart';
 import 'ui_atlas_receiving.dart';
 import 'support/app_walk.dart';
 import 'support/scene_walk.dart';
@@ -26,15 +27,13 @@ import 'support/shot_harness.dart';
 final _wanted = const String.fromEnvironment(
   'UI_ATLAS_MORSECQ_FRAMES',
 ).split(',').toSet();
-const _theme = String.fromEnvironment(
-  'MORSECQ_SHOT_THEME',
-  defaultValue: 'light',
-);
 const _hostStorage = String.fromEnvironment('UI_ATLAS_MORSECQ_STORAGE');
 const _lesson = 4;
 
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  (binding.reportData ??= <String, dynamic>{})['atlasCapture'] =
+      atlasCaptureIdentity('pilot');
   final shots = ShotHarness(binding);
   final atlas = <String, Object?>{};
   testWidgets(
@@ -57,7 +56,7 @@ void main() {
       await prefs.setString(LocaleController.storageKey, 'zh');
       await prefs.setString(
         AppSettings.storageKey,
-        jsonEncode({'style': 'white', 'mode': _theme}),
+        jsonEncode({'style': 'white', 'mode': atlasTheme}),
       );
       await seedTrainingProgress(
         await LocalLearningStore.inApplicationSupportDirectory(
@@ -89,7 +88,7 @@ void main() {
       expect(Localizations.localeOf(context).languageCode, 'zh');
       expect(
         Theme.of(context).brightness,
-        _theme == 'dark' ? Brightness.dark : Brightness.light,
+        atlasTheme == 'dark' ? Brightness.dark : Brightness.light,
       );
       expect(c.currentLesson, _lesson);
       final report = binding.reportData ??= <String, dynamic>{};

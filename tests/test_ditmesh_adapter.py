@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from ui_atlas.model import DATA
 
@@ -68,6 +69,54 @@ class DitmeshEvidenceTest(unittest.TestCase):
     def test_missing_stage_stays_missing(self):
         self.assertEqual(self.publish("active"), 0)
         self.assertFalse(self.output.exists())
+
+    def test_delivery_retains_completed_prefix_and_ignores_unproved_screenshots(self):
+        jobs = [
+            job | {"key": f"ditmesh/{job['scene']}/ios/zh-Hans/light/{job['frame']}"}
+            for job in json.loads((ADAPTER / "pilot.json").read_text())
+            if job["platform"] == "ios"
+        ]
+        self.assertEqual(len(jobs), 5)
+        for count in (1, 4, 5):
+            with self.subTest(completed=count):
+                raw = self.raw / str(count)
+                output = self.output / str(count)
+                records = []
+                for job in jobs[:count + 1]:
+                    name = f"ios/zh/{job['frame']}"
+                    png = raw / f"{name}.png"
+                    png.parent.mkdir(parents=True, exist_ok=True)
+                    png.write_bytes(name.encode())
+                for job in jobs[:count]:
+                    record = {
+                        "name": f"ios/zh/{job['frame']}",
+                        "attempt": "active",
+                        "observed": job["expected"],
+                    }
+                    if "next_action" in job:
+                        record["next_action_checked"] = job["next_action"]
+                    records.append(record)
+                (raw / "evidence.json").write_text(json.dumps(records))
+
+                self.assertEqual(
+                    CAPTURE.publish(output, "ios", jobs, raw, "iPhone", "iOS", "Debug", "active"),
+                    count,
+                )
+                retained = json.loads((output / "evidence/ditmesh-ios.json").read_text())
+                self.assertEqual([row["key"] for row in retained], [job["key"] for job in jobs[:count]])
+                self.assertEqual(len(list((output / "images").rglob("*.png"))), count)
+
+    def test_bootstrap_checks_frozen_index_pin_for_worktree_mode(self):
+        def output(args, cwd, **kwargs):
+            from subprocess import CompletedProcess
+
+            expected = 'old' if args[-1] == 'HEAD:third_party/tim2tox' else 'frozen'
+            return CompletedProcess(args, 0, stdout=expected)
+
+        with patch.object(CAPTURE, 'run', side_effect=output):
+            CAPTURE.bootstrap(self.root, worktree=True)
+            with self.assertRaisesRegex(RuntimeError, 'pin mismatch'):
+                CAPTURE.bootstrap(self.root)
 
 
 if __name__ == "__main__":

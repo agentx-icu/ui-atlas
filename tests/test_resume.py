@@ -7,10 +7,98 @@ import tempfile
 import time
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from test_contract import png
-from ui_atlas.model import read_json, write_json
-from ui_atlas.runner import process_identity
+from ui_atlas.model import image_path, normalized_jobs, read_json, write_json
+from ui_atlas.runner import execute, import_shard, pending_jobs, process_identity
+from ui_atlas.source import adapter_hash
+
+
+class ShardImportTest(unittest.TestCase):
+    def test_resume_repeats_linked_action_frames_from_one_attempt(self):
+        spec = dict(scene='form', platform='macos', title='Form', entry='Open', expected=['visible'])
+        jobs = normalized_jobs('sample', [
+            spec | dict(frame='trigger', next_action='open', next_action_evidence='result'),
+            spec | dict(frame='result', next_action='finish', next_action_evidence='confirmation'),
+            spec | dict(frame='confirmation'),
+            spec | dict(frame='unrelated'),
+        ])
+        trigger, result, confirmation, unrelated = [job['key'] for job in jobs]
+        frames = {key: {'capture_attempt': 1} for key in (trigger, result, unrelated)}
+        self.assertEqual([job['key'] for job in pending_jobs(jobs, frames)], [trigger, result, confirmation])
+        frames[confirmation] = {'capture_attempt': 2}
+        self.assertEqual([job['key'] for job in pending_jobs(jobs, frames)], [trigger, result, confirmation])
+        frames[confirmation] = {'capture_attempt': 1}
+        self.assertEqual(pending_jobs(jobs, frames), [])
+
+    def test_bad_receipt_rows_do_not_discard_later_approved_frames(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            stage, output = root / 'stage', root / 'run'
+            jobs = normalized_jobs('sample', [dict(scene='form', platform='macos', frame=frame,
+                                   title='Form', entry='Open', expected=['visible'])
+                                   for frame in ('bad-path', 'duplicate', 'missing', 'saved')])
+            bad_path, duplicate, missing, saved = jobs
+            image = stage / image_path(saved)
+            image.parent.mkdir(parents=True)
+            image.write_bytes(png())
+            write_json(stage / 'evidence/sample-macos.json', [
+                {'key': bad_path['key'], 'image': '../unapproved.png'},
+                {'key': duplicate['key'], 'image': image_path(duplicate)},
+                {'key': duplicate['key'], 'image': image_path(duplicate)},
+                {'key': missing['key'], 'image': image_path(missing)},
+                {'key': saved['key'], 'image': image_path(saved)},
+            ])
+            manifest = {'frames': {}, 'sources': {'sample': {'fingerprint': 'source'}}}
+            count, errors = import_shard(output, manifest, jobs, stage, attempt=1)
+            self.assertEqual(count, 1)
+            self.assertEqual(set(manifest['frames']), {saved['key']})
+            self.assertEqual((output / image_path(saved)).read_bytes(), image.read_bytes())
+            self.assertEqual({row['key'] for row in errors}, {job['key'] for job in jobs[:-1]})
+            self.assertEqual(read_json(output / 'evidence/sample-macos.json'), list(manifest['frames'].values()))
+
+    def test_interruption_during_import_preserves_the_completed_receipt_for_resume(self):
+        with tempfile.TemporaryDirectory() as folder:
+            workspace = Path(folder).resolve()
+            root, adapter = workspace / 'run', workspace / 'adapter'
+            adapter.mkdir()
+            (adapter / 'capture.py').touch()
+            job, = normalized_jobs('sample', [dict(scene='form', platform='macos', frame='main',
+                                                    title='Form', entry='Open', expected=['visible'])])
+            commit = 'a' * 40
+            manifest = dict(run_id='run', scope='subset', scope_apps=['sample'], version_mode='worktree',
+                            frames={}, sources={}, errors=[], attempts=[], resources=[], gaps=[], jobs=[job])
+            source = dict(mode='worktree', commit=commit, fingerprint='source', adapter_sha256=adapter_hash(adapter))
+            config = dict(workspace=str(workspace), locale='zh-Hans', timeout=5, apps={
+                'sample': dict(path=str(workspace / 'repo'), adapter=str(adapter))})
+
+            def driver(_root, _manifest, command, _log, _timeout):
+                request = read_json(Path(command[-1]))
+                stage = Path(request['output'])
+                relative = image_path(job)
+                image = stage / relative
+                image.parent.mkdir(parents=True)
+                image.write_bytes(png())
+                write_json(stage / 'evidence/sample-macos.json', [dict(key=job['key'], image=relative,
+                    layer='flutter-content', caption='Form', steps=['Open'], observed=['visible'],
+                    conditions=['Fixture'], device='Mac', runtime='macOS', logical_size=[2, 3], build=commit)])
+
+            with (
+                patch('ui_atlas.runner.freeze', side_effect=lambda *_: ({'sample': (source, None)}, [])),
+                patch('ui_atlas.runner.isolated_checkout', return_value=[]),
+                patch('ui_atlas.runner.capture_driver', side_effect=driver) as capture,
+            ):
+                with patch('ui_atlas.runner.import_shard', side_effect=KeyboardInterrupt):
+                    execute(root, manifest, config)
+                stage = root / '.work/sample/macos'
+                self.assertTrue((stage / 'evidence/sample-macos.json').is_file())
+                self.assertTrue((stage / image_path(job)).is_file())
+                execute(root, manifest, config, resume=True)
+            self.assertEqual(capture.call_count, 1)
+            self.assertEqual(manifest['attempts'][0]['status'], 'recovered')
+            self.assertIn(job['key'], manifest['frames'])
+            self.assertFalse((root / '.work').exists())
 
 
 class ResumeCheckpointTest(unittest.TestCase):
@@ -56,14 +144,24 @@ else:
 """)
         command = [sys.executable, "-m", "ui_atlas.cli"]
         workspace = ["--workspace", str(root)]
-        owner = subprocess.Popen([*command, "run", *workspace, "--source", "worktree"],
-                                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        # This macOS fixture does not need the host's iOS runtime probe.
+        tools = root / "bin"
+        tools.mkdir()
+        xcrun = tools / "xcrun"
+        xcrun.write_text("#!/bin/sh\nexit 1\n")
+        xcrun.chmod(0o755)
+        env = {**os.environ, "PATH": os.pathsep.join((str(tools), os.environ.get("PATH", os.defpath)))}
+        owner_log = root / "owner.log"
+        with owner_log.open("w") as output:
+            owner = subprocess.Popen([*command, "run", *workspace, "--source", "worktree"],
+                                     stdout=output, stderr=subprocess.STDOUT, env=env)
         self.addCleanup(self.stop, owner.pid, owner)
         marker = root / "driver-attempts"
         deadline = time.monotonic() + 15
         while not marker.exists() and owner.poll() is None and time.monotonic() < deadline:
             time.sleep(0.03)
-        self.assertTrue(marker.is_file(), "driver failed to write staged evidence")
+        if not marker.is_file():
+            self.fail(f"driver failed to write staged evidence (CLI exit: {owner.poll()})\n{owner_log.read_text()}")
         self.addCleanup(self.stop, int((root / "driver-pid").read_text()))
         run = next((root / "ui-atlas-output/runs").iterdir())
         self.assertTrue((run / ".work/sample/macos/evidence/sample-macos.json").is_file())

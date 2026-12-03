@@ -124,6 +124,9 @@ def prepare_overlay(app, bundle):
         app / "integration_test/ui_atlas_capture_test.dart": (
             ADAPTER / "atlas_capture_test.dart"
         ).read_bytes(),
+        app / "integration_test/ui_atlas_capture_identity.dart": (
+            ADAPTER / "atlas_capture_identity.dart"
+        ).read_bytes(),
         app / "integration_test/ui_atlas_receiving.dart": (ADAPTER / "atlas_receiving.dart").read_bytes(),
         app / "test_driver/ui_atlas_driver.dart": (ADAPTER / "atlas_driver.dart").read_bytes(),
     }
@@ -223,6 +226,7 @@ def run_theme(request, app, jobs, platform, theme, device, build, build_inputs, 
     with tempfile.TemporaryDirectory(prefix="atlas-morsecq-", dir=app.parent.parent) as scratch_name:
         scratch = Path(scratch_name)
         report = scratch / "report.json"
+        identity = {"attempt": scratch.name, "theme": theme, "platform": platform, "kind": kind}
         frames = ",".join(sorted({job.get("capture", job["frame"]) for job in jobs}))
         # Acquire a fresh synthetic data root for each theme. On iOS the app
         # resolves a private temporary directory within the simulator.
@@ -241,6 +245,7 @@ def run_theme(request, app, jobs, platform, theme, device, build, build_inputs, 
             f"--dart-define=MORSECQ_SHOT_PLATFORM={platform}",
             "--dart-define=MORSECQ_SHOT_LOCALES=zh",
             f"--dart-define=MORSECQ_SHOT_THEME={theme}",
+            f"--dart-define=UI_ATLAS_MORSECQ_ATTEMPT={scratch.name}",
             f"--dart-define=UI_ATLAS_MORSECQ_FRAMES={frames}",
             f"--dart-define=UI_ATLAS_MORSECQ_STORAGE={scratch / 'profile'}",
         ]
@@ -255,7 +260,7 @@ def run_theme(request, app, jobs, platform, theme, device, build, build_inputs, 
                 check=True,
                 timeout=1500 if kind == "catalog" else 900,
             )
-        except subprocess.CalledProcessError as exc:
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
             failed = exc
         finally:
             if platform == "ios":
@@ -269,25 +274,26 @@ def run_theme(request, app, jobs, platform, theme, device, build, build_inputs, 
             if failed:
                 raise failed
             raise ValueError("MorseCQ driver did not return a report")
-        data = json.loads(report.read_text())
+        data = json.loads(report.read_text(encoding="utf-8"))
+        # A fresh file can hold a stale VM response. Check the target kernel's
+        # identity before copying any evidence from the report.
+        if not isinstance(data, dict) or data.get("atlasCapture") != identity:
+            raise ValueError("MorseCQ report does not match this capture attempt, theme, platform and target")
         kernel = (desktop_bundle / "Frameworks/App.framework/Resources/flutter_assets/kernel_blob.bin"
                   if platform == "macos"
                   else app / "build/ios/iphonesimulator/Runner.app/Frameworks/App.framework/flutter_assets/kernel_blob.bin")
         inputs = {**build_inputs, "ui_kernel_sha256": file_sha(kernel)}
-        captures = {
-            record["name"].rsplit("/", 1)[-1]: record
-            for record in data.get("morsecqScreenshots", [])
-        }
+        captures = {record["name"]: record for record in data.get("morsecqScreenshots", [])}
         rows = []
         for job in jobs:
             frame = job["frame"]
             captured = job.get("capture", frame)
             trace = data.get("atlasEvidence", {}).get(captured)
-            if not trace or captured not in captures:
+            frame_data = captures.get(f"{platform}/zh/{captured}")
+            if not trace or frame_data is None:
                 continue
             theme_suffix = "" if theme == "light" else f"-{theme}"
             path = Path("images", "morsecq", platform, job["scene"], f"{frame}{theme_suffix}.png")
-            frame_data = captures[captured]
             row = {
                 "caption": job["title"] + "。从应用启动后按路线完成操作。",
                 **trace,

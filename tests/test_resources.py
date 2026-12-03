@@ -96,3 +96,20 @@ Path(sys.argv[1]).write_text(f'{owned.pid} {other.pid}')
                             os.kill(pid, signal.SIGTERM)
                         except ProcessLookupError:
                             pass
+
+
+class CleanupDiagnosticsTest(unittest.TestCase):
+    def test_cleanup_redacts_interrupted_log_without_staged_receipt(self):
+        from ui_atlas.runner import cleanup
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            log = root / 'diagnostics' / 'driver.log'
+            log.parent.mkdir()
+            log.write_text('Dart VM service: http://127.0.0.1:12345/private-session-token/\n')
+            manifest = {'run_id': 'run', 'resources': [], 'attempts': [
+                {'status': 'running', 'log': 'diagnostics/driver.log', 'app': 'sample', 'platform': 'macos'},
+            ]}
+            cleanup(root, manifest, preserve_receipts=True)
+            self.assertNotIn('private-session-token', log.read_text())
+            self.assertIn('<redacted>', log.read_text())

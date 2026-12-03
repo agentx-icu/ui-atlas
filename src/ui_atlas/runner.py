@@ -9,14 +9,15 @@ import subprocess
 import sys
 import tempfile
 import time
+from collections import Counter
 from contextlib import contextmanager
 from pathlib import Path
 from uuid import uuid4
 
 from .catalog import archive_counts
 from .config import doctor, expand
-from .evidence import inspect_png, validate
-from .model import SCHEMA, capture_path, image_path, now, read_json, sha_file, write_json, write_text
+from .evidence import inspect_png, same_capture_attempt, validate
+from .model import SCHEMA, action_result_key, capture_path, image_path, now, read_json, sha_file, write_json, write_text
 from .source import adapter_hash, isolated_checkout, lock_source, snapshot_input_files, verify_input_files
 
 MANIFEST = "manifest.json"
@@ -283,9 +284,16 @@ def cleanup(root, manifest, *, scratch=True, preserve_receipts=False):
         except (ValueError, OSError, subprocess.SubprocessError) as exc:
             resource.update(status="cleanup-failed", problem=str(exc))
     private = root / ".work"
-    if private.exists() and not private.is_symlink():
+    private_exists = private.is_dir() and not private.is_symlink()
+    if private_exists:
         release_native(private, manifest)
-        if scratch and all(resource["status"] == "released" for resource in manifest["resources"]):
+    if all(resource["status"] == "released" for resource in manifest["resources"]):
+        for attempt in manifest.get("attempts", []):
+            if isinstance(log_name := attempt.get("log"), str):
+                log = capture_path(root, log_name)
+                if log.is_file() and not log.is_symlink():
+                    sanitize_diagnostics(log)
+        if scratch and private_exists:
             keep = []
             if preserve_receipts:
                 for index, attempt in interrupted_attempts(manifest):
@@ -364,46 +372,61 @@ def collect_diagnostics(root, staging, attempt_number):
                 continue
 
 
-def import_shard(root, manifest, jobs, staging, *, retained=()):
+def import_shard(root, manifest, jobs, staging, *, attempt, retained=()):
     app, platform = jobs[0]["app"], jobs[0]["platform"]
-    evidence = staging / "evidence" / f"{app}-{platform}.json"
+    evidence = capture_path(staging, f"evidence/{app}-{platform}.json")
     if not evidence.is_file():
-        return 0
+        return 0, []
     approved = {job["key"]: job for job in jobs}
     candidates = read_json(evidence)
-    if not isinstance(candidates, list) or any(not isinstance(row, dict) for row in candidates):
+    if not isinstance(candidates, list):
         raise ValueError("采集驱动须返回由帧记录对象组成的数组")
-    keys = [row.get("key") for row in candidates]
-    if (any(not isinstance(key, str) for key in keys)
-            or len(keys) != len(set(keys)) or not set(keys).issubset(approved)):
-        raise ValueError("采集驱动返回了重复或不属于本批的帧")
+    keys = Counter(row["key"] for row in candidates if isinstance(row, dict) and isinstance(row.get("key"), str))
     imported = 0
-    for row in candidates:
-        if row["key"] in retained:
+    errors = []
+    for index, row in enumerate(candidates, 1):
+        key = row.get("key") if isinstance(row, dict) else None
+        try:
+            if not isinstance(key, str) or key not in approved:
+                raise ValueError("记录缺少本批帧标识")
+            if key in retained:
+                continue
+            if keys[key] != 1:
+                raise ValueError("帧标识重复")
+            job = approved[key]
+            relative = image_path(job)
+            if row.get("image") != relative:
+                raise ValueError("驱动帧路径与批次计划不符")
+            source = capture_path(staging, relative)
+            if source.is_symlink() or not source.is_file():
+                raise ValueError("原图缺失或不是独立文件")
+            destination = capture_path(root, relative)
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            temporary = destination.with_name(f".{destination.name}-{uuid4().hex}.tmp")
+            try:
+                shutil.copyfile(source, temporary)
+                checksum = sha_file(temporary)
+                os.replace(temporary, destination)
+            finally:
+                temporary.unlink(missing_ok=True)
+        except (OSError, ValueError) as exc:
+            label = key if isinstance(key, str) else f"记录 {index}"
+            errors.append(dict(app=app, platform=platform, stage="frame-import", key=label,
+                               message=f"{label} · {exc}"))
             continue
-        job = approved[row["key"]]
-        relative = image_path(job)
-        if row.get("image") != relative:
-            raise ValueError(f'驱动帧路径与批次计划不符 {row.get("key")}')
-        source = capture_path(staging, relative)
-        if source.is_symlink() or not source.is_file():
-            continue
-        destination = capture_path(root, relative)
-        destination.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(source, destination.with_suffix(".tmp"))
-        os.replace(destination.with_suffix(".tmp"), destination)
-        manifest["frames"][row["key"]] = row | {
+        manifest["frames"][key] = row | {
             **{field: job[field] for field in ("app", "scene", "platform", "locale", "theme", "frame")},
             "input_fingerprint": manifest["sources"][app]["fingerprint"],
+            "capture_attempt": attempt,
             "captured_at": row.get("captured_at", now()),
-            "sha256": sha_file(destination),
+            "sha256": checksum,
         }
         imported += 1
         save(root, manifest)
     write_json(root / "evidence" / f"{app}-{platform}.json",
                [row for key, row in manifest["frames"].items() if key.startswith(app + "/")
                 and key.split("/")[2] == platform])
-    return imported
+    return imported, errors
 
 
 def recover_staged_shards(root, manifest, frozen):
@@ -442,7 +465,11 @@ def recover_staged_shards(root, manifest, frozen):
                 raise ValueError("分片的外部输入副本与本轮锁定计划不一致")
             verify_input_files(source)
             verify_input_files(source, inputs)
-            attempt["recovered_frames"] = import_shard(root, manifest, jobs, stage, retained=retained)
+            retained_attempt = {key for key, row in retained.items() if row.get("capture_attempt") == index}
+            imported, problems = import_shard(root, manifest, jobs, stage, attempt=index, retained=retained_attempt)
+            attempt["recovered_frames"] = imported
+            if problems:
+                attempt["frame_errors"] = problems
             attempt["status"] = "recovered" if attempt["recovered_frames"] else "interrupted"
         except (TypeError, KeyError, ValueError, OSError) as exc:
             attempt.update(status="interrupted", recovery_error=str(exc))
@@ -457,13 +484,48 @@ def freeze(config, names, manifest):
         old = manifest["sources"].get(app)
         try:
             record, inputs = lock_source(Path(entry["path"]), manifest["version_mode"], Path(entry["adapter"]),
-                                         entry["input_files"])
+                                         entry["input_files"], output=config.get("output"))
             if old and record["fingerprint"] != old["fingerprint"]:
                 raise ValueError(f"{app}: 源码、适配器或构建输入已变化，请发起新运行")
             frozen[app] = (old or record, inputs)
         except (ValueError, OSError, subprocess.SubprocessError) as exc:
             errors.append(dict(app=app, stage="source", message=str(exc)))
     return frozen, errors
+
+
+def reconcile_platform_gaps(root, manifest):
+    history_file = root / "evidence" / "archive-reconciliation.json"
+    if manifest["scope"] != "full" or not history_file.is_file():
+        return
+    unconfirmed = {
+        (row["app"], row["basis"]) for row in read_json(history_file)
+        if row.get("verified_commit") and row.get("disposition") == "out-of-scope"
+        and (manifest["sources"].get(row["app"], {}).get("commit") != row["verified_commit"]
+             or manifest["version_mode"] == "worktree")
+    }
+    gaps = [gap for gap in manifest["gaps"] if gap.get("kind") != "platform-basis"]
+    gaps.extend(dict(app=app, kind="platform-basis", reason=f"需复核此版本的平台例外：{basis}")
+                for app, basis in sorted(unconfirmed))
+    manifest["gaps"] = gaps
+
+
+def pending_jobs(jobs, frames):
+    active = {job["key"]: job for job in jobs if job.get("driver", True)}
+    pending = active.keys() - frames.keys()
+    links = []
+    for key, job in active.items():
+        result = action_result_key(job)
+        if result != key and result in active:
+            links.append({key, result})
+            if key in frames and result in frames and not same_capture_attempt(frames[key], frames[result]):
+                pending.add(key)
+    previous = None
+    while previous != pending:
+        previous = pending.copy()
+        for pair in links:
+            if pair & pending:
+                pending.update(pair)
+    return [job for key, job in active.items() if key in pending]
 
 
 def execute(root, manifest, config, *, resume=False):
@@ -481,22 +543,13 @@ def execute(root, manifest, config, *, resume=False):
         cleanup(root, manifest)
     manifest["errors"] = errors
     manifest["sources"].update({app: record for app, (record, _) in frozen.items()})
-    history_file = root / "evidence" / "archive-reconciliation.json"
-    if history_file.exists() and manifest["scope"] == "full":
-        unconfirmed = {
-            (row["app"], row["basis"]) for row in read_json(history_file)
-            if row.get("verified_commit") and row.get("disposition") == "out-of-scope"
-            and (manifest["sources"].get(row["app"], {}).get("commit") != row["verified_commit"]
-                 or manifest["version_mode"] == "worktree")
-        }
-        manifest["gaps"] = [gap for gap in manifest["gaps"] if gap.get("kind") != "platform-basis"]
-        manifest["gaps"].extend(dict(app=app, kind="platform-basis", reason=f"需复核此版本的平台例外：{basis}")
-                                for app, basis in sorted(unconfirmed))
+    reconcile_platform_gaps(root, manifest)
     save(root, manifest)
     checked = validate(root, manifest)["frames"]
-    pending = [job for job in manifest["jobs"] if job.get("driver", True) and job["key"] not in checked]
+    pending = pending_jobs(manifest["jobs"], checked)
     sim = None
     sim_problem = None
+    interrupted = False
     try:
         for app, (source, inputs) in frozen.items():
             jobs = [job for job in pending if job["app"] == app]
@@ -558,8 +611,11 @@ def execute(root, manifest, config, *, resume=False):
                             raise ValueError("适配器在采集期间发生变化")
                         verify_input_files(source)
                         verify_input_files(source, input_files)
-                        import_shard(root, manifest, shard, staging)
-                    attempt["status"] = "finished"
+                        _, problems = import_shard(root, manifest, shard, staging, attempt=len(manifest["attempts"]))
+                        if problems:
+                            attempt["frame_errors"] = problems
+                            manifest["errors"].extend(problems)
+                    attempt["status"] = "failed" if problems else "finished"
                 except KeyboardInterrupt:
                     attempt["status"] = "interrupted"
                     raise
@@ -570,9 +626,10 @@ def execute(root, manifest, config, *, resume=False):
                     attempt["ended"] = now()
                     save(root, manifest)
     except KeyboardInterrupt:
+        interrupted = True
         manifest["errors"].append(dict(stage="capture", message="采集被中断，已保留完成的帧"))
     finally:
-        cleanup(root, manifest)
+        cleanup(root, manifest, preserve_receipts=interrupted)
         for resource in manifest["resources"]:
             if resource["status"] != "released":
                 manifest["errors"].append(dict(stage="cleanup", message=f'待清理资源 {resource}'))

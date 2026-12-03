@@ -40,6 +40,7 @@ void main() {
   ) async {
     final shots = ShotHarness(binding);
     final report = <Map<String, Object?>>[];
+    (binding.reportData ??= <String, dynamic>{})['atlasDelivery'] = report;
     final scratch = await Directory.systemTemp.createTemp('ui_atlas_ditmesh_');
     addTearDown(() => scratch.delete(recursive: true));
     final copy = seedCopyFor(locale);
@@ -128,15 +129,14 @@ void main() {
       '检查该消息在受控好友离线时处于 pending。',
     ];
 
-    Future<void> capture(
+    Future<Map<String, Object?>> capture(
       String frame,
       String caption,
-      List<String> observed, {
-      String? nextChecked,
-    }) async {
+      List<String> observed,
+    ) async {
       final view = tester.view.physicalSize / tester.view.devicePixelRatio;
       await shots.capture(tester, locale, frame);
-      report.add({
+      return {
         'captured_at': DateTime.now().toUtc().toIso8601String(),
         'attempt': const String.fromEnvironment('DITMESH_ATLAS_ATTEMPT'),
         'name': '${shots.platform}/$locale/$frame',
@@ -149,8 +149,7 @@ void main() {
           conversation,
         )).singleWhere((row) => row.id == message.id).status.name,
         'message_fixture_id': message.id,
-        'next_action_checked': ?nextChecked,
-      });
+      };
     }
 
     chat.claimMessage(message.id);
@@ -165,28 +164,25 @@ void main() {
     expect(find.text(s.deliveryFailedNext), findsOneWidget);
     expect(find.text(s.pendingMessagesTitle).hitTestable(), findsOneWidget);
     steps.add('点失败图标，确认投递详情解释重试入口。');
-    await capture(
-      'failed-details',
-      '投递详情标明发送失败，并提供「待发送与失败消息」入口。',
-      [
-        'real-startup-gate',
-        'morse-send-control-used',
-        'message-failed',
-        'failure-next-step-visible',
-      ],
-      nextChecked: 'open-failed-outbox',
-    );
+    final failedDetails =
+        await capture('failed-details', '投递详情标明发送失败，并提供「待发送与失败消息」入口。', [
+          'real-startup-gate',
+          'morse-send-control-used',
+          'message-failed',
+          'failure-next-step-visible',
+        ]);
 
     await tapText(tester, s.pendingMessagesTitle);
     expectScreen(PendingMessagesPage);
     final retry = find.byKey(ValueKey('pending-retry-${message.id}'));
     expect(retry.hitTestable(), findsOneWidget);
     steps.add('打开「待发送与失败消息」，检查原消息行有重试按钮。');
-    await capture('failed-outbox', '原消息出现在失败分组，右侧的重试控件可点击。', [
-      'message-failed',
-      'same-message-in-outbox',
-      'retry-control-visible',
-    ], nextChecked: 'retry-same-message');
+    report.add(failedDetails..['next_action_checked'] = 'open-failed-outbox');
+    final failedOutbox = await capture(
+      'failed-outbox',
+      '原消息出现在失败分组，右侧的重试控件可点击。',
+      ['message-failed', 'same-message-in-outbox', 'retry-control-visible'],
+    );
 
     await tapHittable(tester, retry, 'retry the existing failed message');
     await expectStatus(MessageStatus.pending);
@@ -197,11 +193,14 @@ void main() {
     );
     expect(retry, findsNothing);
     steps.add('点重试。好友仍离线；检查同一条消息只保留一行并回到 pending，可见取消控件。');
-    await capture('retry-queued', '重试把同一条消息移回本机队列，旁边提供取消操作。', [
-      'same-message-locally-queued',
-      'one-message-row',
-      'cancel-queued-visible',
-    ]);
+    report.add(failedOutbox..['next_action_checked'] = 'retry-same-message');
+    report.add(
+      await capture('retry-queued', '重试把同一条消息移回本机队列，旁边提供取消操作。', [
+        'same-message-locally-queued',
+        'one-message-row',
+        'cancel-queued-visible',
+      ]),
+    );
 
     chat.setFriendOnline(seed.firstFriendKey, true);
     await expectStatus(MessageStatus.sent);
@@ -211,11 +210,13 @@ void main() {
     expect(find.text(s.deliverySentDetail), findsOneWidget);
     expect(find.text(s.deliveryPeerTitle), findsNothing);
     steps.add('测试接口模拟好友恢复在线并接受发送；返回投递详情，检查还没有回执。');
-    await capture('transport-accepted', '「已发送」旁的说明表示本机已交给传输层，等待对端确认接收。', [
-      'controlled-transport-accepted',
-      'peer-receipt-not-present',
-      'transport-boundary-visible',
-    ]);
+    report.add(
+      await capture('transport-accepted', '「已发送」旁的说明表示本机已交给传输层，等待对端确认接收。', [
+        'controlled-transport-accepted',
+        'peer-receipt-not-present',
+        'transport-boundary-visible',
+      ]),
+    );
 
     chat.acknowledgeMessage(message.id);
     await expectStatus(MessageStatus.delivered);
@@ -224,11 +225,12 @@ void main() {
     expect(find.text(s.deliveryPeerTitle), findsOneWidget);
     expect(find.text(s.deliveryPeerDetail), findsOneWidget);
     steps.add('测试接口给同一消息发出模拟对端回执，详情保持打开并更新。');
-    await capture('peer-acknowledged', '受控回执触发「对端已接收」，说明同时限定接收与阅读、收听的区别。', [
-      'controlled-peer-acknowledged',
-      'same-message-id',
-      'receipt-not-read-visible',
-    ]);
-    binding.reportData!['atlasDelivery'] = report;
+    report.add(
+      await capture('peer-acknowledged', '受控回执触发「对端已接收」，说明同时限定接收与阅读、收听的区别。', [
+        'controlled-peer-acknowledged',
+        'same-message-id',
+        'receipt-not-read-visible',
+      ]),
+    );
   });
 }
