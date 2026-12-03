@@ -398,8 +398,6 @@ def import_shard(root, manifest, jobs, staging, *, attempt, retained=()):
         try:
             if not isinstance(key, str) or key not in approved:
                 raise ValueError("记录缺少本批帧标识")
-            if key in retained:
-                continue
             if keys[key] != 1:
                 raise ValueError("帧标识重复")
             job = approved[key]
@@ -415,6 +413,8 @@ def import_shard(root, manifest, jobs, staging, *, attempt, retained=()):
             relative = image_path(job)
             if row.get("image") != relative:
                 raise ValueError("驱动帧路径与批次计划不符")
+            if key in retained:
+                continue
             source = capture_path(staging, relative)
             if source.is_symlink() or not source.is_file():
                 raise ValueError("原图缺失或不是独立文件")
@@ -488,12 +488,12 @@ def recover_staged_shards(root, manifest, frozen):
             attempt["recovered_frames"] = imported
             if problems:
                 attempt["frame_errors"] = problems
-            if attempt["status"] != "failed":
+            if attempt.get("frame_errors"):
+                attempt["status"] = "failed"
+            elif attempt["status"] != "failed":
                 attempt["status"] = "recovered" if attempt["recovered_frames"] else "interrupted"
         except (TypeError, KeyError, ValueError, OSError) as exc:
-            attempt["recovery_error"] = str(exc)
-            if attempt["status"] != "failed":
-                attempt["status"] = "interrupted"
+            attempt.update(status="failed", recovery_error=str(exc))
         attempt["ended"] = now()
         save(root, manifest)
 
