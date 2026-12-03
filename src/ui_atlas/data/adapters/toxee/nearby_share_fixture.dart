@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:developer' as developer;
 import 'dart:typed_data';
 
+import 'package:flutter/material.dart';
 import 'package:tim2tox_dart/service/rendezvous_transport.dart';
 import 'package:toxee/nearby/location_source.dart';
 import 'package:toxee/nearby/nearby_controller.dart';
@@ -10,33 +11,76 @@ import 'package:toxee/nearby/nearby_crypto.dart';
 import 'package:toxee/nearby/nearby_records.dart';
 import 'package:toxee/nearby/nearby_service.dart';
 import 'package:toxee/nearby/nearby_transport.dart';
+import 'package:toxee/ui/testing/nearby_ui_keys.dart';
 
 void registerAtlasNearbyShare() {
   final transport = _AtlasWire();
   NearbyController.locationSourceOverride = _AtlasLocation();
   NearbyController.transportOverride = (_) => transport;
-  developer.registerExtension('ext.ui_atlas.nearbyShare', (method, parameters) async {
+  developer.registerExtension('ext.ui_atlas.nearbyShare', (
+    method,
+    parameters,
+  ) async {
     final address = parameters['expectAddress']?.toLowerCase();
-    return developer.ServiceExtensionResponse.result(jsonEncode({
-      'addressMatched': address != null && transport.intents.any((item) => item.address == address),
-      'verifiedIntents': transport.intents.length,
-    }));
+    return developer.ServiceExtensionResponse.result(
+      jsonEncode({
+        'addressMatched':
+            address != null &&
+            transport.intents.any((item) => item.address == address),
+        'verifiedIntents': transport.intents.length,
+        'privateAttempts': transport.privateAttempts,
+        'pendingControlVisible': _pendingControlVisible(),
+      }),
+    );
   });
+}
+
+bool _pendingControlVisible() {
+  var matches = 0;
+  void visit(Element element) {
+    final widget = element.widget;
+    if (widget is Offstage && widget.offstage) return;
+    if (widget is FilledButton &&
+        widget.key == NearbyUiKeys.nearbyGreetingPending &&
+        widget.onPressed == null &&
+        ModalRoute.isCurrentOf(element) != false) {
+      final box = element.findRenderObject();
+      if (box is RenderBox &&
+          box.attached &&
+          box.hasSize &&
+          !box.size.isEmpty) {
+        final view = View.of(element);
+        final bounds =
+            Offset.zero & (view.physicalSize / view.devicePixelRatio);
+        final button = box.localToGlobal(Offset.zero) & box.size;
+        if (bounds.intersect(button) == button) matches++;
+      }
+    }
+    element.visitChildren(visit);
+  }
+
+  final root = WidgetsBinding.instance.rootElement;
+  if (root != null) visit(root);
+  return matches == 1;
 }
 
 class _AtlasLocation implements LocationSource {
   @override
-  Future<LocationFix> currentFix({Duration timeout = const Duration(seconds: 15)}) async =>
+  Future<LocationFix> currentFix({
+    Duration timeout = const Duration(seconds: 15),
+  }) async =>
       LocationFix(latitude: 0, longitude: 0, accuracyM: 15, at: DateTime.now());
 
   @override
   Future<bool> openSettings() async => false;
 
   @override
-  Future<LocationPermissionState> permissionState() async => LocationPermissionState.granted;
+  Future<LocationPermissionState> permissionState() async =>
+      LocationPermissionState.granted;
 
   @override
-  Future<LocationPermissionState> requestPermission() async => LocationPermissionState.granted;
+  Future<LocationPermissionState> requestPermission() async =>
+      LocationPermissionState.granted;
 }
 
 class _AtlasWire implements NearbyTransport {
@@ -44,6 +88,7 @@ class _AtlasWire implements NearbyTransport {
   final _keys = NearbyCrypto.newSessionKeys();
   final _active = <String, String>{};
   final intents = <IntentBody>[];
+  int privateAttempts = 0;
   static final _peer = 'a' * 64;
 
   @override
@@ -73,7 +118,14 @@ class _AtlasWire implements NearbyTransport {
     );
     final packet = await PresenceRecord.encode(record, keys);
     if (packet != null && _active.containsKey(chat)) {
-      _events.add(RendezvousPacket(chat, peerPkHex: _peer, isPrivate: false, payload: packet));
+      _events.add(
+        RendezvousPacket(
+          chat,
+          peerPkHex: _peer,
+          isPrivate: false,
+          payload: packet,
+        ),
+      );
     }
   }
 
@@ -89,6 +141,7 @@ class _AtlasWire implements NearbyTransport {
 
   @override
   int send(String chatIdHex, Uint8List payload, {String? peerPkHex}) {
+    if (peerPkHex != null) privateAttempts++;
     if (!_active.containsKey(chatIdHex)) return 0;
     if (peerPkHex != null) {
       if (peerPkHex != _peer) return 0;
@@ -99,7 +152,10 @@ class _AtlasWire implements NearbyTransport {
 
   Future<void> _inspect(Uint8List payload) async {
     final record = await IntentRecord.decode(payload);
-    final body = await record?.open(await _keys, DateTime.now().millisecondsSinceEpoch ~/ 1000);
+    final body = await record?.open(
+      await _keys,
+      DateTime.now().millisecondsSinceEpoch ~/ 1000,
+    );
     if (body != null) intents.add(body);
   }
 

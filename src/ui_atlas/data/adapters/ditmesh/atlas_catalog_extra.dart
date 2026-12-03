@@ -301,29 +301,38 @@ Future<void> _moreSettings(_Journey w) async {
 }
 
 class _Geolocator extends GeolocatorPlatform {
+  var prompts = 0;
+  var reads = 0;
+
   @override
   Future<bool> isLocationServiceEnabled() async => true;
   @override
   Future<LocationPermission> checkPermission() async =>
       LocationPermission.whileInUse;
   @override
-  Future<LocationPermission> requestPermission() async =>
-      LocationPermission.whileInUse;
+  Future<LocationPermission> requestPermission() async {
+    prompts++;
+    return LocationPermission.whileInUse;
+  }
+
   @override
   Future<Position> getCurrentPosition({
     LocationSettings? locationSettings,
-  }) async => Position(
-    latitude: Geohash.decode('wx4g0').latitude,
-    longitude: Geohash.decode('wx4g0').longitude,
-    timestamp: DateTime.now(),
-    accuracy: 18,
-    altitude: 70,
-    altitudeAccuracy: 8,
-    heading: 0,
-    headingAccuracy: 0,
-    speed: 0,
-    speedAccuracy: 0,
-  );
+  }) async {
+    reads++;
+    return Position(
+      latitude: Geohash.decode('wx4g0').latitude,
+      longitude: Geohash.decode('wx4g0').longitude,
+      timestamp: DateTime.now(),
+      accuracy: 18,
+      altitude: 70,
+      altitudeAccuracy: 8,
+      heading: 0,
+      headingAccuracy: 0,
+      speed: 0,
+      speedAccuracy: 0,
+    );
+  }
 }
 
 class _NearbyChat implements ChatService, NearbyTransportProvider {
@@ -390,8 +399,21 @@ Future<void> _nearby(_Journey w) async {
     'dit-nearby-consent',
     '启动 → 我 → 定位服务 → 开启定位 → 对附近的人可见 → 同意前告知',
     check: find.text(s.nearbyPrivacyBody),
+    notes: '使用受控定位和附近传输；本页是应用告知，不包含系统授权框。',
   );
   await w.text(s.nearbyPrivacyAccept);
+  final visible = w.keyOf('settings_nearby_visible_switch');
+  expect(w.t.widget<SwitchListTile>(visible).value, isTrue);
+  expect(find.text(s.nearbyPrivacyBody), findsNothing);
+  w.checkedNextAction('dit-nearby-consent', 'accept-nearby-visibility');
+  await w.stamp(
+    'dit-nearby-consent',
+    '附近可见告知 → 同意 → 返回定位服务设置，附近可见已开启',
+    check: visible,
+    variant: 'accepted',
+    observed: ['nearby-visibility-switch-on'],
+    notes: '这是应用内的可见设置；设备位置和权限由测试接口提供。',
+  );
   await w.t.tap(find.text(s.peopleNearby).hitTestable());
   await w.t.pump(const Duration(milliseconds: 300));
   for (var i = 0; i < 30 && wire.joins.isEmpty; i++) {
@@ -440,6 +462,8 @@ Future<void> _nearby(_Journey w) async {
     );
     await settle(w.t);
   }
+  expect(find.text('王宁'), findsOneWidget);
+  expect(find.text('李华'), findsOneWidget);
   await w.stamp(
     'dit-nearby',
     '启动 → 我 → 定位服务 → 同意附近可见 → 附近的人 → 已发现两个参与者',
@@ -455,6 +479,7 @@ Future<void> _nearby(_Journey w) async {
   );
   expect(find.text('王宁'), findsNothing);
   expect(find.text('李华'), findsOneWidget);
+  w.checkedNextAction('dit-nearby', 'hide-only-selected-nearby-session');
   await w.stamp(
     'dit-nearby',
     '附近的人 → 王宁 → 隐藏此次附近会话',

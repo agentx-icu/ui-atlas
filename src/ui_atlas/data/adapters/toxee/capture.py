@@ -381,6 +381,7 @@ def build(source, platform, bundle_id, diagnostics, *, bootstrapped_env=None):
 @contextmanager
 def test_overlay(source, variants):
     functions = {
+        "chat_locations": "registerAtlasChatLocations",
         "nearby": "configureAtlasNearby",
         "nearby_share": "registerAtlasNearbyShare",
         "camera_ready": "registerAtlasCameraReady",
@@ -1138,7 +1139,8 @@ def main():
         def auth_focus():
             return native_focus(request) if native_required else nullcontext()
 
-        extra_phases = ("startup", "group", "media", "media-live", "nearby-share", "camera-ready", "conference")
+        extra_phases = ("startup", "group", "media", "media-live", "nearby-share", "camera-ready",
+                        "conference", "chat-locations")
         basis = [job for job in jobs if "overlay" not in job and job.get("phase") not in extra_phases]
         overlays = [job for job in jobs if "overlay" in job and job["overlay"] != "video"]
         video = [job for job in jobs if job.get("overlay") == "video"]
@@ -1318,6 +1320,14 @@ def main():
                 run_nearby_share(sys.modules[__name__], request | {"jobs": nearby_share}, rows)
             except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as exc:
                 failures.append(f"nearby-share: {exc}")
+        chat_locations = [job for job in jobs if job.get("phase") == "chat-locations"]
+        if chat_locations:
+            from chat_locations import run_chat_locations
+
+            try:
+                run_chat_locations(sys.modules[__name__], request | {"jobs": chat_locations}, rows)
+            except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as exc:
+                failures.append(f"chat-locations: {exc}")
         camera_ready = [job for job in jobs if job.get("phase") == "camera-ready"]
         if camera_ready:
             from camera_ready import run_camera_ready

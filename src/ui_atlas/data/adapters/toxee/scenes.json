@@ -2059,6 +2059,15 @@
       },
       {
         "text": "分享地址并打招呼"
+      },
+      {
+        "text": "5 分钟"
+      },
+      {
+        "text": "前台"
+      },
+      {
+        "text": "关闭「对附近的人可见」"
       }
     ],
     "phase": "seeded",
@@ -2109,6 +2118,15 @@
       },
       {
         "text": "分享地址并打招呼"
+      },
+      {
+        "text": "5 分钟"
+      },
+      {
+        "text": "前台"
+      },
+      {
+        "text": "关闭「对附近的人可见」"
       }
     ],
     "phase": "seeded",
@@ -2921,6 +2939,276 @@
     "historical_frame": "toxee-contact-scan-phone-camera-ready",
     "app": "toxee",
     "key": "toxee/toxee-contact-scan/ios/zh-Hans/light/camera-ready"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-chat-location-message",
+    "platform": "ios",
+    "title": "单聊位置消息",
+    "frame": "main",
+    "phase": "chat-locations",
+    "expected": [
+      "inbound-synthetic-location-card",
+      "synthetic-coordinates-visible",
+      "secondary-copy-visible"
+    ],
+    "entry": "聊天 → 合成好友陈亮 → 收到合成位置消息",
+    "label": "单聊位置消息",
+    "caption": "收到的合成位置消息。点击卡片正文可打开地图确认，复制坐标单独提供。",
+    "next_action": "open-default-map-disclosure",
+    "next_action_evidence": "provider-disclosure",
+    "app": "toxee",
+    "key": "toxee/toxee-chat-location-message/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-chat-location-message",
+    "platform": "ios",
+    "title": "外部地图确认",
+    "frame": "provider-disclosure",
+    "phase": "chat-locations",
+    "expected": [
+      "primary-card-opens-provider-disclosure",
+      "apple-maps-provider-disclosed",
+      "cancel-visible"
+    ],
+    "entry": "聊天 → 合成好友陈亮 → 收到合成位置消息 → 点击位置正文 → 核对地图服务说明",
+    "label": "外部地图确认",
+    "caption": "确认框说明坐标可能交给 Apple 地图。此时尚未打开外部应用。",
+    "next_action": "cancel-external-map-disclosure",
+    "next_action_evidence": "cancelled",
+    "app": "toxee",
+    "key": "toxee/toxee-chat-location-message/ios/zh-Hans/light/provider-disclosure"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-chat-location-message",
+    "platform": "ios",
+    "title": "取消打开外部地图",
+    "frame": "cancelled",
+    "phase": "chat-locations",
+    "expected": [
+      "disclosure-dismissed",
+      "same-location-card-still-visible"
+    ],
+    "entry": "聊天 → 合成好友陈亮 → 收到合成位置消息 → 点击位置正文 → 取消 → 返回同一条位置消息",
+    "label": "取消打开外部地图",
+    "caption": "取消后确认框消失，同一位置消息仍在当前聊天。",
+    "app": "toxee",
+    "key": "toxee/toxee-chat-location-message/ios/zh-Hans/light/cancelled"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-group-member-map",
+    "platform": "ios",
+    "title": "群成员地图",
+    "frame": "main",
+    "phase": "chat-locations",
+    "expected": [
+      "group-map-default",
+      "two-historical-members-plotted",
+      "member-list-control-visible",
+      "offline-basemap-loaded",
+      "marker-names-visible-without-hover"
+    ],
+    "entry": "聊天 → 隔离合成群周末徒步队 → 群聊标题栏 → 群成员地图",
+    "label": "群成员地图",
+    "caption": "默认地图显示两名成员的历史位置、常显姓名及离线底图。",
+    "next_action": "select-member-history-pin",
+    "next_action_evidence": "selected-history",
+    "app": "toxee",
+    "key": "toxee/toxee-group-member-map/ios/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-group-member-map",
+    "platform": "ios",
+    "title": "群成员地图 · 历史位置",
+    "frame": "selected-history",
+    "phase": "chat-locations",
+    "expected": [
+      "selected-member-verified",
+      "historical-position-attribution-visible",
+      "open-map-action-visible-without-scroll"
+    ],
+    "entry": "聊天 → 隔离合成群周末徒步队 → 群聊标题栏 → 群成员地图 → 选中陈亮的位置标记",
+    "label": "群成员地图 · 历史位置",
+    "caption": "点选标记后首屏同时可见群地图、陈亮的历史位置和「在地图中打开」。",
+    "next_action": "switch-member-map-to-list",
+    "next_action_evidence": "list",
+    "app": "toxee",
+    "key": "toxee/toxee-group-member-map/ios/zh-Hans/light/selected-history"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-group-member-map",
+    "platform": "ios",
+    "title": "群成员位置列表",
+    "frame": "list",
+    "phase": "chat-locations",
+    "expected": [
+      "map-replaced-by-list",
+      "same-two-members-visible",
+      "historical-positions-labeled"
+    ],
+    "entry": "聊天 → 隔离合成群周末徒步队 → 群聊标题栏 → 群成员地图 → 列表 → 核对两位成员的历史位置",
+    "label": "群成员位置列表",
+    "caption": "在同一群位置页切换到列表后，可逐项查看两位合成成员的位置消息。",
+    "app": "toxee",
+    "key": "toxee/toxee-group-member-map/ios/zh-Hans/light/list"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-chat-location-message",
+    "platform": "macos",
+    "title": "单聊位置消息",
+    "frame": "main",
+    "phase": "chat-locations",
+    "expected": [
+      "inbound-synthetic-location-card",
+      "synthetic-coordinates-visible",
+      "secondary-copy-visible"
+    ],
+    "entry": "聊天 → 合成好友陈亮 → 收到合成位置消息",
+    "label": "单聊位置消息",
+    "caption": "收到的合成位置消息。点击卡片正文可打开地图确认，复制坐标单独提供。",
+    "next_action": "open-default-map-disclosure",
+    "next_action_evidence": "provider-disclosure",
+    "app": "toxee",
+    "key": "toxee/toxee-chat-location-message/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-chat-location-message",
+    "platform": "macos",
+    "title": "外部地图确认",
+    "frame": "provider-disclosure",
+    "phase": "chat-locations",
+    "expected": [
+      "primary-card-opens-provider-disclosure",
+      "apple-maps-provider-disclosed",
+      "cancel-visible"
+    ],
+    "entry": "聊天 → 合成好友陈亮 → 收到合成位置消息 → 点击位置正文 → 核对地图服务说明",
+    "label": "外部地图确认",
+    "caption": "确认框说明坐标可能交给 Apple 地图。此时尚未打开外部应用。",
+    "next_action": "cancel-external-map-disclosure",
+    "next_action_evidence": "cancelled",
+    "app": "toxee",
+    "key": "toxee/toxee-chat-location-message/macos/zh-Hans/light/provider-disclosure"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-chat-location-message",
+    "platform": "macos",
+    "title": "取消打开外部地图",
+    "frame": "cancelled",
+    "phase": "chat-locations",
+    "expected": [
+      "disclosure-dismissed",
+      "same-location-card-still-visible"
+    ],
+    "entry": "聊天 → 合成好友陈亮 → 收到合成位置消息 → 点击位置正文 → 取消 → 返回同一条位置消息",
+    "label": "取消打开外部地图",
+    "caption": "取消后确认框消失，同一位置消息仍在当前聊天。",
+    "app": "toxee",
+    "key": "toxee/toxee-chat-location-message/macos/zh-Hans/light/cancelled"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-group-member-map",
+    "platform": "macos",
+    "title": "群成员地图",
+    "frame": "main",
+    "phase": "chat-locations",
+    "expected": [
+      "group-map-default",
+      "two-historical-members-plotted",
+      "member-list-control-visible",
+      "offline-basemap-loaded",
+      "marker-names-visible-without-hover"
+    ],
+    "entry": "聊天 → 隔离合成群周末徒步队 → 群聊标题栏 → 群成员地图",
+    "label": "群成员地图",
+    "caption": "默认地图显示两名成员的历史位置、常显姓名及离线底图。",
+    "next_action": "select-member-history-pin",
+    "next_action_evidence": "selected-history",
+    "app": "toxee",
+    "key": "toxee/toxee-group-member-map/macos/zh-Hans/light/main"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-group-member-map",
+    "platform": "macos",
+    "title": "群成员地图 · 历史位置",
+    "frame": "selected-history",
+    "phase": "chat-locations",
+    "expected": [
+      "selected-member-verified",
+      "historical-position-attribution-visible",
+      "open-map-action-visible-without-scroll"
+    ],
+    "entry": "聊天 → 隔离合成群周末徒步队 → 群聊标题栏 → 群成员地图 → 选中陈亮的位置标记",
+    "label": "群成员地图 · 历史位置",
+    "caption": "点选标记后首屏同时可见群地图、陈亮的历史位置和「在地图中打开」。",
+    "next_action": "switch-member-map-to-list",
+    "next_action_evidence": "list",
+    "app": "toxee",
+    "key": "toxee/toxee-group-member-map/macos/zh-Hans/light/selected-history"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-group-member-map",
+    "platform": "macos",
+    "title": "群成员位置列表",
+    "frame": "list",
+    "phase": "chat-locations",
+    "expected": [
+      "map-replaced-by-list",
+      "same-two-members-visible",
+      "historical-positions-labeled"
+    ],
+    "entry": "聊天 → 隔离合成群周末徒步队 → 群聊标题栏 → 群成员地图 → 列表 → 核对两位成员的历史位置",
+    "label": "群成员位置列表",
+    "caption": "在同一群位置页切换到列表后，可逐项查看两位合成成员的位置消息。",
+    "app": "toxee",
+    "key": "toxee/toxee-group-member-map/macos/zh-Hans/light/list"
   },
   {
     "layer": "flutter-content",
@@ -4178,6 +4466,7 @@
     "label": "附近分享 · 地址确认",
     "caption": "收件人为合成对象陈亮，确认页说明将分享本机 Tox 地址。拍摄此图时尚未传送。",
     "next_action": "queue-nearby-greeting",
+    "next_action_evidence": "greeting-queued",
     "app": "toxee",
     "key": "toxee/toxee-nearby-share-id/ios/zh-Hans/light/main"
   },
@@ -4209,6 +4498,27 @@
     "theme": "light",
     "locale": "zh-Hans",
     "scene": "toxee-nearby-share-id",
+    "platform": "ios",
+    "title": "附近分享 · 等待回复",
+    "frame": "pending-row",
+    "phase": "nearby-share",
+    "expected": [
+      "queue-feedback-dismissed",
+      "greeting-pending-visible-and-disabled",
+      "no-duplicate-intent"
+    ],
+    "entry": "附近的人 → 打招呼并确认 → 等已排队提示消失 → 检查同一成员的等待回复状态",
+    "label": "提示收起后仍等待回复",
+    "caption": "排队提示消失后，陈亮的成员行仍显示无法重复发送的等待回复状态。",
+    "app": "toxee",
+    "key": "toxee/toxee-nearby-share-id/ios/zh-Hans/light/pending-row"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-nearby-share-id",
     "platform": "macos",
     "title": "附近分享 · 地址确认",
     "frame": "main",
@@ -4223,6 +4533,7 @@
     "label": "附近分享 · 地址确认",
     "caption": "收件人为合成对象陈亮，确认页说明将分享本机 Tox 地址。拍摄此图时尚未传送。",
     "next_action": "queue-nearby-greeting",
+    "next_action_evidence": "greeting-queued",
     "app": "toxee",
     "key": "toxee/toxee-nearby-share-id/macos/zh-Hans/light/main"
   },
@@ -4247,6 +4558,27 @@
     "caption": "正式页面提示招呼与地址已排队。隔离内存夹具核对了意图的签名、解密和对应地址。",
     "app": "toxee",
     "key": "toxee/toxee-nearby-share-id/macos/zh-Hans/light/greeting-queued"
+  },
+  {
+    "layer": "flutter-content",
+    "required": true,
+    "theme": "light",
+    "locale": "zh-Hans",
+    "scene": "toxee-nearby-share-id",
+    "platform": "macos",
+    "title": "附近分享 · 等待回复",
+    "frame": "pending-row",
+    "phase": "nearby-share",
+    "expected": [
+      "queue-feedback-dismissed",
+      "greeting-pending-visible-and-disabled",
+      "no-duplicate-intent"
+    ],
+    "entry": "附近的人 → 打招呼并确认 → 等已排队提示消失 → 检查同一成员的等待回复状态",
+    "label": "提示收起后仍等待回复",
+    "caption": "排队提示消失后，陈亮的成员行仍显示无法重复发送的等待回复状态。",
+    "app": "toxee",
+    "key": "toxee/toxee-nearby-share-id/macos/zh-Hans/light/pending-row"
   },
   {
     "layer": "flutter-content",

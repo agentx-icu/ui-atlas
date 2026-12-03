@@ -17,7 +17,8 @@
     "historical_frame": "main",
     "label": "附近分享 · 地址确认",
     "caption": "收件人为合成对象陈亮，确认页说明将分享本机 Tox 地址。拍摄此图时尚未传送。",
-    "next_action": "queue-nearby-greeting"
+    "next_action": "queue-nearby-greeting",
+    "next_action_evidence": "greeting-queued"
   },
   {
     "scene": "toxee-nearby-share-id",
@@ -40,6 +41,24 @@
   },
   {
     "scene": "toxee-nearby-share-id",
+    "platform": "ios",
+    "title": "附近分享 · 等待回复",
+    "frame": "pending-row",
+    "phase": "nearby-share",
+    "theme": "light",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "queue-feedback-dismissed",
+      "greeting-pending-visible-and-disabled",
+      "no-duplicate-intent"
+    ],
+    "entry": "附近的人 → 打招呼并确认 → 等已排队提示消失 → 检查同一成员的等待回复状态",
+    "label": "提示收起后仍等待回复",
+    "caption": "排队提示消失后，陈亮的成员行仍显示无法重复发送的等待回复状态。"
+  },
+  {
+    "scene": "toxee-nearby-share-id",
     "platform": "macos",
     "title": "附近分享 · 地址确认",
     "frame": "main",
@@ -56,7 +75,8 @@
     "historical_frame": "main",
     "label": "附近分享 · 地址确认",
     "caption": "收件人为合成对象陈亮，确认页说明将分享本机 Tox 地址。拍摄此图时尚未传送。",
-    "next_action": "queue-nearby-greeting"
+    "next_action": "queue-nearby-greeting",
+    "next_action_evidence": "greeting-queued"
   },
   {
     "scene": "toxee-nearby-share-id",
@@ -76,5 +96,23 @@
     "historical_frame": "toxee-nearby-share-id-desktop-greeting-queued",
     "label": "附近分享 · 招呼已排队",
     "caption": "正式页面提示招呼与地址已排队。隔离内存夹具核对了意图的签名、解密和对应地址。"
+  },
+  {
+    "scene": "toxee-nearby-share-id",
+    "platform": "macos",
+    "title": "附近分享 · 等待回复",
+    "frame": "pending-row",
+    "phase": "nearby-share",
+    "theme": "light",
+    "required": true,
+    "layer": "flutter-content",
+    "expected": [
+      "queue-feedback-dismissed",
+      "greeting-pending-visible-and-disabled",
+      "no-duplicate-intent"
+    ],
+    "entry": "附近的人 → 打招呼并确认 → 等已排队提示消失 → 检查同一成员的等待回复状态",
+    "label": "提示收起后仍等待回复",
+    "caption": "排队提示消失后，陈亮的成员行仍显示无法重复发送的等待回复状态。"
   }
 ]
